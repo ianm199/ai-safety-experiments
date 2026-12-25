@@ -28,7 +28,8 @@
         </tbody>
       </table>
     </div>
-    <p>The initial weight commitment took 112 seconds for the full model. The demo uses 256-byte receipts. The live format adds a client nonce, bringing a 12-token receipt to 288 bytes.</p>
+    <p>The table shows the original run. A faster prover later reproduced the same 30-layer proof exactly. Two L4 runs took 78 and 79 seconds, and one T4 run took 86 seconds. Preparing the weights took 29 to 37 seconds more. That step can be reused. <a href="https://github.com/ianm199/ai-compute-verification/blob/main/tokenscope/vectors/ts03_prover_timings.json">Timings for each run</a>.</p>
+    <p>In the original run, the weight commitment took 112 seconds for the full model. The demo uses 256-byte receipts. The live format adds a client nonce, bringing a 12-token receipt to 288 bytes.</p>
     <p>Changing one bit in layer 17 left all 12 tokens intact. A separate replay counted 344,051 changed prediction scores. The browser detected a disagreement between the signed fingerprint and the proof. It also detected the INT4 substitution.</p>
     <p>A match establishes agreement with the specified integer model. The signer could have cached a reply. The check leaves the hardware and timing unknown. The protocol’s combined soundness bound remains open.</p>
     <p><a href="../ts03/wasm/one-bit.json">Recorded runs</a> · <a href="../ts03/wasm/honest_smollm2_30l.ts03b">Download proof</a> · <a href="../spec/SPEC.md">Protocol specification</a></p>
