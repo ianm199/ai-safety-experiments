@@ -122,7 +122,7 @@ class LigeroCommitment:
         return eval_mle_sparse_fp2(self.flat, r_vec)
 
 
-def _sparse_eq_support(r_vec: list):
+def _sparse_eq_support(r_vec: list, eq_cache=None):
     """
     Exploit exact boolean (0 or 1) coordinates in r_vec (LSB-first).
     Returns (is_contiguous, base_offset, indices_or_len, eq_vals) where:
@@ -149,7 +149,11 @@ def _sparse_eq_support(r_vec: list):
         one[0, 0] = 1
         return True, base_off, 1, one
 
-    eq_small = fp2_eq_table(free_vals)  # [2^m, 2]
+    # Many claims share a local challenge and differ only in their slice.
+    if eq_cache is not None and m <= 15:
+        eq_small = eq_cache(tuple(free_vals))
+    else:
+        eq_small = fp2_eq_table(free_vals)
     if free_bits[-1] == m - 1:
         return True, base_off, 1 << m, eq_small
 
@@ -173,9 +177,9 @@ def eval_mle_sparse_fp2(flat_fp2: np.ndarray, r_vec: list):
     return _dot_fp2(flat_fp2[idx_or_len], eq_small)
 
 
-def eval_mle_sparse_m61(flat_m61: np.ndarray, r_vec: list):
+def eval_mle_sparse_m61(flat_m61: np.ndarray, r_vec: list, *, eq_cache=None):
     """Evaluate multilinear extension of 1D M61 uint64 vector flat_m61[0..2^d-1] at F_{p^2} point r_vec."""
-    is_contig, base_off, idx_or_len, eq_small = _sparse_eq_support(r_vec)
+    is_contig, base_off, idx_or_len, eq_small = _sparse_eq_support(r_vec, eq_cache)
     if is_contig:
         if idx_or_len == 1:
             return (int(flat_m61[base_off]), 0)

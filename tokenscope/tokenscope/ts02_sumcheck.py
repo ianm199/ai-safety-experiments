@@ -104,17 +104,6 @@ def _lagrange_eval_fp2(evals: list, x):
     return res
 
 
-def _eval_at_small_t(a0: np.ndarray, a1: np.ndarray, t: int) -> np.ndarray:
-    """Compute a(t) = a0 + t * (a1 - a0) for small integer t >= 0."""
-    if t == 0:
-        return a0
-    if t == 1:
-        return a1
-    diff = fp2_arr_sub(a1, a0)
-    t_arr = np.array((t % P, 0), dtype=np.uint64)
-    return fp2_arr_add(a0, fp2_arr_mul(diff, t_arr))
-
-
 def _sum_fp2_arr(arr: np.ndarray):
     s0 = int(np.sum(arr[:, 0], dtype=object) % P)
     s1 = int(np.sum(arr[:, 1], dtype=object) % P)
@@ -149,10 +138,17 @@ def prove_general_sumcheck(arrays: list, eval_fn, degree: int, tr: TS02Transcrip
     for rnd in range(k):
         a0s = [a[0::2] for a in cur]
         a1s = [a[1::2] for a in cur]
-        round_evals = []
-        for t in range(degree + 1):
-            at = [_eval_at_small_t(a0, a1, t) for a0, a1 in zip(a0s, a1s)]
-            round_evals.append(_sum_fp2_arr(eval_fn(at)))
+        round_evals = [_sum_fp2_arr(eval_fn(a0s))]
+        if degree >= 1:
+            round_evals.append(_sum_fp2_arr(eval_fn(a1s)))
+        if degree >= 2:
+            # Each input is affine in t. Step through 2, 3, ... by adding
+            # the same differences, preserving the transcript order.
+            steps = [fp2_arr_sub(y, x) for x, y in zip(a0s, a1s)]
+            at = a1s
+            for _ in range(2, degree + 1):
+                at = [fp2_arr_add(y, step) for y, step in zip(at, steps)]
+                round_evals.append(_sum_fp2_arr(eval_fn(at)))
         polys.append(round_evals)
         tr.absorb_fp2(tag + f":r{rnd}".encode(), round_evals)
         ch = tr.squeeze_fp2(tag + f":c{rnd}".encode())

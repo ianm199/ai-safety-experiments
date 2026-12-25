@@ -103,9 +103,25 @@ cd ../..
 python3 tokenscope/tests/test_ts03_suite.py
 ```
 
+To benchmark proving, run `bash scripts/check_colab.sh prove4` with an authenticated Colab CLI.
+It allocates a high-memory T4, regenerates the four-layer proof, checks its SHA-256 against
+the published vector and releases the session. The timer separates the reusable weight
+commitment from each proof. It excludes the checkpoint download and model loading.
+For an existing CUDA machine, use `PYTHONPATH=. TS03_PROFILE=1 python3 scripts/check_ts03_gpu.py prove4`.
+Use `prove` for the full model or `check` to compare small CUDA openings against CPU results.
+On a standard-memory T4, `TS03_MMAP_BYTES=268435456` lets the four-layer run
+back large buffers with temporary files under `/tmp`. The default threshold is
+2 GiB per buffer. Leave room for tens of GiB of scratch space when using disk.
+
+Run `PYTHONPATH=. python3 scripts/bench_ts03_witness.py "$TS_MODEL_DIR"` with the pinned
+checkpoint to measure CPU witness construction at 16 and 64 positions. It checks each
+witness against the reference digest and counts empty blocks in the weight matrices
+and projection inputs. The replay test also compares every score with and without
+shared layers and reports skipped layer calls.
+
 ### 2. Check a live signed request
 
-Install NumPy and cryptography for CPU mode. Run the following from the repository root. The first command fetches the pinned public checkpoint into a cache and runs a local end-to-end test. It checks the CPU server against the archived proof. The second command tests the separate CLI processes with an ephemeral key and saves their results under `build/live`.
+Install NumPy and cryptography for CPU mode. Run the following from the `tokenscope` folder. The first command fetches the pinned public checkpoint into a cache and runs a local end-to-end test. It checks the CPU server against the archived proof. The second command tests the separate CLI processes with an ephemeral key and saves their results under `build/live`.
 
 ```bash
 export TS_MODEL_DIR="$HOME/.cache/tokenscope-audit/12fd25f7"
@@ -132,7 +148,21 @@ Omit `--proof` for signature-only verification on a different request. Add `--pr
 
 The wire size includes key and signature. TS03R2 uses 240 + 4G bytes for G generated IDs. Twelve IDs cost 288 bytes. JSON adds transport overhead. In 20 warm T4 requests the issuer took 0.86 ms at p50 and 1.04 ms at p95. The corresponding loopback HTTP times were 39.7 and 66.3 ms. See [raw times](vectors/ts03_t4_timings.json) and [contract](docs/SPEC.md).
 
-### 3. Re-Prove Full 30-Layer `SmolLM2-135M` on 1× NVIDIA L4 GPU
+### 3. Regenerate the full 30-layer proof
+
+The optimized prover reproduced the published 2,496,739-byte proof on an L4 and a high-memory T4.
+One T4 run took 86.04 s after 36.73 s of reusable weight setup. Peak process memory was
+43.9 GiB on the host. See [individual GPU runs](vectors/ts03_prover_timings.json) for phases and setup costs.
+
+```bash
+# Each command allocates and releases a Colab instance.
+bash scripts/check_colab.sh prove
+GPU=T4 bash scripts/check_colab.sh prove
+```
+
+The full Colab benchmark keeps the 2 GiB residue arrays in RAM on hosts with at least
+50 GiB. On a comparable local GPU host, set `TS03_MMAP_BYTES=6442450944` for this run.
+The standalone script below also builds the four-layer example and receipt fixtures.
 
 ```bash
 pip install -e ".[cuda]"

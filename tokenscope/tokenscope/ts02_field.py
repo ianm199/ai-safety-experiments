@@ -150,6 +150,14 @@ def fp2_arr_sub(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 
 def fp2_arr_mul(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    # The last sumcheck rounds have only a few pairs. Python integers
+    # avoid four vector reductions and their temporary arrays here.
+    if a.ndim == 2 and 0 < len(a) <= 64 and a.shape[1] == 2:
+        if b.shape == (2,):
+            factor = b.tolist()
+            return np.array([fp2_mul(x, factor) for x in a.tolist()], dtype=np.uint64)
+        if b.shape == a.shape:
+            return np.array([fp2_mul(x, y) for x, y in zip(a.tolist(), b.tolist())], dtype=np.uint64)
     a0, a1 = a[..., 0], a[..., 1]
     b0, b1 = b[..., 0], b[..., 1]
     t0 = _m61_mul_u64_arr(a0, b0)
@@ -173,17 +181,21 @@ def fp2_arr_from_i64(arr: np.ndarray) -> np.ndarray:
 
 def fp2_eq_table(r_vec: list, length: int = None) -> np.ndarray:
     """Build exact multilinear equality table eq(r_vec, x) over F_{p^2}, shape [2^k, 2] uint64 (r_vec[0] = LSB)."""
-    tbl = np.zeros((1, 2), dtype=np.uint64)
-    tbl[0, 0] = 1
-    for bit_r in r_vec:
-        r_arr = np.array(bit_r, dtype=np.uint64)
-        one_minus_r = np.array(fp2_sub(FP2_ONE, bit_r), dtype=np.uint64)
-        lo = fp2_arr_mul(tbl, one_minus_r)
-        hi = fp2_arr_mul(tbl, r_arr)
-        tbl = np.concatenate([lo, hi], axis=0)
-    if length is not None:
-        return tbl[:length]
-    return tbl
+    # Build small tables with scalar arithmetic. Each entry splits into a pair
+    # whose sum is the parent, so only the high entry needs a product.
+    if len(r_vec) <= 6:
+        entries = [FP2_ONE]
+        for a, b in r_vec:
+            bit = (int(a), int(b))
+            high = [fp2_mul(x, bit) for x in entries]
+            entries = [fp2_sub(x, y) for x, y in zip(entries, high)] + high
+        return np.array(entries[:length], dtype=np.uint64).reshape(-1, 2)
+
+    # An outer product combines independent bit ranges in LSB-first order.
+    mid = len(r_vec) // 2
+    low = fp2_eq_table(r_vec[:mid])
+    high = fp2_eq_table(r_vec[mid:])
+    return fp2_arr_mul(high[:, None, :], low[None, :, :]).reshape(-1, 2)[:length]
 
 
 def fp2_ntt_rows(rows: np.ndarray, inverse: bool = False) -> np.ndarray:

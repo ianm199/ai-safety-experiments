@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { BPETokenizer } from "../webgpu/tokenizer.js";
+import { comparePrompt } from "../webgpu/compare.mjs";
 
 const read = (file) => fs.readFileSync(file);
 const json = (file) => JSON.parse(read(file));
@@ -67,3 +69,45 @@ for (let bit = -1; bit < 8; bit++) {
   assert.deepEqual(layers, c.layer_changes);
 }
 console.log("All 9 runs matched the CPU tokens, top scores, layer and score counts");
+
+// Compare every score from shared and independent runs, including after the first split.
+const tokenizer = new BPETokenizer(json("webgpu/replay-model/tokenizer.json"));
+function compare(text, bit, share) {
+  const hash = createHash("sha256");
+  let resumed = 0;
+  function call(fn, args) {
+    const id = fn(...args);
+    hash.update(scores);
+    return id;
+  }
+  const wrapped = {
+    ...api,
+    shared_values: () => (share ? api.shared_values() : 0),
+    forward: (...args) => call(api.forward, args),
+    resume: (...args) => {
+      resumed++;
+      return call(api.resume, args);
+    },
+  };
+  const start = performance.now();
+  const result = comparePrompt(wrapped, tokenizer, text, bit);
+  const ms = performance.now() - start;
+  assert.equal(resumed, share ? result.edited.score_changes.length : 0);
+  return { result, digest: hash.digest("hex"), ms, resumed };
+}
+assert.equal(api.shared_values(), 17 * 576);
+for (const [text, bit] of [
+  ["The capital of Italy is", 0],
+  ["A small dog likes to", 0],
+  ["The capital of France is", 6],
+  ["a ".repeat(52) + "a", 7],
+]) {
+  const full = compare(text, bit, false);
+  const shared = compare(text, bit, true);
+  assert.deepEqual(shared.result, full.result);
+  assert.equal(shared.digest, full.digest);
+  console.log(
+    `Matched bit ${bit}, skipped ${17 * shared.resumed} layer calls; ` +
+      `full ${full.ms.toFixed(1)} ms, shared ${shared.ms.toFixed(1)} ms`,
+  );
+}

@@ -31,11 +31,29 @@ fs.rmSync(OUT, { recursive: true, force: true });
 ensureDir(OUT);
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 
-// 1. Landing page + OG card
-for (const fn of ["index.html", "og-card.png"]) {
-  const src = path.join(ROOT, "site", fn);
-  if (fs.existsSync(src)) copyFile(src, path.join(OUT, fn));
+// Draw a decorative rosette from the two exact field elements in a signed receipt.
+// The verifier compares the numbers themselves. These shapes are illustrative.
+function rosette(id, receipt) {
+  const hex = receipt.eval_fp_str.map(n => BigInt(n).toString(16).padStart(16, "0")).join("");
+  const digits = Array.from(hex, c => parseInt(c, 16));
+  const petals = 7 + digits.reduce((a, b) => a + b, 0) % 11;
+  const points = Array.from({ length: 360 }, (_, i) => {
+    const t = i * Math.PI / 180;
+    const r = 67 + 36 * Math.cos(petals * t);
+    return [(r * Math.cos(t)).toFixed(2), (r * Math.sin(t)).toFixed(2)].join(",");
+  });
+  const curves = digits.map((n, i) => {
+    const turn = (i + n / 32) * 360 / (petals * digits.length);
+    return `<use href="#${id}-curve" transform="rotate(${turn.toFixed(3)}) scale(${(1 - i / 65).toFixed(3)})"/>`;
+  });
+  return `<path id="${id}-curve" d="M${points.join(" ")}Z"/><g id="${id}">${curves.join("")}</g>`;
 }
+const experiment = JSON.parse(fs.readFileSync(path.join(ROOT, "webgpu/wasm/one-bit.json")));
+const drawings = ["original", "bit0"].map(id => rosette(id, experiment[id].receipt)).join("");
+const home = fs.readFileSync(path.join(ROOT, "site/index.html"), "utf8");
+fs.writeFileSync(path.join(OUT, "index.html"), home.replace("<!-- score fingerprints -->", drawings));
+for (const fn of ["style.css", "og-card.png"]) copyFile(path.join(ROOT, "site", fn), path.join(OUT, fn));
+copyFile(path.join(ROOT, "site/results.html"), path.join(OUT, "results/index.html"));
 
 // 2. Formal Paper (HTML + LaTeX + BibTeX + optional PDF if present)
 for (const fn of ["index.html", "tokenscope.tex", "references.bib", "tokenscope.pdf"]) {

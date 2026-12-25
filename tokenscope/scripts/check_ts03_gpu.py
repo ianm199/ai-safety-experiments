@@ -13,28 +13,49 @@ def prove(model):
     from tokenscope.ts03_protocol import prove_ts03_inference
     from tokenscope.ts03_weights import PublicWeightCommitment
 
-    meta = json.loads(Path("vectors/honest_smollm2_30l_meta.json").read_text())
+    expected = {
+        4: "811bef2bd3c7c30bd7585805bfd1b569fb8dc093ceafaa480dfe6f4ea1bfbb9d",
+        30: "5106fc645f3bc308613e2bd0513507062fd8f61ec7fab0fa10da0b5d8bdec9fd",
+    }
+    meta = json.loads(Path(f"vectors/honest_smollm2_{model.n_layers}l_meta.json").read_text())
     start = time.perf_counter()
     weights = PublicWeightCommitment(model, use_cuda=True)
-    print("Weight commitment", weights.model_weight_digest, time.perf_counter() - start, flush=True)
-    assert weights.model_weight_digest == WEIGHT_DIGEST
+    committed = time.perf_counter()
+    print("Weight commitment", weights.model_weight_digest, committed - start, flush=True)
+    assert weights.model_weight_digest == meta["model_weight_digest"]
+    if model.n_layers == 30:
+        assert weights.model_weight_digest == WEIGHT_DIGEST
     proof = prove_ts03_inference(
         model, weights, meta["prompt_tokens"], meta["gen_tokens"], use_cuda=True, verbose=True
     )
     data = serialize_ts03_bundle(proof)
     digest = hashlib.sha256(data).hexdigest()
     print("TS03 proof", len(data), digest, flush=True)
-    assert digest == "5106fc645f3bc308613e2bd0513507062fd8f61ec7fab0fa10da0b5d8bdec9fd"
+    assert digest == expected[model.n_layers]
+    end = time.perf_counter()
+    print("Seconds", json.dumps({"commit": committed - start, "prove": end - committed, "total": end - start}))
+    status = Path("/proc/self/status")
+    if status.is_file():
+        for line in status.read_text().splitlines():
+            if line.startswith("VmHWM:"):
+                print("Peak host RSS (MiB)", int(line.split()[1]) / 1024)
 
 
 def check_commitment():
     """Force several chunks in a commitment small enough for the CPU oracle."""
     from unittest.mock import patch
 
+    import cupy as cp
     import numpy as np
 
-    from tokenscope.ts03_basefold import BaseFoldCommitment
-    from tokenscope.ts03_cuda_pcs import CudaBaseFoldCommitment
+    from tokenscope.ts02_field import P, TS02Transcript, fp2_add, fp2_pow, fp2_mul, primitive_root_of_unity
+    from tokenscope.ts03_basefold import BaseFoldCommitment, basefold_batch_open
+    from tokenscope.ts03_cuda_pcs import (
+        CudaBaseFoldCommitment,
+        _eval_layer0_cosets_gpu,
+        _open_merkle_multi_from_levels,
+        cuda_basefold_batch_open,
+    )
 
     for n in [16, 128, 4096]:
         values = np.random.default_rng(73).integers(0, 2**61 - 1, size=n, dtype=np.uint64)
@@ -42,7 +63,40 @@ def check_commitment():
         with patch("tokenscope.ts03_cuda_pcs.HASH_CHUNK", 256):
             gpu = CudaBaseFoldCommitment(values)
         assert gpu.root == expected.root, n
-    print("CPU and CUDA commitment roots agree at 16, 128 and 4096 elements", flush=True)
+        if gpu.rounds:
+            queries = sorted({0, 1, 5, n // 2 - 1, n // 2, n - 1})
+            aux = _open_merkle_multi_from_levels(gpu.levels_0, queries)
+            assert aux == expected.tree.open_multi(queries)["aux_hashes"], n
+        if n == 4096:
+            # Force both device-resident and host-backed folded codewords.
+            point = TS02Transcript().squeeze_fp2_vec(b"point", gpu.log_total)
+            claims = [(point, expected.eval_mle(point))]
+            reference = basefold_batch_open(expected, claims, TS02Transcript())
+            for commitment in (gpu, CudaBaseFoldCommitment(values, keep_on_gpu=True)):
+                assert commitment.eval_mle(point) == claims[0][1]
+                assert cuda_basefold_batch_open(commitment, claims, TS02Transcript()) == reference
+    print("CPU and CUDA roots, authentication paths and folded openings agree", flush=True)
+
+    # Above 2**17 terms, each thread handles several bit-reversed coefficients.
+    # A sparse polynomial lets the CPU check all eight evaluations directly.
+    for log_n in (5, 17, 20):
+        n = 1 << log_n
+        omega = primitive_root_of_unity(8 * n)
+        queries = [0, 1, n // 2 + 3, n - 1]
+        terms = {0: 1, 1: P - 1, n // 8 - 1: 11, n // 4: 7, n - 1: 23}
+        msg = np.zeros(n, dtype=np.uint64)
+        for i, coeff in terms.items():
+            msg[i] = coeff
+        rows = _eval_layer0_cosets_gpu(cp.asarray(msg), queries, n, log_n)
+        for j, row in zip(queries, rows, strict=True):
+            for b in range(8):
+                expected = (0, 0)
+                for i, coeff in terms.items():
+                    rev = int(f"{i:0{log_n}b}"[::-1], 2)
+                    power = fp2_pow(omega, (j + b * n) * rev)
+                    expected = fp2_add(expected, fp2_mul((coeff, 0), power))
+                assert list(expected) == row[b], (log_n, j, b)
+    print("CUDA openings match direct sparse polynomial evaluations", flush=True)
 
 
 def check_loader(directory, reference):
@@ -206,17 +260,25 @@ if __name__ == "__main__":
     import argparse
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["serve", "prove", "cpu"])
+    parser.add_argument("mode", choices=["serve", "prove", "prove4", "cpu", "check"])
     parser.add_argument("--directory", type=Path, default=Path("smol"))
     args = parser.parse_args()
     if args.mode != "cpu":
         import cupy as cp
 
         print(cp.cuda.runtime.getDeviceProperties(0)["name"], flush=True)
+    if args.mode == "check":
+        check_commitment()
+        raise SystemExit(0)
     check_files(args.directory, download=True)
-    model = load_reference(args.directory)
+    if args.mode == "prove4":
+        from tokenscope.smollm2_loader import load_hf_exact_int8_cpu_model
+
+        model = load_hf_exact_int8_cpu_model(args.directory, max_layers=4, max_seq_len=64)
+    else:
+        model = load_reference(args.directory)
     print("Tensor digest", model.model_digest, flush=True)
-    if args.mode == "prove":
+    if args.mode in ("prove", "prove4"):
         prove(model)
     else:
         if args.mode == "serve":

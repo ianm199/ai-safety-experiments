@@ -17,6 +17,7 @@ Drop-in bit-exact GPU acceleration for:
 Verified bit-for-bit against CPU `ts03_basefold.py`, `ts03_gkr_logup.py`, and Rust/WASM `ts03.rs`.
 """
 import hashlib
+from functools import lru_cache
 import struct
 import os
 import tempfile
@@ -35,6 +36,7 @@ from tokenscope.ts02_field import (
     fp2_mul,
     fp2_inv,
     fp2_pow,
+    fp2_eq_table,
     primitive_root_of_unity,
     TS02Transcript,
 )
@@ -132,7 +134,7 @@ void prep_coset_m61_kernel(
     uint32_t i = blockIdx.x * blockDim.x + threadIdx.x;
     if (i >= N) return;
     uint64_t m = msg_m61[i];
-    if (is_r0) {
+    if (is_r0 || m == 0ULL) {
         buf_fp2[2ULL * i] = m;
         buf_fp2[2ULL * i + 1ULL] = 0ULL;
     } else {
@@ -170,11 +172,11 @@ void prep_basefold_fp2_kernel(
 // ---------- In-place Cooley-Tukey Radix-2 Fp2 NTT ----------
 
 // Fused shared-memory NTT for the first `stages` stages (block handles 2^stages elements, e.g. 512 = 2^9).
-// Precomputed twiddles for each stage s in [0..stages-1] are computed on the fly in shared mem / registers.
+// Smaller stages sample every power-of-two stride of the largest stage’s twiddle table.
 extern "C" __global__
 void ntt_shared_first_stages(
     uint64_t* __restrict__ buf,
-    const uint64_t* __restrict__ stage_w_step, // [stages, 2]
+    const uint64_t* __restrict__ twiddles,
     uint32_t N, int stages
 ) {
     extern __shared__ uint64_t smem[]; // 2 * block_elems uint64
@@ -200,8 +202,8 @@ void ntt_shared_first_stages(
 
         Fp2 u = { smem[2u * idx0], smem[2u * idx0 + 1u] };
         Fp2 v_in = { smem[2u * idx1], smem[2u * idx1 + 1u] };
-        Fp2 w_step = { stage_w_step[2 * s], stage_w_step[2 * s + 1] };
-        Fp2 tw = (j == 0u) ? Fp2{ 1ULL, 0ULL } : fp2_pow(w_step, (uint64_t)j);
+        uint32_t index = j << (stages - 1 - s);
+        Fp2 tw = { twiddles[2 * index], twiddles[2 * index + 1] };
         Fp2 v = fp2_mul(v_in, tw);
         Fp2 out0 = fp2_add(u, v);
         Fp2 out1 = fp2_sub(u, v);
@@ -499,16 +501,10 @@ void bf_hash_merkle_nodes_kernel(
     for (int k = 0; k < 8; k++) store_be32(out + 4 * k, st[k]);
 }
 
-// ---------- Direct Layer-0 Coset Evaluation (for <= 128 queried cosets, ZERO 8N VRAM!) ----------
-// Given `msg_m61` (length N) and query coset indices `q_idx[0..Q-1]`, computes:
-//   out[q, b] = sum_{i=0}^{N-1} msg_m61[i] * omega_{8N}^{(q_idx[q] + b*N) * bitrev_d(i)}
-// Notice omega_{8N}^{(j + b*N) * k} = omega_{8N}^{j * k} * omega_8^{b * (k & 7)}!
-// And k = bitrev_d(i), so (k & 7) == (i >> (log_n - 3))!
-// Therefore, split i into 8 top-level chunks `v = i >> (log_n - 3)` (0..7)!
-// Within chunk v, ALL elements share the exact same `v = k & 7`, so we just accumulate
-//   S[q, v] = sum_{i in chunk v} msg_m61[i] * omega_{8N}^{j * bitrev_d(i)}
-// and combine S[q, 0..7] with omega_8^{b*v} on CPU (8-point DFT)!
-// Each block handles (q, tile) over chunk size M_chunk = N/8.
+// For exponent k = bitrev(i), the eight evaluations at j + b*N differ
+// only by omega_8^(b*v), with v = k & 7. Each block accumulates part of
+// the chunk whose top three index bits are bitrev_3(v). The host combines
+// the eight partial sums for each j with an eight-point DFT.
 extern "C" __global__
 void eval_layer0_coset_chunks_kernel(
     const uint64_t* __restrict__ msg_m61,
@@ -530,23 +526,14 @@ void eval_layer0_coset_chunks_kernel(
     uint32_t j = q_idx[q];
     Fp2 w_j = fp2_pow({ om8n_a, om8n_b }, (uint64_t)j);
 
-    // Within chunk v, i = base_i + u (0 <= u < chunk_sz).
-    // bitrev_d(base_i + u) = v + 8 * bitrev_{d-3}(u).
-    // Let w_step = w_j^8, and we evaluate sum_u msg[base_i + u] * w_j^v * w_step^{bitrev_{d-3}(u)}.
-    // Even simpler: compute w_j^{bitrev_d(i)} directly per element (only ~128 * N/8? Wait:
-    // use Gray/stride recurrence or direct fp2_pow — wait, stride 256 in bit-reversed order!
-    // If we iterate in bit-reversed u_rev = 0..chunk_sz-1, then bitrev_{d-3}(u_rev) is sequential?
-    // Wait: if we loop `t` sequentially over k_hi = 0..chunk_sz-1:
-    //   k = 8 * k_hi + v, and i = bitrev_d(k) = v * chunk_sz + bitrev_{d-3}(k_hi)!
-    //   Then w_j^k = w_j^v * (w_j^8)^{k_hi} — JUST ONE MULTIPLY PER ELEMENT (ZERO fp2_pow in loop)!!
+    // Reorder the power-of-two segments so adjacent lanes read adjacent coefficients.
+    // Reversing gid in the full chunk width supplies the trailing zeros for k0.
     Fp2 w8 = fp2_pow(w_j, 8ULL);
     uint32_t total_threads = gridDim.x * blockDim.x;
     uint32_t gid = blockIdx.x * blockDim.x + tid;
-    // Block-contiguous segment of k_hi so each thread does ONE fp2_pow at start and then 1 mul/elem!
     uint32_t per_thr = (chunk_sz + total_threads - 1u) / total_threads;
-    uint32_t k0 = gid * per_thr;
-    uint32_t k1 = k0 + per_thr;
-    if (k1 > chunk_sz) k1 = chunk_sz;
+    uint32_t k0 = gid < chunk_sz ? bitrev32(gid, log_n - 3) : chunk_sz;
+    uint32_t k1 = k0 < chunk_sz ? k0 + per_thr : k0;
 
     Fp2 acc = { 0ULL, 0ULL };
     if (k0 < k1) {
@@ -688,8 +675,8 @@ void bf_fold_m61_to_fp2_kernel(
 
 extern "C" __global__
 void bf_fold_fp2_msb_kernel(
-    const uint64_t* __restrict__ inp,
-    uint64_t* __restrict__ out,
+    const uint64_t* inp,
+    uint64_t* out,
     uint64_t oma_a, uint64_t oma_b,
     uint64_t a_a, uint64_t a_b,
     uint32_t half
@@ -1017,27 +1004,20 @@ def gpu_ntt_fp2_inplace(buf_gpu: cp.ndarray):
 
     # First up to 9 stages (512 elements per block) fused in shared memory
     shared_stages = min(log_n, 9)
-    if shared_stages > 0:
-        ws = np.empty((shared_stages, 2), dtype=np.uint64)
-        for s in range(shared_stages):
-            step = 1 << (s + 1)
-            w_s = fp2_pow(omega_full, N // step)
-            ws[s, 0], ws[s, 1] = w_s[0], w_s[1]
-        ws_gpu = cp.asarray(ws)
-        block_elems = 1 << shared_stages
-        n_blocks = N // block_elems
-        smem_bytes = block_elems * 16
-        k_sh = mod.get_function("ntt_shared_first_stages")
-        k_sh(
-            (n_blocks,), (block_elems >> 1,),
-            (buf_gpu, ws_gpu, np.uint32(N), np.int32(shared_stages)),
-            shared_mem=smem_bytes,
-        )
-
+    block_elems = 1 << shared_stages
+    half = block_elems >> 1
     k_tw = mod.get_function("build_twiddles_kernel")
+    tw_lo = cp.empty((16384, 2), dtype=cp.uint64)
+    w = fp2_pow(omega_full, N // block_elems)
+    k_tw((1,), (half,), (tw_lo, np.uint64(w[0]), np.uint64(w[1]), np.uint32(half)))
+    mod.get_function("ntt_shared_first_stages")(
+        (N // block_elems,), (half,),
+        (buf_gpu, tw_lo, np.uint32(N), np.int32(shared_stages)),
+        shared_mem=block_elems * 16,
+    )
+
     k_gl = mod.get_function("ntt_global_stage_tw")
     k_gl_fac = mod.get_function("ntt_global_stage_factored")
-    tw_lo = cp.empty((16384, 2), dtype=cp.uint64)
     tw_hi = cp.empty((16384, 2), dtype=cp.uint64)
     for s in range(shared_stages, log_n):
         half = 1 << s
@@ -1059,9 +1039,9 @@ def gpu_ntt_fp2_inplace(buf_gpu: cp.ndarray):
 
 
 def _alloc_level_buf(n_rows: int, cols: int, dtype, mmap_holder: list):
-    """Allocate a numpy array in RAM if < 2 GiB, else as an OS-backed temp memmap in /tmp."""
+    """Map large levels to temporary storage. Lower the threshold on RAM-constrained hosts."""
     nbytes = int(n_rows) * int(cols) * np.dtype(dtype).itemsize
-    if nbytes >= (2 << 30):
+    if nbytes >= int(os.getenv("TS03_MMAP_BYTES", 2 << 30)):
         tf = tempfile.NamedTemporaryFile(dir="/tmp", prefix="ts03_bf_", suffix=".mmap")
         mmap_holder.append(tf)
         return np.memmap(tf, dtype=dtype, mode="w+", shape=(n_rows, cols))
@@ -1077,51 +1057,44 @@ class _ResidueLevel0:
 
 
 def _build_merkle_levels_from_residues(res_arrays: list, N: int, mmap_holder: list):
-    """
-    Build all binary Merkle levels bottom-up on GPU from 8 sequential residue arrays [N/8, 32]
-    using chunked GPU interleaving (zero strided disk writes, <= 8 GiB GPU VRAM, <= 4 GiB CPU RAM!).
-    """
+    """Hash aligned subtrees on the GPU and retain enough nodes for multiproofs."""
     mod = _get_mod()
     k_inter = mod.get_function("interleave_8_residues_kernel")
     k_node = mod.get_function("bf_hash_merkle_nodes_kernel")
 
+    chunk = min(N // 8, HASH_CHUNK)
+    # Levels 1–3 account for 7/8 of the parent writes. For a large tree,
+    # rebuilding a sampled path costs at most 1 + 3 + 7 CPU hashes.
+    skip = 3 if N >= 4096 and chunk >= 2 else 0
     levels_cpu = [_ResidueLevel0(res_arrays)]
-    q_cnt = N >> 3
-    n_par = N >> 1
-    lvl1_cpu = _alloc_level_buf(n_par, 32, np.uint8, mmap_holder)
+    n = N
+    while n > 1:
+        n //= 2
+        levels_cpu.append(None if len(levels_cpu) <= skip else _alloc_level_buf(n, 32, np.uint8, mmap_holder))
 
-    max_q_chunk = HASH_CHUNK
-    n_chunks = max(1, (q_cnt + max_q_chunk - 1) // max_q_chunk)
-    q_chunk = q_cnt // n_chunks
-    for ci in range(n_chunks):
-        q0 = ci * q_chunk
-        q1 = q0 + q_chunk
-        r_gpus = [cp.asarray(res_arrays[r][q0:q1]) for r in range(8)]
-        inter_g = cp.empty((q_chunk * 8, 32), dtype=cp.uint8)
-        k_inter(((q_chunk + 255) // 256,), (256,), (*r_gpus, inter_g, np.uint32(q_chunk)))
-        del r_gpus
-        par_chunk = q_chunk * 4
-        pa_g = cp.empty((par_chunk, 32), dtype=cp.uint8)
-        k_node(((par_chunk + 255) // 256,), (256,), (inter_g, pa_g, np.uint32(par_chunk)))
-        del inter_g
-        pa_g.get(out=lvl1_cpu[ci * par_chunk : (ci + 1) * par_chunk])
-        del pa_g
-    cp.get_default_memory_pool().free_all_blocks()
-    levels_cpu.append(lvl1_cpu)
+    # Each aligned chunk is a complete subtree. Keep intermediate hashes on the
+    # device until the subtree root.
+    def reduce_chunk(children, start, level):
+        while len(children) > 1:
+            count = len(children) // 2
+            parents = cp.empty((count, 32), dtype=cp.uint8)
+            k_node(((count + 255) // 256,), (256,), (children, parents, np.uint32(count)))
+            start //= 2
+            level += 1
+            if levels_cpu[level] is not None:
+                parents.get(out=levels_cpu[level][start : start + count])
+            children = parents
+        return level
 
-    # Adjacent pairs are independent. Limit transfers even when a whole level exceeds VRAM.
-    while n_par > 1:
-        n_par //= 2
-        parents = _alloc_level_buf(n_par, 32, np.uint8, mmap_holder)
-        for start in range(0, n_par, 1 << 23):
-            end = min(start + (1 << 23), n_par)
-            children = cp.asarray(levels_cpu[-1][2 * start : 2 * end])
-            count = end - start
-            result = cp.empty((count, 32), dtype=cp.uint8)
-            k_node(((count + 255) // 256,), (256,), (children, result, np.uint32(count)))
-            result.get(out=parents[start:end])
-            del children, result
-        levels_cpu.append(parents)
+    for q in range(0, N // 8, chunk):
+        residues = [cp.asarray(r[q : q + chunk]) for r in res_arrays]
+        leaves = cp.empty((chunk * 8, 32), dtype=cp.uint8)
+        k_inter(((chunk + 255) // 256,), (256,), (*residues, leaves, np.uint32(chunk)))
+        del residues
+        level = reduce_chunk(leaves, 8 * q, 0)
+        del leaves
+    if len(levels_cpu[level]) > 1:
+        reduce_chunk(cp.asarray(levels_cpu[level]), 0, level)
     cp.get_default_memory_pool().free_all_blocks()
     return bytes(levels_cpu[-1][0].tobytes()), levels_cpu
 
@@ -1150,6 +1123,12 @@ def _build_merkle_levels_gpu_to_cpu(leaf_hashes_gpu: cp.ndarray):
 
 def _open_merkle_multi_from_levels(levels_cpu: list, unique_sorted_indices: list) -> list:
     """Extract minimal deduplicated auxiliary hashes from CPU numpy level arrays [n_l, 32]."""
+    def node(level, idx):
+        stored = levels_cpu[level]
+        if stored is not None:
+            return stored[idx].tobytes()
+        return _bf_hash_node(node(level - 1, 2 * idx), node(level - 1, 2 * idx + 1))
+
     depth = len(levels_cpu) - 1
     aux_hashes = []
     cur_indices = list(unique_sorted_indices)
@@ -1157,7 +1136,6 @@ def _open_merkle_multi_from_levels(levels_cpu: list, unique_sorted_indices: list
         nxt_indices = []
         i = 0
         n_cur = len(cur_indices)
-        lvl_arr = levels_cpu[lvl]
         while i < n_cur:
             idx = cur_indices[i]
             sib = idx ^ 1
@@ -1165,7 +1143,7 @@ def _open_merkle_multi_from_levels(levels_cpu: list, unique_sorted_indices: list
                 nxt_indices.append(idx >> 1)
                 i += 2
             else:
-                aux_hashes.append(bytes(lvl_arr[sib].tobytes()))
+                aux_hashes.append(node(lvl, sib))
                 nxt_indices.append(idx >> 1)
                 i += 1
         cur_indices = nxt_indices
@@ -1195,6 +1173,8 @@ class CudaBaseFoldCommitment:
         self.rounds = self.log_total - self.stop_log
         check_capacity(self.total_len, True)
         self._mmap_files = []
+        # Eight tables of at most 2**15 field elements occupy at most 4 MiB.
+        self._eq_cache = lru_cache(maxsize=8)(fp2_eq_table)
         profile = os.getenv("TS03_PROFILE") == "1"
         timings = {}
         last = time.perf_counter()
@@ -1279,7 +1259,7 @@ class CudaBaseFoldCommitment:
     def eval_mle(self, r_vec: list):
         from tokenscope.ts02_pcs import eval_mle_sparse_m61
         assert len(r_vec) == self.log_total
-        return eval_mle_sparse_m61(self.flat_m61, r_vec)
+        return eval_mle_sparse_m61(self.flat_m61, r_vec, eq_cache=self._eq_cache)
 
 
 def _eval_layer0_cosets_gpu(msg_gpu: cp.ndarray, unique_q: list, N: int, log_n: int) -> list:
@@ -1419,13 +1399,16 @@ def cuda_basefold_batch_open(
     k_prep_fp2 = mod.get_function("prep_basefold_fp2_kernel")
     k_full_leaf = mod.get_function("bf_hash_full_cw_leaves_kernel")
 
+    # Free cached scratch blocks before the largest contiguous allocations.
+    cp.get_default_memory_pool().free_all_blocks()
     g_gpu = cuda_accumulate_batch_eq_gpu(N, gammas, claims)
+    cp.get_default_memory_pool().free_all_blocks()
     msg_gpu = comm._msg_gpu if comm._msg_gpu is not None else cp.asarray(comm.flat_m61)
     f_gpu = None
 
     sumcheck_polys = []
     layer_roots = []
-    # Store intermediate layers (levels_cpu, cw_cpu) for layers >= 1 (memmap-backed when >= 2 GiB)
+    # Keep folded codewords and their authentication paths until the transcript selects queries.
     extra_layers = []
     open_mmaps = []
 
@@ -1445,30 +1428,23 @@ def cuda_basefold_batch_open(
         oma = fp2_sub(FP2_ONE, alpha)
 
         b_h = (half + 255) // 256
-        f_nxt = cp.empty((half, 2), dtype=cp.uint64)
+        params = (np.uint64(oma[0]), np.uint64(oma[1]), np.uint64(alpha[0]), np.uint64(alpha[1]), np.uint32(half))
+        # Thread i reads i and i+half and writes only i. The next kernel
+        # can use the discarded upper half for the first folded message.
+        k_f((b_h,), (256,), (g_gpu, g_gpu, *params))
         if rnd == 0:
-            k_f0(
-                (b_h,), (256,),
-                (msg_gpu, f_nxt, np.uint64(oma[0]), np.uint64(oma[1]), np.uint64(alpha[0]), np.uint64(alpha[1]), np.uint32(half)),
-            )
+            f_gpu = g_gpu[half:]
+            k_f0((b_h,), (256,), (msg_gpu, f_gpu, *params))
         else:
-            k_f(
-                (b_h,), (256,),
-                (f_gpu, f_nxt, np.uint64(oma[0]), np.uint64(oma[1]), np.uint64(alpha[0]), np.uint64(alpha[1]), np.uint32(half)),
-            )
-        f_gpu = f_nxt
-
-        # In-place race-free MSB fold on g_gpu (each thread i < half reads i and i+half, writes i!)
-        k_f(
-            (b_h,), (256,),
-            (g_gpu, g_gpu, np.uint64(oma[0]), np.uint64(oma[1]), np.uint64(alpha[0]), np.uint64(alpha[1]), np.uint32(half)),
-        )
+            f_nxt = cp.empty((half, 2), dtype=cp.uint64)
+            k_f((b_h,), (256,), (f_gpu, f_nxt, *params))
+            f_gpu = f_nxt
         g_gpu = g_gpu[:half]
         if rnd == 0 and comm._msg_gpu is None:
             del msg_gpu
             msg_gpu = None
             cp.get_default_memory_pool().free_all_blocks()
-        elif rnd == 1:
+        elif rnd == fold_log - 1:
             g_gpu = g_gpu.copy()
             cp.get_default_memory_pool().free_all_blocks()
 
@@ -1481,11 +1457,22 @@ def cuda_basefold_batch_open(
             gpu_ntt_fp2_inplace(cw_gpu)
             lh_gpu = cp.empty((n_leaves, 32), dtype=cp.uint8)
             k_full_leaf(((n_leaves + 255) // 256,), (256,), (cw_gpu, lh_gpu, np.uint32(n_leaves)))
+            # Only the first codeword is large enough to justify reserving
+            # device space until queries arrive. Allow room for Merkle parents
+            # and the later re-upload of the original message.
+            keep_device = False
+            if not extra_layers and comm._msg_gpu is None:
+                free, _ = cp.cuda.runtime.memGetInfo()
+                keep_device = free + cp.get_default_memory_pool().free_bytes() >= lh_gpu.nbytes
+            if keep_device:
+                cw_buf = cw_gpu
+            else:
+                cw_buf = _alloc_level_buf(cw_len, 2, np.uint64, open_mmaps)
+                cw_gpu.get(out=cw_buf)
+            del cw_gpu
             root_l, lvls_l = _build_merkle_levels_gpu_to_cpu(lh_gpu)
-            cw_buf = _alloc_level_buf(cw_len, 2, np.uint64, open_mmaps)
-            cw_buf[:] = cp.asnumpy(cw_gpu)
             extra_layers.append((lvls_l, cw_buf, n_leaves))
-            del cw_gpu, lh_gpu
+            del lh_gpu, cw_buf
             layer_roots.append(root_l)
             tr.absorb_bytes(tag + f":root:{len(layer_roots)}".encode(), root_l)
 
@@ -1515,13 +1502,13 @@ def cuda_basefold_batch_open(
             "aux_hashes": [h.hex() for h in aux_0],
         })
 
-        for li, (lvls_l, cw_cpu, n_leaves_l) in enumerate(extra_layers):
+        for lvls_l, codeword, n_leaves_l in extra_layers:
             cur_q = [q % n_leaves_l for q in cur_q]
             uniq = sorted(set(cur_q))
-            cosets = []
-            for j in uniq:
-                c = [[int(cw_cpu[j + b * n_leaves_l, 0]), int(cw_cpu[j + b * n_leaves_l, 1])] for b in range(8)]
-                cosets.append(c)
+            rows = codeword.reshape(8, n_leaves_l, 2)[:, uniq, :]
+            if isinstance(rows, cp.ndarray):
+                rows = rows.get()
+            cosets = rows.transpose(1, 0, 2).tolist()
             aux = _open_merkle_multi_from_levels(lvls_l, uniq)
             layer_openings.append({
                 "cosets": cosets,
@@ -1575,12 +1562,8 @@ def cuda_prove_rational_tree_gkr(
         rev_q.append(nxt_q)
         cur_p, cur_q = nxt_p, nxt_q
 
-    rev_p.reverse()
-    rev_q.reverse()
-    layers_p, layers_q = rev_p, rev_q
-
-    pr0 = cp.asnumpy(layers_p[0])
-    qr0 = cp.asnumpy(layers_q[0])
+    pr0 = cp.asnumpy(rev_p.pop())
+    qr0 = cp.asnumpy(rev_q.pop())
     p_root = (int(pr0[0, 0]), int(pr0[0, 1]))
     q_root = (int(qr0[0, 0]), int(qr0[0, 1]))
     if q_root == FP2_ZERO:
@@ -1593,8 +1576,10 @@ def cuda_prove_rational_tree_gkr(
 
     for ell in range(k):
         ltag = tag + f":l{ell}".encode()
-        p_next = layers_p[ell + 1]
-        q_next = layers_q[ell + 1]
+        # Only the next layer is needed. Recycle the smaller layers before
+        # allocating the final sumcheck's five large input and output arrays.
+        p_next = rev_p.pop()
+        q_next = rev_q.pop()
         half_ell = int(p_next.shape[0]) >> 1
 
         if ell == 0:
@@ -1664,7 +1649,6 @@ def cuda_prove_rational_tree_gkr(
             layer_proofs.append({"polys": polys, "fins": fins})
             del eq_a, p0_a, p1_a, q0_a, q1_a
 
-    del layers_p, layers_q
     cp.get_default_memory_pool().free_all_blocks()
     return {
         "p_root": p_root,

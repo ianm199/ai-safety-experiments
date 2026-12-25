@@ -27,6 +27,7 @@ export function comparePrompt(api, tokenizer, text, bit, count = 12) {
   const scores = new Int32Array(api.memory.buffer, api.scores(), 49152);
   const hidden = new Int32Array(api.memory.buffer, api.hidden(), 576 * 30);
   const baseline = [];
+  const offset = api.shared_values?.() ?? 0;
   function run(edit) {
     const ids = [...prompt],
       rankings = [],
@@ -34,16 +35,19 @@ export function comparePrompt(api, tokenizer, text, bit, count = 12) {
       score_changes = [];
     let shared = true;
     for (let p = 0; p < prompt.length + count - 1; p++) {
-      const id = api.forward(ids[p], p, edit);
+      const forward = edit !== -1 && shared && offset ? api.resume : api.forward;
+      const id = forward(ids[p], p, edit);
       if (id < 0) throw Error("The model reached an unsupported value. Try another prompt.");
-      if (edit === -1) baseline.push({ scores: scores.slice(), hidden: hidden.slice(), id });
-      if (shared) {
+      if (edit === -1) {
+        baseline.push({ scores: scores.slice(), hidden: hidden.slice(offset), id });
+        score_changes.push(0);
+      } else if (shared) {
         const ref = baseline[p];
         let changed = 0;
         for (let i = 0; i < scores.length; i++) changed += Number(scores[i] !== ref.scores[i]);
         score_changes.push(changed);
-        for (let i = 0; i < hidden.length; i++)
-          if (hidden[i] !== ref.hidden[i]) layer_changes[Math.floor(i / 576)]++;
+        for (let i = offset; i < hidden.length; i++)
+          if (hidden[i] !== ref.hidden[i - offset]) layer_changes[Math.floor(i / 576)]++;
         if (p >= prompt.length - 1 && id !== ref.id) shared = false;
       }
       if (p >= prompt.length - 1) {

@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 
 from tokenscope.canonical_luts import CANONICAL_LUT_SHA256, build_canonical_luts_numpy, build_canonical_rope_numpy
 from tokenscope.ts02_field import (
+    fp2_eq_table, fp2_arr_mul, fp2_mul, fp2_sub,
     P, FP2_ONE, primitive_root_of_unity, fp2_pow, fp2_arr_from_i64, fp2_ntt_rows, TS02Transcript,
 )
 from tokenscope.ts02_pcs import LigeroCommitment, PCS_NUM_QUERIES, pcs_batch_open, pcs_batch_verify
@@ -38,6 +39,30 @@ def test_canonical_luts_and_rope():
     assert cos_q14.shape == (128, 64) and sin_q14.shape == (128, 64)
     assert int(cos_q14[0, 0]) == 16384 and int(sin_q14[0, 0]) == 0
     print("PASS 1: Canonical LUTs & Decimal RoPE verified")
+
+
+def test_field_tables_and_products():
+    rng = np.random.default_rng(44)
+    # Check the scalar and vector paths against the defining product.
+    for n in (1, 63, 64, 65, 128):
+        a, b = rng.integers(0, P, size=(2, n, 2), dtype=np.uint64)
+        a[0] = (P - 1, 0)
+        b[0] = (P - 1, P - 1)
+        for rhs in (b, b[0]):
+            pairs = zip(a.tolist(), np.broadcast_to(rhs, a.shape).tolist())
+            np.testing.assert_array_equal(fp2_arr_mul(a, rhs), [fp2_mul(x, y) for x, y in pairs])
+
+    for k in (0, 1, 6, 7, 13):
+        point = [tuple(x) for x in rng.integers(0, P, size=(k, 2), dtype=np.uint64).tolist()]
+        table = fp2_eq_table(point)
+        assert table.shape == (1 << k, 2)
+        assert fp2_eq_table(point, length=0).shape == (0, 2)
+        np.testing.assert_array_equal(fp2_eq_table(point, length=5), table[:5])
+        for i in {0, 1 << (k // 2) if k else 0, (1 << k) - 1, 37 % (1 << k)}:
+            value = FP2_ONE
+            for bit, r in enumerate(point):
+                value = fp2_mul(value, r if i & (1 << bit) else fp2_sub(FP2_ONE, r))
+            assert tuple(table[i]) == value
 
 
 def test_fp2_ntt_and_pcs():
@@ -140,6 +165,7 @@ def test_ts02_zero_gap_and_attacks():
 
 if __name__ == "__main__":
     test_canonical_luts_and_rope()
+    test_field_tables_and_products()
     test_fp2_ntt_and_pcs()
     test_ts02_zero_gap_and_attacks()
     print("ALL CPU SUITE TESTS PASSED!")

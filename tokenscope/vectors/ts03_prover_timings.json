@@ -1,0 +1,257 @@
+{
+  "model": "SmolLM2-135M-Instruct, all 30 layers",
+  "prompt_tokens": [
+    504,
+    3575,
+    282,
+    4649,
+    314
+  ],
+  "generated_tokens": 12,
+  "proof_size_bytes": 2496739,
+  "sha256": "5106fc645f3bc308613e2bd0513507062fd8f61ec7fab0fa10da0b5d8bdec9fd",
+  "reference": "Before is the local prover after the four-layer optimization pass. It already includes the sparse commitment and coalesced evaluation kernels.",
+  "method": "One Colab session per GPU. A100 order was memory-only, before, then after. L4 order was before, then after. Each run used a fresh Python process. No simultaneous jobs on one instance. Weight preparation is reusable. The prove_only timer stops after both openings. The prove timer includes serialization and hashing. Total excludes loading model files. Host peak is process maximum resident memory.",
+  "mapping_threshold_gib": {
+    "A100": 32,
+    "L4": 6,
+    "T4 high-memory": 6
+  },
+  "runs": [
+    {
+      "hardware": "A100",
+      "variant": "before",
+      "status": "matched",
+      "peak_host_MiB": 59492.7,
+      "seconds": {
+        "commit": 27.783,
+        "prove": 127.928,
+        "total": 155.711
+      },
+      "phases_s": {
+        "pack": 6.79,
+        "commitment": 8.51,
+        "transformer_sumchecks": 89.29,
+        "lookup": 4.62,
+        "main_opening": 9.02,
+        "weight_opening": 9.58,
+        "prove_only": 127.81
+      },
+      "commitment_details_s": {
+        "weights": {
+          "setup_upload": 8.1622,
+          "prepare": 0.3957,
+          "ntt": 1.4753,
+          "hash": 0.3643,
+          "download": 6.3084,
+          "merkle": 4.8534
+        },
+        "witness": {
+          "setup_upload": 1.4308,
+          "prepare": 0.1715,
+          "ntt": 0.7132,
+          "hash": 0.1843,
+          "download": 3.1232,
+          "merkle": 2.4192
+        }
+      }
+    },
+    {
+      "hardware": "A100",
+      "variant": "earlier buffer release and fold reuse",
+      "status": "matched",
+      "peak_host_MiB": 48655.5,
+      "seconds": {
+        "commit": 22.511,
+        "prove": 129.838,
+        "total": 152.349
+      },
+      "phases_s": {
+        "pack": 6.8,
+        "commitment": 8.47,
+        "transformer_sumchecks": 90.56,
+        "lookup": 4.55,
+        "main_opening": 9.91,
+        "weight_opening": 9.48,
+        "prove_only": 129.76
+      },
+      "commitment_details_s": {
+        "weights": {
+          "setup_upload": 2.9068,
+          "prepare": 0.3957,
+          "ntt": 1.4754,
+          "hash": 0.3647,
+          "download": 6.2365,
+          "merkle": 4.8625
+        },
+        "witness": {
+          "setup_upload": 1.4291,
+          "prepare": 0.1715,
+          "ntt": 0.7133,
+          "hash": 0.183,
+          "download": 3.0921,
+          "merkle": 2.4112
+        }
+      }
+    },
+    {
+      "hardware": "A100",
+      "variant": "after",
+      "status": "matched",
+      "peak_host_MiB": 44891.4,
+      "seconds": {
+        "commit": 22.393,
+        "prove": 69.643,
+        "total": 92.036
+      },
+      "phases_s": {
+        "pack": 6.95,
+        "commitment": 8.42,
+        "transformer_sumchecks": 36.9,
+        "lookup": 3.24,
+        "main_opening": 7.66,
+        "weight_opening": 6.4,
+        "prove_only": 69.56
+      },
+      "commitment_details_s": {
+        "weights": {
+          "setup_upload": 2.8973,
+          "prepare": 0.3956,
+          "ntt": 1.4753,
+          "hash": 0.3639,
+          "download": 6.173,
+          "merkle": 4.8188
+        },
+        "witness": {
+          "setup_upload": 1.4421,
+          "prepare": 0.1714,
+          "ntt": 0.7072,
+          "hash": 0.1817,
+          "download": 3.0656,
+          "merkle": 2.3786
+        }
+      }
+    },
+    {
+      "hardware": "L4",
+      "variant": "before",
+      "status": "SIGKILL",
+      "last_observed_high_water_MiB": 50828,
+      "sumchecks_s": 88.62
+    },
+    {
+      "hardware": "L4",
+      "variant": "after",
+      "status": "matched",
+      "peak_host_MiB": 44863.2,
+      "seconds": {
+        "commit": 34.592,
+        "prove": 78.461,
+        "total": 113.053
+      },
+      "phases_s": {
+        "pack": 6.89,
+        "commitment": 11.68,
+        "transformer_sumchecks": 36.83,
+        "lookup": 3.81,
+        "main_opening": 9.39,
+        "weight_opening": 9.78,
+        "prove_only": 78.38
+      },
+      "commitment_details_s": {
+        "weights": {
+          "setup_upload": 8.3102,
+          "prepare": 0.7219,
+          "ntt": 7.7059,
+          "hash": 0.5668,
+          "download": 6.1132,
+          "merkle": 5.1224
+        },
+        "witness": {
+          "setup_upload": 1.4224,
+          "prepare": 0.3125,
+          "ntt": 3.6461,
+          "hash": 0.284,
+          "download": 3.0268,
+          "merkle": 2.5302
+        }
+      }
+    },
+    {
+      "hardware": "L4",
+      "variant": "after, repeat",
+      "status": "matched",
+      "peak_host_MiB": 44839.9,
+      "seconds": {
+        "commit": 29.478,
+        "prove": 79.067,
+        "total": 108.546
+      },
+      "phases_s": {
+        "pack": 6.95,
+        "commitment": 11.75,
+        "transformer_sumchecks": 37.59,
+        "lookup": 3.85,
+        "main_opening": 9.15,
+        "weight_opening": 9.7,
+        "prove_only": 78.99
+      },
+      "commitment_details_s": {
+        "weights": {
+          "setup_upload": 2.8937,
+          "prepare": 0.7254,
+          "ntt": 7.711,
+          "hash": 0.5709,
+          "download": 6.1888,
+          "merkle": 5.1526
+        },
+        "witness": {
+          "setup_upload": 1.4281,
+          "prepare": 0.3105,
+          "ntt": 3.6492,
+          "hash": 0.2862,
+          "download": 3.0782,
+          "merkle": 2.5443
+        }
+      }
+    },
+    {
+      "hardware": "T4 high-memory",
+      "variant": "after",
+      "status": "matched",
+      "peak_host_MiB": 44905.1,
+      "seconds": {
+        "commit": 36.728,
+        "prove": 86.121,
+        "total": 122.849
+      },
+      "phases_s": {
+        "pack": 7.04,
+        "commitment": 12.84,
+        "transformer_sumchecks": 37.51,
+        "lookup": 4.04,
+        "main_opening": 11.27,
+        "weight_opening": 13.35,
+        "prove_only": 86.04
+      },
+      "commitment_details_s": {
+        "weights": {
+          "setup_upload": 8.0946,
+          "prepare": 1.3203,
+          "ntt": 8.1284,
+          "hash": 0.9501,
+          "download": 6.2118,
+          "merkle": 5.7789
+        },
+        "witness": {
+          "setup_upload": 1.4324,
+          "prepare": 0.5632,
+          "ntt": 3.9258,
+          "hash": 0.4846,
+          "download": 3.0776,
+          "merkle": 2.8951
+        }
+      }
+    }
+  ]
+}

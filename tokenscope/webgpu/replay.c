@@ -29,7 +29,9 @@ typedef struct {
     MATRIX(head, V, D);
 } Model;
 
+enum { EDIT_LAYER = 17 };
 static Model model;
+static Int prefix[S][D];
 static Int logits[V], residual[N][D];
 static Byte keys[N][S][K];
 static Int scales[N][S][K / H], values[N][S][K];
@@ -135,14 +137,14 @@ static void attention(int l, int pos, Int *x, Int *out) {
 }
 
 // Position zero overwrites the first cached key and value. Later calls see only their own prefix.
-int forward(int token, int pos, int bit) {
+static int run(int token, int pos, int bit, int start) {
     if ((unsigned)token >= V || (unsigned)pos >= S || bit < -1 || bit > 7)
         return -1;
-    model.layer[17].down[0][351] = bit < 0 ? 0 : 1 << bit;
+    model.layer[EDIT_LAYER].down[0][351] = bit < 0 ? 0 : 1 << bit;
     Int x[D], y[D], z[D], gate[F], up[F];
     for (int i = 0; i < D; i++)
-        x[i] = model.embed[token][i];
-    for (int l = 0; l < N; l++) {
+        x[i] = start ? prefix[pos][i] : model.embed[token][i];
+    for (int l = start; l < N; l++) {
         Layer *m = &model.layer[l];
         norm(x, y, m->before);
         attention(l, pos, y, z);
@@ -161,6 +163,9 @@ int forward(int token, int pos, int bit) {
         for (int i = 0; i < D; i++)
             residual[l][i] = x[i] += y[i];
     }
+    if (bit == -1)
+        for (int i = 0; i < D; i++)
+            prefix[pos][i] = residual[EDIT_LAYER - 1][i];
     norm(x, y, model.final);
     PROJECT(y, logits, (&model), head);
     int best = 0;
@@ -169,3 +174,15 @@ int forward(int token, int pos, int bit) {
             best = i;
     return best;
 }
+
+int forward(int token, int pos, int bit) {
+    return run(token, pos, bit, 0);
+}
+
+// While tokens match, the original run already populated the lower layers' KV cache.
+// Only residuals at and above the edit are refreshed here.
+int resume(int token, int pos, int bit) {
+    return run(token, pos, bit, EDIT_LAYER);
+}
+
+int shared_values(void) { return EDIT_LAYER * D; }

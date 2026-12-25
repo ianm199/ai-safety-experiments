@@ -87,6 +87,7 @@ def forward_with_witness_ts03(model: ExactInt8CpuModel, seq_tokens: list) -> dic
     """
     S = len(seq_tokens)
     pos_ids = np.arange(S, dtype=np.int32)
+    causal = pos_ids[:, None] >= pos_ids[None, :]
     h = model.embed_q14[np.array(seq_tokens, dtype=np.int64)].copy()
     w = {"res_0": h.copy(), "layers": []}
 
@@ -121,14 +122,19 @@ def forward_with_witness_ts03(model: ExactInt8CpuModel, seq_tokens: list) -> dic
 
     def _do_linear(x_q14, w_i8, mw, bias):
         aq = _do_act_quant(x_q14)
-        y_i32 = (aq["x_i8"].astype(np.int64) @ w_i8.astype(np.int64).T).astype(np.int64)
+        # Each signed byte product has magnitude at most 2**14. Accumulate
+        # directly from bytes so the vocabulary matrix never needs a wide copy.
+        if w_i8.dtype == np.int8 and w_i8.shape[1] < (1 << 17):
+            y_i32 = np.einsum("ik,jk->ij", aq["x_i8"], w_i8, dtype=np.int32)
+        else:
+            y_i32 = aq["x_i8"].astype(np.int64) @ w_i8.astype(np.int64).T
         num = y_i32 * aq["step_x"].astype(np.int64)[:, None] * mw.astype(np.int64)[None, :] + (1 << (SHIFT_W - 1))
         y_unb = num >> SHIFT_W
         rem = num - (y_unb << SHIFT_W)
         y_q14 = (y_unb + (bias.astype(np.int64)[None, :] if bias is not None else 0)).astype(np.int32)
         y_sh = y_q14.astype(np.int64) + Y_Q14_OFFSET
         aq.update({
-            "y_i32": y_i32.astype(np.int32),
+            "y_i32": y_i32.astype(np.int32, copy=False),
             "y_q14": y_q14,
             "r_hi": rem >> 16,
             "r_lo": rem & 65535,
@@ -203,31 +209,24 @@ def forward_with_witness_ts03(model: ExactInt8CpuModel, seq_tokens: list) -> dic
             score_q12[hh] = sc
             rem_sc[hh] = p2 - (sc << 14)
 
-            for sq in range(S):
-                row_sc = sc[sq, : sq + 1]
-                ka = int(np.argmax(row_sc))
-                ms = int(row_sc[ka])
-                max_s[hh, sq] = ms
-                k_argmax[hh, sq] = ka
-                for sk in range(sq + 1):
-                    raw_d = ms - int(sc[sq, sk])
-                    if raw_d >= LUT_SIZE - 1:
-                        diff_q12[hh, sq, sk] = LUT_SIZE - 1
-                        ed_clamped[hh, sq, sk] = 1
-                        ed_ov[hh, sq, sk] = raw_d - (LUT_SIZE - 1)
-                    else:
-                        diff_q12[hh, sq, sk] = raw_d
-                        ed_clamped[hh, sq, sk] = 0
-                        ed_ov[hh, sq, sk] = 0
-                    exp_w[hh, sq, sk] = int(model.luts["exp_q14"][diff_q12[hh, sq, sk]])
-                den = int(np.sum(exp_w[hh, sq, : sq + 1]))
-                denom[hh, sq] = den
-                av = exp_w[hh, sq, : sq + 1] @ v_3[: sq + 1, kvh, :]
-                acc_v[hh, sq] = av
-                half_d = den >> 1
-                ao = np.where(av >= 0, (av + half_d) // den, -((-av + half_d) // den))
-                attn_out_3[sq, hh] = ao.astype(np.int32)
-                r_attn[hh, sq] = av - ao * den
+            # The proof records raw scores above the diagonal, but every
+            # downstream attention witness must be zero there.
+            masked = np.where(causal, sc, np.iinfo(np.int64).min)
+            k_argmax[hh] = masked.argmax(axis=1)
+            max_s[hh] = masked.max(axis=1)
+            diff = np.where(causal, max_s[hh, :, None] - sc, 0)
+            diff_q12[hh] = np.minimum(diff, LUT_SIZE - 1)
+            ed_clamped[hh] = diff >= LUT_SIZE - 1
+            ed_ov[hh] = diff - diff_q12[hh]
+            exp_w[hh] = np.where(causal, model.luts["exp_q14"][diff_q12[hh]], 0)
+            denom[hh] = exp_w[hh].sum(axis=1)
+            den = denom[hh, :, None]
+            av = exp_w[hh] @ v_3[:, kvh, :]
+            acc_v[hh] = av
+            half_d = den >> 1
+            ao = np.where(av >= 0, (av + half_d) // den, -((-av + half_d) // den))
+            attn_out_3[:, hh] = ao
+            r_attn[hh] = av - ao * den
 
         attn_out = attn_out_3.reshape(S, model.D)
         lw["attn"] = {
@@ -636,12 +635,13 @@ def prove_ts03_inference(
     # Pack U16_POOL and compute BOTH direct and virtual-complement histograms!
     u16_buf = u16_inner.pack(u16_arrays)
     u16_ints = u16_buf[:, 0].astype(np.int64)
-    b_ints = build_u16_bounds_array(u16_inner, u16_bounds)
-    u16_comp_ints = b_ints - u16_ints
+    u16_comp_ints = build_u16_bounds_array(u16_inner, u16_bounds)
+    u16_comp_ints -= u16_ints
     assert np.all((u16_ints >= 0) & (u16_ints < LUT_SIZE)), "U16_POOL lower bound violated"
     assert np.all((u16_comp_ints >= 0) & (u16_comp_ints < LUT_SIZE)), "U16_POOL virtual upper bound violated"
     m_u16 = np.bincount(u16_ints, minlength=LUT_SIZE).astype(np.int64)
     m_u16_c = np.bincount(u16_comp_ints, minlength=LUT_SIZE).astype(np.int64)
+    del u16_ints
 
     def _pad_lut_pool(idx_list, val_list, lut_tbl):
         qi = np.concatenate(idx_list)
@@ -700,6 +700,7 @@ def prove_ts03_inference(
         _bilin_fn = _prove_deg3_bilin_zerocheck
         buf_main_fp2 = main_layout.pack(main_arrays)
         comm_main = BaseFoldCommitment(buf_main_fp2[:, 0].copy())
+    main_root, main_size = comm_main.root, comm_main.total_len
     t_comm = time.perf_counter()
     if verbose:
         print(f"  [TS03] pack={t_pack - t0:.2f}s | commit_main(2^{main_layout.log_total})={t_comm - t_pack:.2f}s", flush=True)
@@ -715,7 +716,7 @@ def prove_ts03_inference(
     tr.absorb_i32(b"seq_tokens", seq_tokens)
     tr.absorb_i32(b"gen_tokens", gen_tokens)
     tr.absorb_i32(b"claimed_max", claimed_max)
-    tr.absorb_bytes(b"root_main", comm_main.root)
+    tr.absorb_bytes(b"root_main", main_root)
 
     alpha_u16, beta_u16 = tr.squeeze_fp2(b"lu:u16:a"), tr.squeeze_fp2(b"lu:u16:b")
     alpha_u16c, beta_u16c = tr.squeeze_fp2(b"lu:u16c:a"), tr.squeeze_fp2(b"lu:u16c:b")
@@ -1425,7 +1426,7 @@ def prove_ts03_inference(
             _add_main("U16_POOL" if nm == "qk" else "m_u16", pt, v)
 
         lu_u16c_p, mc1c = cuda_prove_gkr_logup(
-            _to_m61_u64(u16_comp_ints), None, id_u64, None, main_arrays["m_u16_c"][:, 0], alpha_u16c, beta_u16c, tr, b"gkr:u16c"
+            u16_comp_ints.view(np.uint64), None, id_u64, None, main_arrays["m_u16_c"][:, 0], alpha_u16c, beta_u16c, tr, b"gkr:u16c"
         )
         for nm, pt, v in mc1c:
             if nm == "qk":
@@ -1460,7 +1461,11 @@ def prove_ts03_inference(
         tr.absorb_fp2(b"receipt:eval_fp", eval_fp)
         _add_main("lm_head:y_q14", r_fp, eval_fp)
 
+        # Openings read only the packed commitment and claims. Drop the
+        # intermediate witnesses before allocating the folded codewords.
+        del main_arrays, u16_arrays, u16_buf, u16_comp_ints, wit
         op_main = cuda_basefold_batch_open(comm_main, main_claims, tr, b"bf:main", num_queries=num_queries)
+        del comm_main, buf_main_m61
         t_om = time.perf_counter()
         op_wgt = cuda_basefold_batch_open(w_comm.comm, weight_claims, tr, b"bf:wgt", num_queries=num_queries)
         t_ow = time.perf_counter()
@@ -1518,7 +1523,7 @@ def prove_ts03_inference(
         "seq_tokens": seq_tokens,
         "gen_tokens": list(gen_tokens),
         "claimed_max": claimed_max,
-        "root_main": comm_main.root.hex(),
+        "root_main": main_root.hex(),
         "emb_row_evals": emb_row_evals,
         "layers": layer_proofs,
         "final_norm": fin_norm_p,
@@ -1538,7 +1543,7 @@ def prove_ts03_inference(
             "main_claims_n": len(main_claims),
             "inv_claims_n": 0,
             "weight_claims_n": len(weight_claims),
-            "w_main_elems": comm_main.total_len,
+            "w_main_elems": main_size,
             "w_wgt_elems": w_comm.comm.total_len,
         },
     }
