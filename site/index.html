@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>AI safety experiments</title>
+<meta name="description" content="Open experiments in AI safety by Ian McLaughlin, with code, results and the predictions that failed.">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f7f8,#1e2023);--ink:light-dark(#111214,#f0f1f2);--soft:light-dark(#4c5057,#b3b7bd);--line:light-dark(#b9bdc3,#43474d);--mark:light-dark(#b8430a,#ff9a5c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}.alt{background:var(--panel)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.06;font-weight:500;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:500;margin:0 0 14px;text-wrap:balance}
+p{max-width:68ch;margin:0 0 14px}a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.5}.soft{color:var(--soft)}
+dl{margin:28px 0 0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 32px;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}dd{margin:0;max-width:64ch}
+@media(max-width:640px){body{font-size:16px}dl div{grid-template-columns:1fr}}
+</style></head><body>
+<header class="band"><div class="in">
+<h1>AI safety experiments</h1>
+<p class="lead">Small, open experiments by Ian McLaughlin. Each section asks one question and publishes the code, the results and the predictions that failed.</p>
+<p><a href="https://github.com/ianm199/ai-safety-experiments">Everything on GitHub</a></p>
+</div></header>
+<main>
+<section class="band alt"><div class="in">
+<h2>Compute verification</h2>
+<p class="lead">Can an inspector who does not trust an AI operator check what the operator's chips did?</p>
+<p>So far, software can check that a logged reply is right. It cannot yet show that nothing else ran. The next line of defence is to limit what can leave the data centre.</p>
+<dl>
+<div><dt><a href="./compute-verification/">What an exact rerun misses</a></dt><dd>Start here. An inspector can rerun every logged step exactly and still miss a hidden message.</dd></div>
+<div><dt><a href="./compute-verification/evidence-map/">Evidence map</a></dt><dd>What 17 kinds of evidence can show about when, where and how a chip was used.</dd></div>
+<div><dt><a href="./compute-verification/tokenscope/">TokenScope</a></dt><dd>Check a proof of a small model's reply in your browser, without downloading the model.</dd></div>
+<div><dt><a href="./compute-verification/signing/">Signed chips</a></dt><dd>What an H100's signature says about the chip, and what it leaves out about the work.</dd></div>
+<div><dt><a href="https://github.com/ianm199/ai-safety-experiments/tree/main/compute-verification">Code and results</a></dt><dd>All five projects, the raw runs and the ledger of predictions.</dd></div>
+</dl>
+</div></section>
+</main>
+<footer class="band"><div class="in"><p class="soft">Most tests ran once, with small models on single chips. AI agents did much of the work, including most of the code and text.</p></div></footer>
+</body></html>

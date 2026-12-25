@@ -3,4 +3,5 @@ __pycache__/
 *.proof
 *.tar.gz
 .DS_Store
-early-work/webgpu-demo/model/
+compute-verification/early-work/webgpu-demo/model/
+/_site/

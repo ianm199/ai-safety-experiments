@@ -278,7 +278,7 @@ summary{font-weight:600;cursor:pointer;padding:8px 0}
 <div class="wrap">
   <nav>
     <a class="logo" href="../"><svg width="31" height="28" viewBox="0 0 31 28" aria-hidden="true"><path d="M2 18l13 7 14-7M2 12l13 7 14-7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M1 7l14-7 15 7-15 7Z" fill="var(--teal)"/></svg>TokenScope</a>
-    <div class="links"><a href="#scores">Scores</a><a href="#proof">Proof</a><a href="#tools">Verifier</a><a href="https://github.com/ianm199/ai-compute-verification/tree/main/tokenscope">GitHub ↗</a></div>
+    <div class="links"><a href="#scores">Scores</a><a href="#proof">Proof</a><a href="#tools">Verifier</a><a href="https://github.com/ianm199/ai-safety-experiments/tree/main/compute-verification/tokenscope">GitHub ↗</a></div>
   </nav>
   <header class="intro">
     <h1>Retroactive Proof of Inference</h1>
@@ -425,7 +425,7 @@ summary{font-weight:600;cursor:pointer;padding:8px 0}
     <p><strong>The demo signer claims every run came from that model.</strong> The browser checks the Ed25519 signature with a public test key. It compares token IDs first. When they match, it compares the signed fingerprint against the proof. A mismatch exposes a false claim. Someone could still sign cached results. The proof alone cannot identify which weight changed.</p>
     <p><strong>The chart comes from a separate CPU replay.</strong> We changed the byte at <code>layers[17].down_proj_w[0,351]</code>. Each bit button selects one recorded edit of the same byte. A bit is one binary digit of this number. Four edits preserved every token. The other four changed the reply. INT4 rounds projection weights to 15 levels. The signature covers token IDs and the score fingerprint. The original edit, layer measurements and number of changed scores require the replay to reproduce.</p>
     <p>The demo key is public and anyone can sign a sample. Device identity, execution time and the complete security bound remain open. Check the original proof and try your own provider key below.</p>
-    <div class="btn-row"><a download="honest_smollm2_30l.ts03b" href="./wasm/honest_smollm2_30l.ts03b">Download proof</a><a download="one-bit.json" href="./wasm/one-bit.json">Download all runs</a><a href="https://github.com/ianm199/ai-compute-verification/tree/main/tokenscope">Source repository</a></div>
+    <div class="btn-row"><a download="honest_smollm2_30l.ts03b" href="./wasm/honest_smollm2_30l.ts03b">Download proof</a><a download="one-bit.json" href="./wasm/one-bit.json">Download all runs</a><a href="https://github.com/ianm199/ai-safety-experiments/tree/main/compute-verification/tokenscope">Source repository</a></div>
     <p>From the project root, run the following command with Python and NumPy. It downloads the pinned checkpoint once and checks every record.</p>
     <pre>python3 -m scripts.replay_one_bit ./smol --download</pre>
     <details><summary>Inspect this signed receipt and the proof result</summary><pre id="experiment-data"></pre></details>
@@ -526,7 +526,7 @@ summary{font-weight:600;cursor:pointer;padding:8px 0}
   </details>
   <footer>
     <span>TokenScope TS03 &middot; Zero-dependency Rust/WASM verifier (<code>crates/tokenscope-core</code>)</span>
-    <span><a href="../">Home</a> &middot; <a href="../paper/">Paper</a> &middot; <a href="https://github.com/ianm199/ai-compute-verification/tree/main/tokenscope">Source Code</a></span>
+    <span><a href="../">Home</a> &middot; <a href="../paper/">Paper</a> &middot; <a href="https://github.com/ianm199/ai-safety-experiments/tree/main/compute-verification/tokenscope">Source Code</a></span>
   </footer>
 </div>
 

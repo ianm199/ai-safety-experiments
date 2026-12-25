@@ -1,7 +1,7 @@
 # Raw run output
 
 One folder per GPU run, named by UTC time and label. Three large files are in the
-[research-data-2026-12 release](https://github.com/ianm199/ai-compute-verification/releases/tag/research-data-2026-12):
+[research-data-2026-12 release](https://github.com/ianm199/ai-safety-experiments/releases/tag/research-data-2026-12):
 
 | Release file | Goes to |
 |---|---|

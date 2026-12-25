@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the self-contained static GitHub Pages bundle in _site/:
+ * Builds TokenScope's static pages in _site/. The repository's tools/build_site.mjs adds them to the public site:
  *   /           -> site/index.html (TokenScope landing page)
  *   /paper/     -> Formal HTML paper + LaTeX (.tex) + BibTeX (.bib)
  *   /auditor/   -> 28-Layer Auditor UI + archived L4 session JSON (zero GPU needed)
@@ -91,7 +91,7 @@ const receipts = fs.readFileSync(path.join(verifier, "ts03-receipt.js"), "utf8")
 const standalone = fs.readFileSync(path.join(verifier, "index.html"), "utf8")
   .replace('<script src="./ts03-receipt.js"></script>', () =>
     `<script type="application/json" id="assets">${JSON.stringify(embedded)}</script><script>${receipts}</script>`)
-  .replaceAll('href="../', 'href="https://ianm199.github.io/ai-compute-verification/');
+  .replaceAll('href="../', 'href="https://ianm199.github.io/ai-safety-experiments/compute-verification/tokenscope/');
 fs.writeFileSync(path.join(verifier, "tokenscope.html"), standalone);
 
 // Only custom prompts need the full integer checkpoint.
@@ -115,16 +115,6 @@ for (const fn of ["index.html", "engine.js", "shaders.js", "tokenizer.js"]) {
 for (const fn of ["tokenscope_core.wasm", "honest_2layer_ts02.ts02b", "honest_2layer_ts03.ts03b"]) {
   const src = path.join(ROOT, "webgpu", "wasm", fn);
   if (fs.existsSync(src)) copyFile(src, path.join(OUT, "demo", "wasm", fn));
-}
-
-// Pages from the other projects in this repository
-for (const [input, output] of [
-  ["writeups/exact-rerun/index.html", ""],
-  ["writeups/december-review/index.html", "review"],
-  ["chip-identity/index.html", "signing"],
-  ["framework/evidence-map.html", "evidence-map"],
-]) {
-  copyFile(path.join(ROOT, "..", input), path.join(OUT, "research", output, "index.html"));
 }
 
 // 5. Spec + Golden Vectors + Benchmark Artifacts

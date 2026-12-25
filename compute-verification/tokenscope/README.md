@@ -2,10 +2,10 @@
 
 **Zero-Weight Cryptographic Proof of LLM Inference (`TS03`), Signed Receipts (`TS03R2`), and Deterministic Exact-`INT8` Execution**
 
-[![Live 30L TS03 Verifier](https://img.shields.io/badge/Live_30L_WASM_Verifier-SmolLM2--135M-0b726b)](https://ianm199.github.io/ai-compute-verification/ts03/)
-[![Technical Paper v0.3.0](https://img.shields.io/badge/Paper_v0.3.0-HTML_%26_PDF-186b45)](https://ianm199.github.io/ai-compute-verification/paper/)
+[![Live 30L TS03 Verifier](https://img.shields.io/badge/Live_30L_WASM_Verifier-SmolLM2--135M-0b726b)](https://ianm199.github.io/ai-safety-experiments/compute-verification/tokenscope/ts03/)
+[![Technical Paper v0.3.0](https://img.shields.io/badge/Paper_v0.3.0-HTML_%26_PDF-186b45)](https://ianm199.github.io/ai-safety-experiments/compute-verification/tokenscope/paper/)
 [![Protocol Spec](https://img.shields.io/badge/Spec-TS03_%2B_TS03R-186b45)](docs/SPEC.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
 TokenScope lets a client check a greedy answer against a pinned integer model. The client holds the prompt, decoding contract and provider key. A third party with the public weights can replay the answer. A browser can verify a disputed result from a proof without downloading those weights.
 
@@ -19,9 +19,9 @@ TokenScope is one project in a [wider study of verifying AI compute](../README.m
 
 A valid receipt can describe a cached result. A proof can be generated later on different hardware. Neither establishes the device, execution time, physical work, subsequent use of the output or completeness of a provider's logs.
 
-- **Live 30-Layer Browser Verifier (Zero GPU, Zero Weights):** https://ianm199.github.io/ai-compute-verification/ts03/
-- **Technical Paper (`v0.3.0`, HTML / PDF / LaTeX):** https://ianm199.github.io/ai-compute-verification/paper/ · [`paper/tokenscope.pdf`](paper/tokenscope.pdf)
-- **Project Homepage:** https://ianm199.github.io/ai-compute-verification/
+- **Live 30-Layer Browser Verifier (Zero GPU, Zero Weights):** https://ianm199.github.io/ai-safety-experiments/compute-verification/tokenscope/ts03/
+- **Technical Paper (`v0.3.0`, HTML / PDF / LaTeX):** https://ianm199.github.io/ai-safety-experiments/compute-verification/tokenscope/paper/ · [`paper/tokenscope.pdf`](paper/tokenscope.pdf)
+- **Project Homepage:** https://ianm199.github.io/ai-safety-experiments/compute-verification/tokenscope/
 - **Specs & Roadmap:** [`docs/SPEC.md`](docs/SPEC.md) · [`docs/VLLM_INTEGRATION_SPEC.md`](docs/VLLM_INTEGRATION_SPEC.md) · [`ROADMAP.md`](ROADMAP.md)
 
 ---
@@ -195,4 +195,4 @@ python3 scripts/run_vllm_parity.py
 
 ## License
 
-MIT License — see [`LICENSE`](../LICENSE).
+MIT License — see [`LICENSE`](../../LICENSE).
