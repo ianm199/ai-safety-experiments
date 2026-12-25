@@ -1,0 +1,50 @@
+/tmp/ipykernel_807/3150202997.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[D2 Fused Lossless BF16 Nibble-LUT Register GEMV] GPU=NVIDIA L4
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<02:50,  1.98it/s]
+Loading weights:   2%|▏         | 6/339 [00:00<00:26, 12.49it/s]
+Loading weights:   5%|▌         | 18/339 [00:00<00:08, 36.58it/s]
+Loading weights:   9%|▉         | 30/339 [00:00<00:05, 54.69it/s]
+Loading weights:  12%|█▏        | 42/339 [00:00<00:04, 67.99it/s]
+Loading weights:  16%|█▌        | 54/339 [00:01<00:03, 77.72it/s]
+Loading weights:  19%|█▉        | 66/339 [00:01<00:03, 84.46it/s]
+Loading weights:  23%|██▎       | 78/339 [00:01<00:02, 89.26it/s]
+Loading weights:  26%|██▌       | 88/339 [00:01<00:02, 87.58it/s]
+Loading weights:  30%|███       | 102/339 [00:01<00:02, 96.54it/s]
+Loading weights:  34%|███▎      | 114/339 [00:01<00:02, 98.10it/s]
+Loading weights:  37%|███▋      | 126/339 [00:01<00:02, 99.15it/s]
+Loading weights:  41%|████      | 138/339 [00:01<00:02, 99.81it/s]
+Loading weights:  44%|████▍     | 150/339 [00:02<00:01, 100.32it/s]
+Loading weights:  48%|████▊     | 162/339 [00:02<00:01, 100.61it/s]
+Loading weights:  51%|█████▏    | 174/339 [00:02<00:01, 100.97it/s]
+Loading weights:  55%|█████▍    | 186/339 [00:02<00:01, 100.51it/s]
+Loading weights:  58%|█████▊    | 198/339 [00:02<00:01, 100.19it/s]
+Loading weights:  62%|██████▏   | 210/339 [00:02<00:01, 99.86it/s] 
+Loading weights:  65%|██████▌   | 222/339 [00:02<00:01, 100.08it/s]
+Loading weights:  69%|██████▉   | 234/339 [00:02<00:01, 100.27it/s]
+Loading weights:  73%|███████▎  | 246/339 [00:02<00:00, 100.60it/s]
+Loading weights:  76%|███████▌  | 258/339 [00:03<00:00, 99.88it/s] 
+Loading weights:  80%|███████▉  | 270/339 [00:03<00:00, 99.95it/s]
+Loading weights:  83%|████████▎ | 282/339 [00:03<00:00, 100.39it/s]
+Loading weights:  87%|████████▋ | 294/339 [00:03<00:00, 100.56it/s]
+Loading weights:  90%|█████████ | 306/339 [00:03<00:00, 100.80it/s]
+Loading weights:  94%|█████████▍| 318/339 [00:03<00:00, 100.00it/s]
+Loading weights:  97%|█████████▋| 330/339 [00:03<00:00, 100.26it/s]
+Loading weights: 100%|██████████| 339/339 [00:03<00:00, 88.30it/s] 
+[D2] qwen7b_q_proj_3584x3584      B=1 | cuBLAS=0.0473ms (542.9GB/s) | RawGEMV=0.0270ms | Fused=0.0320ms (803.1 eff / 602.3 phys GB/s) | vs_cuBLAS=1.479x vs_Raw=0.845x | diff=1.43e-06 exact=False
+[D2] qwen7b_q_proj_3584x3584      B=2 | cuBLAS=0.0475ms (540.6GB/s) | RawGEMV=0.0321ms | Fused=0.0393ms (654.5 eff / 490.9 phys GB/s) | vs_cuBLAS=1.211x vs_Raw=0.817x | diff=1.43e-06 exact=False
+[D2] qwen7b_q_proj_3584x3584      B=4 | cuBLAS=0.0478ms (537.2GB/s) | RawGEMV=0.0445ms | Fused=0.0537ms (478.1 eff / 358.6 phys GB/s) | vs_cuBLAS=0.890x vs_Raw=0.829x | diff=2.86e-06 exact=False
+[D2] qwen7b_q_proj_3584x3584      B=8 | cuBLAS=0.0486ms (528.8GB/s) | RawGEMV=0.0764ms | Fused=0.0898ms (286.2 eff / 214.7 phys GB/s) | vs_cuBLAS=0.541x vs_Raw=0.851x | diff=2.86e-06 exact=False
+[D2] qwen7b_gate_proj_18944x3584  B=1 | cuBLAS=0.5516ms (246.2GB/s) | RawGEMV=0.5350ms | Fused=0.4416ms (307.5 eff / 230.6 phys GB/s) | vs_cuBLAS=1.249x vs_Raw=1.211x | diff=1.91e-06 exact=False
+[D2] qwen7b_gate_proj_18944x3584  B=2 | cuBLAS=0.5861ms (231.7GB/s) | RawGEMV=0.5529ms | Fused=0.4489ms (302.5 eff / 226.9 phys GB/s) | vs_cuBLAS=1.306x vs_Raw=1.232x | diff=2.86e-06 exact=False
+[D2] qwen7b_gate_proj_18944x3584  B=4 | cuBLAS=0.5872ms (231.2GB/s) | RawGEMV=0.5635ms | Fused=0.4778ms (284.2 eff / 213.2 phys GB/s) | vs_cuBLAS=1.229x vs_Raw=1.179x | diff=1.19e-06 exact=False
+[D2] qwen7b_gate_proj_18944x3584  B=8 | cuBLAS=0.5918ms (229.4GB/s) | RawGEMV=0.5858ms | Fused=0.6021ms (225.5 eff / 169.2 phys GB/s) | vs_cuBLAS=0.983x vs_Raw=0.973x | diff=2.38e-06 exact=False
+[D2] qwen7b_down_proj_3584x18944  B=1 | cuBLAS=0.5525ms (245.8GB/s) | RawGEMV=0.5309ms | Fused=0.4372ms (310.6 eff / 233.0 phys GB/s) | vs_cuBLAS=1.264x vs_Raw=1.214x | diff=2.68e-06 exact=False
+[D2] qwen7b_down_proj_3584x18944  B=2 | cuBLAS=0.5755ms (236.0GB/s) | RawGEMV=0.5535ms | Fused=0.4439ms (305.9 eff / 229.4 phys GB/s) | vs_cuBLAS=1.296x vs_Raw=1.247x | diff=2.38e-06 exact=False
+[D2] qwen7b_down_proj_3584x18944  B=4 | cuBLAS=0.5737ms (236.7GB/s) | RawGEMV=0.5714ms | Fused=0.5036ms (269.6 eff / 202.2 phys GB/s) | vs_cuBLAS=1.139x vs_Raw=1.135x | diff=3.34e-06 exact=False
+[D2] qwen7b_down_proj_3584x18944  B=8 | cuBLAS=0.5764ms (235.6GB/s) | RawGEMV=0.7494ms | Fused=0.5361ms (253.3 eff / 190.0 phys GB/s) | vs_cuBLAS=1.075x vs_Raw=1.398x | diff=2.38e-06 exact=False
+D2_DONE
+RUNNER_META:{"label": "w6_d2_fused_bf16", "rc": 0, "wall_s": 17.505, "remote_dir": "/content/gpu-verify-lab/runs/20261212T155631Z-w6_d2_fused_bf16"}

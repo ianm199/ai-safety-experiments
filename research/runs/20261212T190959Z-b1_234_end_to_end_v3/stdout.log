@@ -1,0 +1,85 @@
+/tmp/ipykernel_567/3377278339.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[Bucket 1 Production-Real Proof-of-Inference End-to-End Suite] GPU=NVIDIA L4
+
+==================== [B1 E2E] Qwen/Qwen2.5-1.5B-Instruct ====================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 15/338 [00:00<00:02, 144.11it/s]
+Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 331.89it/s]
+Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 383.25it/s]
+Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 421.62it/s]
+Loading weights:  62%|██████▏   | 209/338 [00:00<00:00, 439.09it/s]
+Loading weights:  78%|███████▊  | 263/338 [00:00<00:00, 471.10it/s]
+Loading weights:  92%|█████████▏| 311/338 [00:00<00:00, 462.34it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 432.84it/s]
+[B1] Loaded exact-INT8 Qwen/Qwen2.5-1.5B-Instruct | digest=144e56699ce5b653...
+[B1 Honest Serve] req=req-5a4915b1a849 | decode=6471.7ms (4.9 tok/s) | text=' Verifying public-weight LLM inference is cheaper than zero-knowledge ML because it does not require the generation and '
+[B1 Post-Hoc Prove] prefill_replay=227.4ms | crypto=1539.62ms | total_prove=1793.41ms | proof=254.11 KB
+[B1 Honest Verify] {'accepted': True, 'failed_check': None, 'n_layers_verified': 28, 'projections_verified': 197, 'verify_transcript_ms': 43.68, 'verify_weight_fold_ms': 589.62, 'verify_total_ms': 682.11, 'proof_kb': 254.11}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 15/338 [00:00<00:02, 145.34it/s]
+Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 334.46it/s]
+Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 394.50it/s]
+Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 414.84it/s]
+Loading weights:  63%|██████▎   | 212/338 [00:00<00:00, 454.98it/s]
+Loading weights:  77%|███████▋  | 261/338 [00:00<00:00, 465.70it/s]
+Loading weights:  91%|█████████ | 308/338 [00:00<00:00, 465.84it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 438.31it/s]
+[B1 Zero-Trust CLI Subprocess] ACCEPTED (908.38 ms total, 607.8 ms W-fold)
+[B1 Red-Team cheat1_silent_int4      ] CAUGHT -> L5:gate_proj:public_weight_mismatch
+[B1 Red-Team cheat2_model_swap       ] CAUGHT -> L0:q_proj:public_weight_mismatch
+[B1 Red-Team cheat3_1step_lora       ] CAUGHT -> L10:up_proj:public_weight_mismatch
+[B1 Red-Team cheat4_l17_1bit_tamper  ] CAUGHT -> L17:down_proj:public_weight_mismatch
+[B1 Red-Team cheat5_output_forgery   ] CAUGHT -> prompt_or_seq_tokens_mismatch
+[B1 SUMMARY] Qwen/Qwen2.5-1.5B-Instruct | decode=6471.7ms | post-hoc prove=1793.4ms | 1% fleet audit tax=0.277% | proof=254.11 KB | verify=682.11ms | 5/5 cheats CAUGHT!
+
+==================== [B1 E2E] Qwen/Qwen2.5-7B-Instruct ====================
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<01:28,  3.82it/s]
+Loading weights:   1%|          | 2/339 [00:00<01:30,  3.72it/s]
+Loading weights:   2%|▏         | 6/339 [00:00<00:27, 12.29it/s]
+Loading weights:   5%|▌         | 18/339 [00:00<00:08, 37.79it/s]
+Loading weights:   9%|▉         | 30/339 [00:00<00:05, 56.36it/s]
+Loading weights:  12%|█▏        | 42/339 [00:00<00:04, 69.52it/s]
+Loading weights:  16%|█▌        | 54/339 [00:01<00:03, 78.96it/s]
+Loading weights:  19%|█▉        | 66/339 [00:01<00:03, 85.64it/s]
+Loading weights:  23%|██▎       | 78/339 [00:01<00:02, 90.29it/s]
+Loading weights:  27%|██▋       | 90/339 [00:01<00:02, 93.67it/s]
+Loading weights:  30%|███       | 102/339 [00:01<00:02, 95.80it/s]
+Loading weights:  34%|███▎      | 114/339 [00:01<00:02, 97.03it/s]
+Loading weights:  37%|███▋      | 126/339 [00:01<00:02, 98.63it/s]
+Loading weights:  41%|████      | 138/339 [00:01<00:02, 99.81it/s]
+Loading weights:  44%|████▍     | 150/339 [00:02<00:01, 100.09it/s]
+Loading weights:  48%|████▊     | 162/339 [00:02<00:01, 100.81it/s]
+Loading weights:  51%|█████▏    | 174/339 [00:02<00:01, 101.16it/s]
+Loading weights:  55%|█████▍    | 186/339 [00:02<00:01, 101.15it/s]
+Loading weights:  58%|█████▊    | 198/339 [00:02<00:01, 101.30it/s]
+Loading weights:  62%|██████▏   | 210/339 [00:02<00:01, 100.91it/s]
+Loading weights:  65%|██████▌   | 221/339 [00:02<00:01, 98.08it/s] 
+Loading weights:  69%|██████▊   | 233/339 [00:02<00:01, 99.43it/s]
+Loading weights:  73%|███████▎  | 246/339 [00:03<00:00, 102.61it/s]
+Loading weights:  76%|███████▌  | 257/339 [00:03<00:00, 99.29it/s] 
+Loading weights:  80%|███████▉  | 270/339 [00:03<00:00, 102.30it/s]
+Loading weights:  83%|████████▎ | 282/339 [00:03<00:00, 102.02it/s]
+Loading weights:  87%|████████▋ | 294/339 [00:03<00:00, 102.03it/s]
+Loading weights:  90%|█████████ | 306/339 [00:03<00:00, 101.99it/s]
+Loading weights:  94%|█████████▍| 318/339 [00:03<00:00, 101.82it/s]
+Loading weights:  97%|█████████▋| 330/339 [00:03<00:00, 101.60it/s]
+Loading weights: 100%|██████████| 339/339 [00:03<00:00, 88.08it/s] 
+[B1] Loaded exact-INT8 Qwen/Qwen2.5-7B-Instruct | digest=15b7211bc3b17fae...
+[B1 Honest Serve] req=req-0953f0850f09 | decode=6548.6ms (4.9 tok/s) | text=' \n\nVerifying public-weight LLM inference is cheaper than zero-knowledge ML because it leverages pre-computed public weig'
+[B1 Post-Hoc Prove] prefill_replay=249.22ms | crypto=1748.11ms | total_prove=2030.63ms | proof=300.01 KB
+[B1 Honest Verify] {'accepted': True, 'failed_check': None, 'n_layers_verified': 28, 'projections_verified': 197, 'verify_transcript_ms': 43.14, 'verify_weight_fold_ms': 754.16, 'verify_total_ms': 846.65, 'proof_kb': 300.01}
+[B1 Red-Team cheat1_silent_int4      ] CAUGHT -> L5:gate_proj:public_weight_mismatch
+[B1 Red-Team cheat2_model_swap       ] CAUGHT -> L0:q_proj:public_weight_mismatch
+[B1 Red-Team cheat3_1step_lora       ] CAUGHT -> L10:up_proj:public_weight_mismatch
+[B1 Red-Team cheat4_l17_1bit_tamper  ] CAUGHT -> L17:down_proj:public_weight_mismatch
+[B1 Red-Team cheat5_output_forgery   ] CAUGHT -> prompt_or_seq_tokens_mismatch
+[B1 SUMMARY] Qwen/Qwen2.5-7B-Instruct | decode=6548.6ms | post-hoc prove=2030.6ms | 1% fleet audit tax=0.310% | proof=300.01 KB | verify=846.65ms | 5/5 cheats CAUGHT!
+B1_E2E_DONE
+RUNNER_META:{"label": "b1_234_end_to_end_v3", "rc": 0, "wall_s": 193.895, "remote_dir": "/content/gpu-verify-lab/runs/20261212T190959Z-b1_234_end_to_end_v3"}

@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T010450Z-e1_telemetry",
+ "adopted": true,
+ "source": "../runs/20261212T010450Z-e1_telemetry",
+ "problem": null,
+ "label": "e1_telemetry",
+ "start": "2026-12-12T01:04:50Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "8d9b3f8f457c1abd33c4d379f2679e26123f67de981cae4418af44ce296d46cf",
+   "bytes": 10914
+  },
+  "stdout.log": {
+   "sha256": "4991a91c90085f634a59a0bdfe75c284b19bfcb142c14e3a6fb5acd9aff161a5",
+   "bytes": 142
+  }
+ }
+}

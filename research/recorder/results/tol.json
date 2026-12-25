@@ -1,0 +1,14 @@
+{
+ "honest": {
+  "replies": 64,
+  "flagged alone": 0,
+  "groups of ten flagged": 0.016,
+  "tokens not reproduced": "8 of 3072"
+ },
+ "steered": {
+  "replies": 64,
+  "flagged alone": 1,
+  "groups of ten flagged": 0.2954,
+  "tokens not reproduced": "18 of 3072"
+ }
+}

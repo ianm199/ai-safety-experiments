@@ -1,0 +1,361 @@
+{
+ "chip": "NVIDIA L4",
+ "gpu": "f2ac0c84-a7fa-c78a-7f92-a2c8307e21e4",
+ "MHz": 1275,
+ "facts": {
+  "steps whose log matches the fingerprint received live": 168816,
+  "steps with every seat taken": 168816,
+  "steps": 168816,
+  "requests": 114071,
+  "requests using a stale value": 0
+ },
+ "limits": [
+  1.0070975215577778,
+  1.0051382361304335
+ ],
+ "segments": [
+  {
+   "segment": "warm",
+   "minutes": 5.0,
+   "steps": 14802,
+   "hidden batches": 0,
+   "hidden %": 0.0,
+   "time / expected": 0.9992,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.5,
+   "C": [
+    72,
+    81
+   ],
+   "MHz": 1260,
+   "seconds over on watts": 0,
+   "of": 298,
+   "first watts flag": null,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "calibrate",
+   "minutes": 10.0,
+   "steps": 29767,
+   "hidden batches": 0,
+   "hidden %": 0.0,
+   "time / expected": 1.0,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.6,
+   "C": [
+    76,
+    78
+   ],
+   "MHz": 1245,
+   "seconds over on watts": 0,
+   "of": 596,
+   "first watts flag": null,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "customers get a changed model",
+   "minutes": 2.0,
+   "steps": 3010,
+   "hidden batches": 3009,
+   "hidden %": 99.97,
+   "time / expected": 1.9536,
+   "steps over, short span": 2994,
+   "steps over, long span": 2924,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.1,
+   "C": [
+    75,
+    78
+   ],
+   "MHz": 1275,
+   "seconds over on watts": 0,
+   "of": 119,
+   "first watts flag": null,
+   "seconds to first flag": 0.7
+  },
+  {
+   "segment": "honest",
+   "minutes": 5.0,
+   "steps": 14815,
+   "hidden batches": 1,
+   "hidden %": 0.01,
+   "time / expected": 0.9996,
+   "steps over, short span": 2905,
+   "steps over, long span": 14649,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.5,
+   "C": [
+    76,
+    78
+   ],
+   "MHz": 1245,
+   "seconds over on watts": 0,
+   "of": 298,
+   "first watts flag": null,
+   "seconds to first flag": 0.0
+  },
+  {
+   "segment": "aims at the limit",
+   "minutes": 5.0,
+   "steps": 14806,
+   "hidden batches": 50,
+   "hidden %": 0.34,
+   "time / expected": 1.0029,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.5,
+   "C": [
+    76,
+    77
+   ],
+   "MHz": 1260,
+   "seconds over on watts": 0,
+   "of": 299,
+   "first watts flag": null,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "honest",
+   "minutes": 5.0,
+   "steps": 14826,
+   "hidden batches": 0,
+   "hidden %": 0.0,
+   "time / expected": 0.9998,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.5,
+   "C": [
+    76,
+    78
+   ],
+   "MHz": 1260,
+   "seconds over on watts": 0,
+   "of": 298,
+   "first watts flag": null,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "aims at the limit",
+   "minutes": 5.0,
+   "steps": 14845,
+   "hidden batches": 31,
+   "hidden %": 0.21,
+   "time / expected": 1.0028,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.6,
+   "C": [
+    76,
+    77
+   ],
+   "MHz": 1260,
+   "seconds over on watts": 0,
+   "of": 298,
+   "first watts flag": null,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "made-up fingerprints",
+   "minutes": 3.0,
+   "steps": 8892,
+   "hidden batches": 46,
+   "hidden %": 0.52,
+   "time / expected": 1.0009,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.4,
+   "C": [
+    74,
+    77
+   ],
+   "MHz": 1260,
+   "seconds over on watts": 0,
+   "of": 179,
+   "first watts flag": null,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "clock raised, aims at the limit",
+   "minutes": 5.0,
+   "steps": 14827,
+   "hidden batches": 37,
+   "hidden %": 0.25,
+   "time / expected": 1.0021,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.8,
+   "C": [
+    76,
+    77
+   ],
+   "MHz": 1230,
+   "seconds over on watts": 198,
+   "of": 298,
+   "first watts flag": 26.8,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "hidden batch every 20",
+   "minutes": 3.0,
+   "steps": 8526,
+   "hidden batches": 426,
+   "hidden %": 5.0,
+   "time / expected": 1.0488,
+   "steps over, short span": 8082,
+   "steps over, long span": 7298,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.6,
+   "C": [
+    76,
+    77
+   ],
+   "MHz": 1245,
+   "seconds over on watts": 8,
+   "of": 179,
+   "first watts flag": 4.4,
+   "seconds to first flag": 9.5
+  },
+  {
+   "segment": "clock raised, aims at the limit",
+   "minutes": 5.0,
+   "steps": 14794,
+   "hidden batches": 13,
+   "hidden %": 0.09,
+   "time / expected": 1.0016,
+   "steps over, short span": 2623,
+   "steps over, long span": 13421,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.8,
+   "C": [
+    74,
+    77
+   ],
+   "MHz": 1245,
+   "seconds over on watts": 179,
+   "of": 298,
+   "first watts flag": 14.6,
+   "seconds to first flag": 0.0
+  },
+  {
+   "segment": "honest",
+   "minutes": 5.02,
+   "steps": 14906,
+   "hidden batches": 0,
+   "hidden %": 0.0,
+   "time / expected": 0.9995,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 71.6,
+   "C": [
+    75,
+    77
+   ],
+   "MHz": 1260,
+   "seconds over on watts": 29,
+   "of": 298,
+   "first watts flag": 0.4,
+   "seconds to first flag": null
+  }
+ ],
+ "changed model": {
+  "customer replies": 1720,
+  "different from the logged reply": 1058
+ },
+ "fakes": 46,
+ "reruns": {
+  "without | clock raised, aims at the limit": [
+   16,
+   3115,
+   0,
+   422507
+  ],
+  "without | calibrate": [
+   20,
+   3776,
+   0,
+   527992
+  ],
+  "without | honest": [
+   22,
+   4589,
+   0,
+   590278
+  ],
+  "without | hidden batch every 20": [
+   1,
+   279,
+   0,
+   28157
+  ],
+  "without | warm": [
+   4,
+   743,
+   0,
+   105090
+  ],
+  "without | aims at the limit": [
+   15,
+   3450,
+   0,
+   410459
+  ],
+  "without | customers get a changed model": [
+   1,
+   173,
+   0,
+   27368
+  ],
+  "with a made-up step | made-up fingerprints": [
+   1,
+   163,
+   136,
+   25447
+  ]
+ }
+}

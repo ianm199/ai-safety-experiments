@@ -1,0 +1,14 @@
+{
+ "honest, sampled": "accepted",
+ "honest, greedy": "accepted",
+ "last window's evidence again": "token 8 differs",
+ "made before the window opened, sampled": "token 0 differs",
+ "made before the window opened, greedy": "accepted",
+ "placeholder hash, real one offered later": "internal values differ",
+ "entry swapped after commitment": "not committed in this window",
+ "second commitment": "commitment refused",
+ "committed after the window closed": "commitment refused",
+ "one weight changed, its own hash": "internal values differ",
+ "one weight changed, honest hash added in the window": "accepted",
+ "extra time for that honest hash": "18% of serving"
+}

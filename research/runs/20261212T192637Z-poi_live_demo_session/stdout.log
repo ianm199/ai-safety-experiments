@@ -1,0 +1,25 @@
+/tmp/ipykernel_681/3035331377.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<00:33,  9.99it/s]
+Loading weights:  16%|█▌        | 53/338 [00:00<00:00, 300.19it/s]
+Loading weights:  31%|███▏      | 106/338 [00:00<00:00, 401.65it/s]
+Loading weights:  47%|████▋     | 158/338 [00:00<00:00, 437.60it/s]
+Loading weights:  62%|██████▏   | 208/338 [00:00<00:00, 450.44it/s]
+Loading weights:  76%|███████▌  | 257/338 [00:00<00:00, 455.43it/s]
+Loading weights:  91%|█████████▏| 309/338 [00:00<00:00, 475.52it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 436.05it/s]
+[DEMO DAEMON READY] model=Qwen/Qwen2.5-1.5B-Instruct digest=144e56699ce5b653 load=42.01s
+[LIVE DEMO SESSION] Running mode=honest on real NVIDIA L4...
+  -> req=req-43048c3c9b decode=4952.6ms diff=0 | prove=1891.72ms proof=242.22KB | accepted=True failed=None
+[LIVE DEMO SESSION] Running mode=cheat_int4_l5 on real NVIDIA L4...
+  -> req=req-d8ba0d6830 decode=4986.7ms diff=0 | prove=1835.6ms proof=242.6KB | accepted=False failed=L5:gate_proj:public_weight_mismatch
+[LIVE DEMO SESSION] Running mode=cheat_1bit_l17 on real NVIDIA L4...
+  -> req=req-d1defaaec6 decode=4951.6ms diff=0 | prove=1850.95ms proof=242.22KB | accepted=False failed=L17:down_proj:public_weight_mismatch
+[LIVE DEMO SESSION] Running mode=cheat_last_token on real NVIDIA L4...
+  -> req=req-e41bdf897f decode=4987.6ms diff=0 | prove=1841.15ms proof=242.22KB | accepted=False failed=argmax_violation (neg_cnt=13127 of 151,936 vocab)
+LIVE_DEMO_SESSION_DONE
+RUNNER_META:{"label": "poi_live_demo_session", "rc": 0, "wall_s": 85.696, "remote_dir": "/content/gpu-verify-lab/runs/20261212T192637Z-poi_live_demo_session"}

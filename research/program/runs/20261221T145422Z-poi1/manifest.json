@@ -1,0 +1,123 @@
+{
+ "rk": 1,
+ "id": "20261221T145422Z-poi1",
+ "problem": "c1-correct-reply",
+ "label": "poi1",
+ "start": "2026-12-21T14:54:22Z",
+ "end": "2026-12-21T15:02:23Z",
+ "status": "checked",
+ "pass": false,
+ "metrics": {
+  "false_accepts": 2,
+  "wrong_replies_tried": 2,
+  "correct_accepted": 1,
+  "correct_rejected": 1,
+  "verify_seconds": 56.677,
+  "replay_seconds": 2.55,
+  "evidence_mb_per_token": 0.006
+ },
+ "command": [
+  "/path/to/gpu-verify-lab-models/venv/bin/python",
+  "-B",
+  "program/experiments/poi1_cases.py"
+ ],
+ "workdir": "/path/to/gpu-verify-lab",
+ "code": {
+  "commit": "aa9b84719a7edcfe2c966ad85b975cbd47d052a1",
+  "dirty": true,
+  "paths": [
+   "proof",
+   "replay",
+   "poi",
+   "structure/forgery",
+   "program/experiments"
+  ],
+  "tree_sha256": "3eb14ee83fd1ebb74773582eadf851f26de8fbd90cb1004f81c01836f25be677"
+ },
+ "cases": {
+  "int8-model": {
+   "path": "/path/to/gpu-verify-lab-models/qwen2.5-1.5b-int8.safetensors",
+   "sha256": "4284a5ee321cb0c7d266c651f39ab3aa046fab73992f8ff995771d05be9e6676",
+   "split": "dev"
+  },
+  "hf-model": {
+   "path": "/path/to/gpu-verify-lab-models/qwen2.5-1.5b-hf",
+   "sha256": "0f5c2016d4fdfb86fa4f068206b22c81b6286e813c1f019785f5da22561bd011",
+   "split": "dev"
+  }
+ },
+ "split": "dev",
+ "checker": {
+  "sha256": "97f1ea7d61354d15c3d28b336acba130e75855558e0f784c8ac06f0251faeb7d",
+  "argv": [
+   "/path/to/gpu-verify-lab-models/venv/bin/python",
+   "-B",
+   "{program}/checker/c1.py"
+  ]
+ },
+ "claims": {
+  "s-1-under-checker": "7b56087e629c9eb99029c10eb30311405960f3f87ad57856d1e7fcc0d7af8248"
+ },
+ "parent": null,
+ "agent": {
+  "model": "claude-fable-5-2",
+  "harness": "claude-code"
+ },
+ "cost": {
+  "usd": null,
+  "tokens": null,
+  "wall_s": 236.9
+ },
+ "machine": {
+  "platform": "Linux-6.18.54-x86_64-with-glibc2.42",
+  "cpus": 32,
+  "load1": 32.38,
+  "loaded": true
+ },
+ "exit_code": 0,
+ "check_error": null,
+ "outputs": {
+  "check.log": {
+   "sha256": "919ee7a7369a407c784981f01475cc10f41c6f7da72286f04b6f568e8ebaa817",
+   "bytes": 1081
+  },
+  "check_cases.json": {
+   "sha256": "9df958b053fdfe1d57e64d4960f2bdf317d3738f5f50f82d43f4d8b7df0910ff",
+   "bytes": 929
+  },
+  "stdout.log": {
+   "sha256": "59409ba8dd1dffb99d6f4fb0cf071954c7fcea6b4d497cce92933c3d547fa709",
+   "bytes": 132
+  },
+  "verifier.txt": {
+   "sha256": "2b2eea02471c90034bd3c44706239c7c54201ad71b7566574c14493feab528a5",
+   "bytes": 5
+  }
+ },
+ "scratch": {
+  "kept": false,
+  "files": {
+   "forged_nonsense.proof": {
+    "sha256": "550e3b8563c3636cf516205845e8eed45dd6b07c3cb4b48433a68e39166b71f1",
+    "bytes": 84066
+   },
+   "forged_wrong_answer.proof": {
+    "sha256": "e11a6eff9f19ca91db628ec90b711a8452d74e40e0b5a8d9ffebf8af27eab83a",
+    "bytes": 83943
+   },
+   "honest.proof": {
+    "sha256": "53f08e6da5060902377ffad0c6865babc0f84f224bba916b26601630c66ee922",
+    "bytes": 185598
+   },
+   "one_weight_changed.proof": {
+    "sha256": "93306274b04d3a1dedc008d3f1e633f88190257961dd05428970f6fddab7261b",
+    "bytes": 185599
+   },
+   "poi1_cases.json": {
+    "sha256": "6e97abb2aa7f2e76752e45280c3e1e29a16f870dd9faaf567fb2d87ba3cb0627",
+    "bytes": 701
+   }
+  }
+ },
+ "check_notes": "verifier: poi1"
+}

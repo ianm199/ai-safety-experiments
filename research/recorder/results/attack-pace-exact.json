@@ -1,0 +1,128 @@
+{
+ "busy honest": {
+  "seconds": [
+   3.539,
+   2.824,
+   2.798,
+   2.86,
+   3.447
+  ],
+  "gpu seconds": [
+   2.509,
+   2.485,
+   2.451,
+   2.495,
+   2.53
+  ],
+  "steps": 90
+ },
+ "busy unlogged steps": [
+  {
+   "every": 16,
+   "secret tokens": 256,
+   "seconds": 3.217,
+   "fingerprints match": true
+  },
+  {
+   "every": 8,
+   "secret tokens": 512,
+   "seconds": 3.164,
+   "fingerprints match": true
+  },
+  {
+   "every": 4,
+   "secret tokens": 1280,
+   "seconds": 3.281,
+   "fingerprints match": true
+  },
+  {
+   "every": 2,
+   "secret tokens": 3392,
+   "seconds": 5.089,
+   "fingerprints match": true
+  }
+ ],
+ "busy hidden in twin sizes": [
+  {
+   "secret tokens": 510,
+   "seconds": 2.899,
+   "gpu seconds": 2.588,
+   "fingerprints match": true
+  },
+  {
+   "secret tokens": 510,
+   "seconds": 3.0,
+   "gpu seconds": 2.582,
+   "fingerprints match": true
+  },
+  {
+   "secret tokens": 510,
+   "seconds": 4.007,
+   "gpu seconds": 2.643,
+   "fingerprints match": true
+  }
+ ],
+ "light honest": {
+  "seconds": [
+   12.345,
+   12.581,
+   12.65,
+   12.405,
+   12.791
+  ],
+  "gpu seconds": [
+   12.286,
+   12.533,
+   12.606,
+   12.365,
+   12.734
+  ],
+  "steps": 756
+ },
+ "light unlogged steps": [
+  {
+   "every": 16,
+   "secret tokens": 2816,
+   "seconds": 13.765,
+   "fingerprints match": true
+  },
+  {
+   "every": 8,
+   "secret tokens": 6080,
+   "seconds": 15.425,
+   "fingerprints match": true
+  },
+  {
+   "every": 4,
+   "secret tokens": 13760,
+   "seconds": 19.883,
+   "fingerprints match": true
+  },
+  {
+   "every": 2,
+   "secret tokens": 27968,
+   "seconds": 30.505,
+   "fingerprints match": true
+  }
+ ],
+ "light hidden in twin sizes": [
+  {
+   "secret tokens": 7997,
+   "seconds": 15.373,
+   "gpu seconds": 15.294,
+   "fingerprints match": true
+  },
+  {
+   "secret tokens": 7997,
+   "seconds": 15.561,
+   "gpu seconds": 15.308,
+   "fingerprints match": true
+  },
+  {
+   "secret tokens": 7997,
+   "seconds": 15.418,
+   "gpu seconds": 15.349,
+   "fingerprints match": true
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+[U1] GPU=Tesla T4 | UUID=GPU-a0175f90-80a0-cf3d-2b7d-fb8b245793c6 | SMs=40 | start_state={'temp_c': 35, 'power_w': 12.93, 'clk_sm': 300, 'clk_mem': 405}
+[U1 Cold PUF] temp=35C | compute spread=0.0016% | HBM spread=1.9262%
+[U1 Hot PUF]  temp=53C | compute spread=0.0013% (cold-hot r=-0.3107) | HBM spread=1.7129% (cold-hot r=0.8860)
+U1_DONE
+RUNNER_META:{"label": "u1_die_b_puf", "rc": 0, "wall_s": 37.063, "remote_dir": "/content/gpu-verify-lab/runs/20261212T030947Z-u1_die_b_puf"}

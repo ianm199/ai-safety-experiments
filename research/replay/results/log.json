@@ -1,0 +1,21 @@
+{
+  "honest log, 3 audits": {
+    "result": "accepted"
+  },
+  "entry rewritten after commitment": {
+    "result": "not the committed entry"
+  },
+  "another entry shown instead": {
+    "result": "not the committed entry"
+  },
+  "client receipt": {
+    "result": "accepted"
+  },
+  "reply left out of the log": {
+    "result": "logged entry differs from what the client saw"
+  },
+  "1% of 10,000 entries bad": {
+    "audits_for_95%": 299,
+    "simulated_detection": 0.951
+  }
+}

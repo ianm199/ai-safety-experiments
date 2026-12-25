@@ -1,0 +1,128 @@
+{
+  "gpu": "NVIDIA L4",
+  "qwen1.5b": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_digest": "144e56699ce5b653a7c5fc574d6398f5ff330ee2c2fd9b4dbdf71a99f854656a",
+    "decode_tokens": 32,
+    "decode_ms": 6471.66,
+    "decode_tok_s": 4.94,
+    "sample_reply": " Verifying public-weight LLM inference is cheaper than zero-knowledge ML because it does not require the generation and verification of additional cryptographic keys or proofs, whereas zero",
+    "post_hoc_prove_stats": {
+      "prefill_replay_ms": 227.4,
+      "prover_crypto_ms": 1539.62,
+      "total_prove_ms": 1793.41,
+      "proof_bytes": 260211,
+      "proof_kb": 254.11
+    },
+    "fleet_1pct_spot_audit_overhead_pct": 0.277,
+    "honest_verdict": {
+      "accepted": true,
+      "failed_check": null,
+      "n_layers_verified": 28,
+      "projections_verified": 197,
+      "verify_transcript_ms": 43.68,
+      "verify_weight_fold_ms": 589.62,
+      "verify_total_ms": 682.11,
+      "proof_kb": 254.11
+    },
+    "zero_trust_cli_verdict": {
+      "accepted": true,
+      "failed_check": null,
+      "n_layers_verified": 28,
+      "projections_verified": 197,
+      "verify_transcript_ms": 43.04,
+      "verify_weight_fold_ms": 607.8,
+      "verify_total_ms": 908.38,
+      "proof_kb": 254.11
+    },
+    "redteam_5_cheats": {
+      "cheat1_silent_int4": {
+        "accepted": false,
+        "failed_check": "L5:gate_proj:public_weight_mismatch",
+        "failed_layer": 5,
+        "failed_proj": "gate_proj"
+      },
+      "cheat2_model_swap": {
+        "accepted": false,
+        "failed_check": "L0:q_proj:public_weight_mismatch",
+        "failed_layer": 0,
+        "failed_proj": "q_proj"
+      },
+      "cheat3_1step_lora": {
+        "accepted": false,
+        "failed_check": "L10:up_proj:public_weight_mismatch",
+        "failed_layer": 10,
+        "failed_proj": "up_proj"
+      },
+      "cheat4_l17_1bit_tamper": {
+        "accepted": false,
+        "failed_check": "L17:down_proj:public_weight_mismatch",
+        "failed_layer": 17,
+        "failed_proj": "down_proj"
+      },
+      "cheat5_output_forgery": {
+        "accepted": false,
+        "failed_check": "prompt_or_seq_tokens_mismatch",
+        "proof_kb": 254.11
+      }
+    }
+  },
+  "qwen7b": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_digest": "15b7211bc3b17faeb1b48fdf3caef224a865cabec6d1fbfab0fd00c28db9c715",
+    "decode_tokens": 32,
+    "decode_ms": 6548.58,
+    "decode_tok_s": 4.89,
+    "sample_reply": " \n\nVerifying public-weight LLM inference is cheaper than zero-knowledge ML because it leverages pre-computed public weights, reducing the need for complex cryptographic operations",
+    "post_hoc_prove_stats": {
+      "prefill_replay_ms": 249.22,
+      "prover_crypto_ms": 1748.11,
+      "total_prove_ms": 2030.63,
+      "proof_bytes": 307209,
+      "proof_kb": 300.01
+    },
+    "fleet_1pct_spot_audit_overhead_pct": 0.31,
+    "honest_verdict": {
+      "accepted": true,
+      "failed_check": null,
+      "n_layers_verified": 28,
+      "projections_verified": 197,
+      "verify_transcript_ms": 43.14,
+      "verify_weight_fold_ms": 754.16,
+      "verify_total_ms": 846.65,
+      "proof_kb": 300.01
+    },
+    "zero_trust_cli_verdict": null,
+    "redteam_5_cheats": {
+      "cheat1_silent_int4": {
+        "accepted": false,
+        "failed_check": "L5:gate_proj:public_weight_mismatch",
+        "failed_layer": 5,
+        "failed_proj": "gate_proj"
+      },
+      "cheat2_model_swap": {
+        "accepted": false,
+        "failed_check": "L0:q_proj:public_weight_mismatch",
+        "failed_layer": 0,
+        "failed_proj": "q_proj"
+      },
+      "cheat3_1step_lora": {
+        "accepted": false,
+        "failed_check": "L10:up_proj:public_weight_mismatch",
+        "failed_layer": 10,
+        "failed_proj": "up_proj"
+      },
+      "cheat4_l17_1bit_tamper": {
+        "accepted": false,
+        "failed_check": "L17:down_proj:public_weight_mismatch",
+        "failed_layer": 17,
+        "failed_proj": "down_proj"
+      },
+      "cheat5_output_forgery": {
+        "accepted": false,
+        "failed_check": "prompt_or_seq_tokens_mismatch",
+        "proof_kb": 300.01
+      }
+    }
+  }
+}

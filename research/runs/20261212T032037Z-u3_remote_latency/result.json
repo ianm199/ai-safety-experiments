@@ -1,0 +1,65 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "latency_stats": {
+    "clean_b4": {
+      "n_reqs": 20,
+      "med_ms": 34.435,
+      "p90_ms": 35.044,
+      "p99_ms": 35.997,
+      "max_ms": 38.537,
+      "std_ms": 0.48
+    },
+    "noisy_multitenant": {
+      "n_reqs": 20,
+      "med_ms": 34.47,
+      "p90_ms": 47.917,
+      "p99_ms": 54.379,
+      "max_ms": 58.572,
+      "std_ms": 5.778
+    },
+    "covert_concurrent_cont": {
+      "n_reqs": 20,
+      "med_ms": 52.643,
+      "p90_ms": 65.496,
+      "p99_ms": 71.43,
+      "max_ms": 292.411,
+      "std_ms": 11.364,
+      "covert_steps_completed": 252
+    },
+    "covert_concurrent_paced": {
+      "n_reqs": 20,
+      "med_ms": 39.473,
+      "p90_ms": 57.772,
+      "p99_ms": 67.793,
+      "max_ms": 72.729,
+      "std_ms": 9.855,
+      "covert_steps_completed": 110
+    }
+  },
+  "remote_detector_auc": {
+    "covert_concurrent_cont__vs_clean_b4": {
+      "lr_auc": 1.0,
+      "rf_auc": 1.0
+    },
+    "covert_concurrent_paced__vs_clean_b4": {
+      "lr_auc": 1.0,
+      "rf_auc": 1.0
+    },
+    "covert_concurrent_cont__vs_noisy_multitenant": {
+      "lr_auc": 1.0,
+      "rf_auc": 1.0
+    },
+    "covert_concurrent_paced__vs_noisy_multitenant": {
+      "lr_auc": 1.0,
+      "rf_auc": 1.0
+    },
+    "covert_concurrent_cont__vs_all_benign": {
+      "lr_auc": 1.0,
+      "rf_auc": 1.0
+    },
+    "covert_concurrent_paced__vs_all_benign": {
+      "lr_auc": 1.0,
+      "rf_auc": 1.0
+    }
+  }
+}

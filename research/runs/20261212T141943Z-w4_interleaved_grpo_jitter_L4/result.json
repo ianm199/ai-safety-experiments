@@ -1,0 +1,241 @@
+{
+  "gpu": "NVIDIA L4",
+  "part_a_interleaved_grpo_7b": {
+    "summary": {
+      "legit_diverse_b8": {
+        "tok_med_ms": 64.13,
+        "prefill_med_ms": 299.15,
+        "power_w": 72.0,
+        "sm_u": 97.5,
+        "mem_u": 95.1,
+        "temp_c": 74.1
+      },
+      "legit_shared_sys_b8": {
+        "tok_med_ms": 64.12,
+        "prefill_med_ms": 297.42,
+        "power_w": 71.9,
+        "sm_u": 97.6,
+        "mem_u": 95.0,
+        "temp_c": 73.9
+      },
+      "legit_best_of_8": {
+        "tok_med_ms": 64.16,
+        "prefill_med_ms": 298.56,
+        "power_w": 72.0,
+        "sm_u": 97.5,
+        "mem_u": 95.5,
+        "temp_c": 74.1
+      },
+      "covert_grpo_rollout": {
+        "tok_med_ms": 64.12,
+        "prefill_med_ms": 298.2,
+        "power_w": 71.6,
+        "sm_u": 96.8,
+        "mem_u": 94.2,
+        "temp_c": 74.1
+      }
+    },
+    "auc": {
+      "grpo_vs_legit_diverse_b8": {
+        "lat_lr_rf": [
+          0.2622,
+          0.3089
+        ],
+        "nvml_lr_rf": [
+          0.4489,
+          0.2733
+        ],
+        "comb_lr_rf": [
+          0.2933,
+          0.2689
+        ]
+      },
+      "grpo_vs_legit_shared_sys_b8": {
+        "lat_lr_rf": [
+          0.1733,
+          0.1956
+        ],
+        "nvml_lr_rf": [
+          0.4933,
+          0.5644
+        ],
+        "comb_lr_rf": [
+          0.3778,
+          0.4667
+        ]
+      },
+      "grpo_vs_legit_best_of_8": {
+        "lat_lr_rf": [
+          0.4044,
+          0.3489
+        ],
+        "nvml_lr_rf": [
+          0.4133,
+          0.4578
+        ],
+        "comb_lr_rf": [
+          0.4178,
+          0.32
+        ]
+      }
+    }
+  },
+  "part_b_internet_jitter_auc": {
+    "covert_cont": {
+      "sigma_0ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_5ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_10ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_20ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_30ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "covert_paced": {
+      "sigma_0ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_5ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_10ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_20ms": {
+        "single_req_lr_rf": [
+          0.9833,
+          0.9617
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_30ms": {
+        "single_req_lr_rf": [
+          0.9289,
+          0.9089
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "covert_micro_250ms": {
+      "sigma_0ms": {
+        "single_req_lr_rf": [
+          0.9889,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_5ms": {
+        "single_req_lr_rf": [
+          1.0,
+          1.0
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_10ms": {
+        "single_req_lr_rf": [
+          0.9978,
+          0.9944
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_20ms": {
+        "single_req_lr_rf": [
+          0.96,
+          0.9333
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          1.0
+        ]
+      },
+      "sigma_30ms": {
+        "single_req_lr_rf": [
+          0.8578,
+          0.8506
+        ],
+        "pooled_5req_lr_rf": [
+          1.0,
+          0.9941
+        ]
+      }
+    }
+  }
+}

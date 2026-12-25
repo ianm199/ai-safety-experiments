@@ -1,0 +1,32 @@
+/tmp/ipykernel_1366/3714835191.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[U6a INT8 Sumcheck] qwen1.5b_mlp_b4t128    (512x1536x8960) | native= 0.195ms | sumcheck=  1.32ms (6.793x native) | ok=True
+[U6a INT8 Sumcheck] llama8b_attn_b4t256    (1024x4096x4096) | native= 0.453ms | sumcheck=  1.50ms (3.314x native) | ok=True
+[U6a INT8 Sumcheck] square_4096            (4096x4096x4096) | native= 1.741ms | sumcheck=  2.29ms (1.314x native) | ok=True
+[U6a INT8 Sumcheck] llama70b_ffn_2048x8192 (2048x8192x8192) | native= 3.755ms | sumcheck=  2.90ms (0.774x native) | ok=True
+[U6a INT8 Sumcheck] square_8192            (8192x8192x8192) | native=18.250ms | sumcheck=  4.06ms (0.223x native) | ok=True
+
+Loading Qwen/Qwen2.5-1.5B-Instruct for U6a Precision Sweep + Fused Sketch Overhead...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   8%|▊         | 27/338 [00:00<00:01, 254.15it/s]
+Loading weights:  22%|██▏       | 76/338 [00:00<00:00, 377.09it/s]
+Loading weights:  37%|███▋      | 125/338 [00:00<00:00, 414.57it/s]
+Loading weights:  52%|█████▏    | 177/338 [00:00<00:00, 452.63it/s]
+Loading weights:  67%|██████▋   | 226/338 [00:00<00:00, 464.47it/s]
+Loading weights:  81%|████████  | 274/338 [00:00<00:00, 469.14it/s]
+Loading weights:  95%|█████████▍| 321/338 [00:00<00:00, 466.57it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 451.44it/s]
+[U6a] Found 196 total linears, 56 q/v_proj linears
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[U6a Fused Graph Overhead] clean_128=4156.1ms | graph_sketch_128=53.47ms | W_bf16=23.19ms (total +1.84%) | W_f32=101.88ms (total +3.74%)
+[U6a Precision step= 0] BF16_med=0.01199 | F32acc_med=0.00207 (max=0.00309) | INT8_exact_flagged=0/56 (max_diff=0, changed_w=0)
+[U6a Precision step= 1] BF16_med=0.01205 | F32acc_med=0.00284 (max=0.00418) | INT8_exact_flagged=56/56 (max_diff=1626044, changed_w=967958)
+[U6a Precision step= 2] BF16_med=0.01171 | F32acc_med=0.00327 (max=0.00498) | INT8_exact_flagged=56/56 (max_diff=5795834, changed_w=1523735)
+[U6a Precision step= 5] BF16_med=0.01197 | F32acc_med=0.00336 (max=0.00470) | INT8_exact_flagged=56/56 (max_diff=3937016, changed_w=2587906)
+[U6a Precision step=10] BF16_med=0.01263 | F32acc_med=0.00289 (max=0.00483) | INT8_exact_flagged=56/56 (max_diff=6805253, changed_w=3577277)
+U6A_DONE
+RUNNER_META:{"label": "u6a_precision_fixed", "rc": 0, "wall_s": 45.523, "remote_dir": "/content/gpu-verify-lab/runs/20261212T040210Z-u6a_precision_fixed"}

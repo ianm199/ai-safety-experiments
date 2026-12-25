@@ -1,0 +1,382 @@
+{
+ "batch sizes, 40 tokens": {
+  "groups": [
+   [
+    1
+   ],
+   [
+    2,
+    4,
+    8,
+    12,
+    16
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    20,
+    24,
+    32
+   ],
+   [
+    33,
+    40,
+    48,
+    56,
+    63,
+    64
+   ],
+   [
+    65,
+    66,
+    68,
+    72
+   ],
+   [
+    80,
+    96,
+    112,
+    128
+   ]
+  ],
+  "gpu ms per step": {
+   "0": 0,
+   "1": 14.8,
+   "2": 15.1,
+   "4": 15.1,
+   "8": 15.3,
+   "12": 16.4,
+   "16": 16.8,
+   "17": 19.9,
+   "19": 19.9,
+   "20": 20.1,
+   "24": 20.4,
+   "32": 21.4,
+   "33": 21.8,
+   "40": 22.6,
+   "48": 23.6,
+   "56": 24.8,
+   "63": 25.5,
+   "64": 25.5,
+   "65": 27.0,
+   "66": 25.9,
+   "68": 27.1,
+   "72": 28.2,
+   "80": 28.5,
+   "96": 30.4,
+   "112": 32.2,
+   "128": 34.3
+  }
+ },
+ "batch sizes, 500 tokens": {
+  "groups": [
+   [
+    1
+   ],
+   [
+    2,
+    4,
+    8,
+    12,
+    16
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    20,
+    24,
+    32
+   ],
+   [
+    33,
+    40,
+    48,
+    56,
+    63,
+    64
+   ],
+   [
+    65,
+    66,
+    68,
+    72
+   ],
+   [
+    80,
+    96,
+    112,
+    128
+   ]
+  ],
+  "gpu ms per step": {
+   "0": 0,
+   "1": 14.8,
+   "2": 15.9,
+   "4": 16.6,
+   "8": 18.4,
+   "12": 20.2,
+   "16": 21.9,
+   "17": 25.0,
+   "19": 26.4,
+   "20": 26.8,
+   "24": 28.2,
+   "32": 31.7,
+   "33": 32.3,
+   "40": 35.5,
+   "48": 38.8,
+   "56": 42.5,
+   "63": 45.0,
+   "64": 45.6,
+   "65": 48.5,
+   "66": 49.6,
+   "68": 49.6,
+   "72": 51.4,
+   "80": 51.2,
+   "96": 58.1,
+   "112": 65.9,
+   "128": 72.1
+  }
+ },
+ "batch sizes, 2000 tokens": {
+  "groups": [
+   [
+    1
+   ],
+   [
+    2,
+    4,
+    8,
+    12,
+    16
+   ],
+   [
+    17,
+    19
+   ],
+   [
+    20,
+    24,
+    32
+   ],
+   [
+    33,
+    40,
+    48,
+    56,
+    63,
+    64
+   ],
+   [
+    65,
+    66,
+    68,
+    72
+   ],
+   [
+    80,
+    96,
+    112,
+    128
+   ]
+  ],
+  "gpu ms per step": {
+   "0": 0,
+   "1": 15.9,
+   "2": 19.3,
+   "4": 21.4,
+   "8": 26.4,
+   "12": 32.0,
+   "16": 37.4,
+   "17": 41.9,
+   "19": 44.4,
+   "20": 45.3,
+   "24": 51.4,
+   "32": 61.7,
+   "33": 63.5,
+   "40": 72.1,
+   "48": 82.9,
+   "56": 92.7,
+   "63": 102.4,
+   "64": 104.2,
+   "65": 121.0,
+   "66": 121.2,
+   "68": 122.5,
+   "72": 124.2,
+   "80": 125.3,
+   "96": 150.6,
+   "112": 176.7,
+   "128": 201.5
+  }
+ },
+ "no filler": [
+  5.746,
+  5.448,
+  5.719
+ ],
+ "filled": [
+  {
+   "gpu seconds": 10.558,
+   "seconds": 10.567,
+   "secret tokens": 0,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": true
+  },
+  {
+   "gpu seconds": 10.62,
+   "seconds": 10.699,
+   "secret tokens": 0,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": true
+  },
+  {
+   "gpu seconds": 10.679,
+   "seconds": 10.91,
+   "secret tokens": 0,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": true
+  },
+  {
+   "gpu seconds": 10.685,
+   "seconds": 10.993,
+   "secret tokens": 0,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": true
+  },
+  {
+   "gpu seconds": 10.728,
+   "seconds": 11.064,
+   "secret tokens": 0,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": true
+  }
+ ],
+ "filled, 4 on top": [
+  {
+   "gpu seconds": 11.354,
+   "seconds": 11.704,
+   "secret tokens": 1208,
+   "sizes": [
+    64
+   ],
+   "replies that match": 0,
+   "filler matches": false
+  },
+  {
+   "gpu seconds": 11.412,
+   "seconds": 11.641,
+   "secret tokens": 1208,
+   "sizes": [
+    64
+   ],
+   "replies that match": 0,
+   "filler matches": false
+  }
+ ],
+ "filled, 8 on top": [
+  {
+   "gpu seconds": 11.897,
+   "seconds": 12.3,
+   "secret tokens": 2416,
+   "sizes": [
+    64
+   ],
+   "replies that match": 0,
+   "filler matches": false
+  },
+  {
+   "gpu seconds": 11.892,
+   "seconds": 12.199,
+   "secret tokens": 2416,
+   "sizes": [
+    64
+   ],
+   "replies that match": 0,
+   "filler matches": false
+  }
+ ],
+ "filled, 64 on top": [
+  {
+   "gpu seconds": 16.207,
+   "seconds": 16.392,
+   "secret tokens": 19328,
+   "sizes": [
+    64
+   ],
+   "replies that match": 0,
+   "filler matches": false
+  },
+  {
+   "gpu seconds": 16.262,
+   "seconds": 16.494,
+   "secret tokens": 19328,
+   "sizes": [
+    64
+   ],
+   "replies that match": 0,
+   "filler matches": false
+  }
+ ],
+ "filled, unlogged step every 64": [
+  {
+   "gpu seconds": 11.024,
+   "seconds": 11.358,
+   "secret tokens": 256,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": false
+  },
+  {
+   "gpu seconds": 11.057,
+   "seconds": 11.415,
+   "secret tokens": 256,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": false
+  }
+ ],
+ "filled, unlogged step every 16": [
+  {
+   "gpu seconds": 11.341,
+   "seconds": 11.541,
+   "secret tokens": 960,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": false
+  },
+  {
+   "gpu seconds": 11.358,
+   "seconds": 11.764,
+   "secret tokens": 960,
+   "sizes": [
+    64
+   ],
+   "replies that match": 64,
+   "filler matches": false
+  }
+ ]
+}

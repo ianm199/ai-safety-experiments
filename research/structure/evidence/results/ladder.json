@@ -1,0 +1,37 @@
+{
+ "bytes_covered_per_token": {
+  "products": 2961810,
+  "layer states": 350208,
+  "final scores": 381330
+ },
+ "one weight changed": {
+  "reply": "0 of 4",
+  "final scores": "0 of 4",
+  "layer states": "0 of 4",
+  "products": "4 of 4"
+ },
+ "one bias changed": {
+  "reply": "2 of 4",
+  "final scores": "4 of 4",
+  "layer states": "4 of 4",
+  "products": "4 of 4"
+ },
+ "one norm weight changed": {
+  "reply": "2 of 4",
+  "final scores": "4 of 4",
+  "layer states": "4 of 4",
+  "products": "4 of 4"
+ },
+ "4-bit weights in one matrix": {
+  "reply": "3 of 4",
+  "final scores": "4 of 4",
+  "layer states": "4 of 4",
+  "products": "4 of 4"
+ },
+ "small update to one matrix": {
+  "reply": "3 of 4",
+  "final scores": "4 of 4",
+  "layer states": "4 of 4",
+  "products": "4 of 4"
+ }
+}

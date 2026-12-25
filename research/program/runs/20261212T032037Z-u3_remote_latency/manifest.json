@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T032037Z-u3_remote_latency",
+ "adopted": true,
+ "source": "../runs/20261212T032037Z-u3_remote_latency",
+ "problem": null,
+ "label": "u3_remote_latency",
+ "start": "2026-12-12T03:20:37Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "9222251ee9b6c4b25b95cda1a5df86dd8afdc0b80b72ba5474c00135d3cd9fd5",
+   "bytes": 1448
+  },
+  "stdout.log": {
+   "sha256": "09de2d356a259f9f4d291925f506afb82bdc6cf4a7b3e0c8a4c189c78f16fe71",
+   "bytes": 2920
+  }
+ }
+}

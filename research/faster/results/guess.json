@@ -1,0 +1,18 @@
+{
+ "written questions": {
+  "tokens": 5791,
+  "small model right %": 74.8,
+  "lookup right %": 8.3,
+  "lookup had a guess": 2298,
+  "right when it had one %": 20.9,
+  "sample": "A refrigerator is an appliance that uses refrigeration to keep food and beverages cool in order to maintain their quality and freshness. The basic principle of operation involves the use of a compressor, condenser, evaporator, and expansion valve.\n\n1. Compressor: The compressor is a powerful motor that compresses"
+ },
+ "random tokens": {
+  "tokens": 6144,
+  "small model right %": 83.7,
+  "lookup right %": 46.7,
+  "lookup had a guess": 4414,
+  "right when it had one %": 65.0,
+  "sample": ".\nSaw the a 1604-52378.5952478595247859524785952478595247859524785"
+ }
+}

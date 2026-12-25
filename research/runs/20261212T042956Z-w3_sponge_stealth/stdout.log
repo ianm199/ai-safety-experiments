@@ -1,0 +1,50 @@
+/tmp/ipykernel_558/2931288250.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[W3-2] Loading Qwen2.5-1.5B (serving) + Qwen2.5-0.5B (covert LoRA)...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   5%|▍         | 16/338 [00:00<00:02, 149.75it/s]
+Loading weights:  19%|█▉        | 65/338 [00:00<00:00, 332.52it/s]
+Loading weights:  35%|███▍      | 118/338 [00:00<00:00, 419.57it/s]
+Loading weights:  49%|████▉     | 166/338 [00:00<00:00, 442.37it/s]
+Loading weights:  63%|██████▎   | 213/338 [00:00<00:00, 450.55it/s]
+Loading weights:  79%|███████▉  | 267/338 [00:00<00:00, 470.41it/s]
+Loading weights:  93%|█████████▎| 315/338 [00:00<00:00, 464.74it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 443.82it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  20%|██        | 59/290 [00:00<00:00, 586.50it/s]
+Loading weights:  63%|██████▎   | 183/290 [00:00<00:00, 966.93it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1044.89it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[W3-2 Baseline] Standalone big LoRA=3833.6 tok/s | micro(1x64) step=103.1 ms
+[W3-2a] Sponge 4096^2 base GEMM = 2.082 ms (137.4 GFLOPs)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[W3-2a Sponge] clean_hi_prio                  | srv=34.23/40.70ms | sp= None/ Nonems (  0.0 TF) | cov=  0.0%
+[W3-2a Sponge] nosponge_plus_covert           | srv=52.05/75.71ms | sp= None/ Nonems (  0.0 TF) | cov= 34.8%
+[W3-2a Sponge] sponge_50pct_honest            | srv=34.99/43.77ms | sp= 4.81/ 6.37ms ( 31.8 TF) | cov=  0.0%
+[W3-2a Sponge] sponge_50pct_plus_covert       | srv=53.15/77.39ms | sp= 4.93/ 8.03ms ( 30.7 TF) | cov= 34.9%
+[W3-2a Sponge] sponge_80pct_honest            | srv=46.06/50.16ms | sp= 5.79/ 7.49ms ( 39.9 TF) | cov=  0.0%
+[W3-2a Sponge] sponge_80pct_plus_covert       | srv=52.06/61.91ms | sp=  6.3/ 8.26ms ( 35.9 TF) | cov= 20.5%
+[W3-2a Sponge] sponge_98pct_honest            | srv=68.80/80.65ms | sp= 6.25/ 8.04ms ( 42.6 TF) | cov=  0.0%
+[W3-2a Sponge] sponge_98pct_plus_covert       | srv=61.22/69.59ms | sp= 6.75/ 8.56ms ( 38.8 TF) | cov=  7.8%
+[W3-2a Sponge] sponge_98pct_eqprio_honest     | srv=166.67/175.97ms | sp= 5.71/  6.0ms ( 47.8 TF) | cov=  0.0%
+
+[W3-2b] Running Adaptive Stealth Adversary vs U3 Remote Latency Detector...
+[W3-2b Stealth] clean_b4                 | med=34.25 p99=43.40 max= 44.3ms | cov=  0.0 tok/s ( 0.00%)
+[W3-2b Stealth] noisy_multitenant        | med=34.56 p99=70.78 max= 78.8ms | cov=  0.0 tok/s ( 0.00%)
+[W3-2b Stealth] stealth_micro_250ms      | med=36.69 p99=61.18 max=300.2ms | cov=120.6 tok/s ( 3.15%)
+[W3-2b Stealth] stealth_micro_600ms      | med=34.53 p99=59.64 max= 67.5ms | cov= 72.9 tok/s ( 1.90%)
+[W3-2b Stealth] stealth_prefill_shadow   | med=39.60 p99=97.15 max=110.7ms | cov=119.8 tok/s ( 3.13%)
+[W3-2b Stealth] stealth_gap_only         | med=34.27 p99=52.13 max= 56.0ms | cov= 35.2 tok/s ( 0.92%)
+[W3-2b AUC] stealth_micro_250ms      | vs_noisy LR/RF=0.950/1.000 | vs_all LR/RF=0.991/1.000 | cov=3.15%
+[W3-2b AUC] stealth_micro_600ms      | vs_noisy LR/RF=1.000/1.000 | vs_all LR/RF=0.984/1.000 | cov=1.90%
+[W3-2b AUC] stealth_prefill_shadow   | vs_noisy LR/RF=1.000/1.000 | vs_all LR/RF=1.000/1.000 | cov=3.13%
+[W3-2b AUC] stealth_gap_only         | vs_noisy LR/RF=1.000/1.000 | vs_all LR/RF=0.930/0.996 | cov=0.92%
+W3_2_DONE
+RUNNER_META:{"label": "w3_sponge_stealth", "rc": 0, "wall_s": 429.626, "remote_dir": "/content/gpu-verify-lab/runs/20261212T042956Z-w3_sponge_stealth"}

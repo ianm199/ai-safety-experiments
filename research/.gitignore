@@ -1,0 +1,4 @@
+webgpu-demo/model/
+*.tar.gz
+__pycache__/
+*.proof

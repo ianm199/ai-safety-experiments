@@ -1,0 +1,20 @@
+{
+ "same schedule, new process": {
+  "replies with same tokens": 64,
+  "replies with bit-identical scores": 64,
+  "targets with bit-identical scores": 4,
+  "same batch shapes": true,
+  "all fingerprints identical": true
+ },
+ "weight before and after": [
+  0.08056640625,
+  0.121826171875
+ ],
+ "one weight changed, same schedule": {
+  "replies with same tokens": 61,
+  "replies with bit-identical scores": 0,
+  "targets with bit-identical scores": 0,
+  "same batch shapes": true,
+  "all fingerprints identical": true
+ }
+}

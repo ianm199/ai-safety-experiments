@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T145936Z-arena3_soundness_audit",
+ "adopted": true,
+ "source": "../runs/20261212T145936Z-arena3_soundness_audit",
+ "problem": null,
+ "label": "arena3_soundness_audit",
+ "start": "2026-12-12T14:59:36Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "86f6442fbabb3e8e0a0913c8626c99445ac513ef664450581812e895298fcd51",
+   "bytes": 1406
+  },
+  "stdout.log": {
+   "sha256": "d9745891a365e2e7ba0417723b05e976e26caa70912dc56865bdcb3d9f4f0349",
+   "bytes": 1939
+  }
+ }
+}

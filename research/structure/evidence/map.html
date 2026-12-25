@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Inference evidence map</title>
+<meta name="claude:search" content="A map of 17 kinds of evidence that an AI inference pass can leave, scored on what ran, when, where, how much, and whether every reply is on record. Includes a diagram that follows one question through a vLLM server running Qwen, step by step, and a drawing of one model layer, showing where errors enter and what to record. A research page on white with yellow and red marks.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f3);--mute:light-dark(#56616b,#a3adb6);--line:light-dark(#d9dee2,#2c343b);--key:#ffd84a;--part:light-dark(#fff0b3,#5b4e1a);--panel:light-dark(#f2f4f5,#1a2026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1160px;margin:auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;font-weight:800;margin:0 0 16px;max-width:25ch;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 10px;text-wrap:balance}h3{font-size:18px;margin:0 0 4px}
+p{max-width:68ch;margin:0 0 14px}a{color:inherit;text-underline-offset:3px}
+.r{display:grid;grid-template-columns:minmax(0,2.1fr) repeat(5,minmax(0,.62fr)) minmax(0,2.6fr);gap:3px 3px;align-items:stretch;border-top:1px solid var(--line);padding:3px 0}
+.r>*{padding:7px 8px;font-size:14px;line-height:1.35}.r .n{font-weight:700;font-size:15px;padding-left:0}
+.c{display:grid;place-items:center;text-align:center;font-weight:600;font-size:13px!important;color:var(--mute)}
+.y{background:var(--key);color:#101418;font-weight:800}.p{background:var(--part);color:var(--ink)}
+.h{border:0;font-weight:700}.h>*{font-size:13px;color:var(--ink)!important;font-weight:700}
+.g{font-weight:800;padding:22px 0 6px;font-size:16px}.f{color:var(--mute)}
+.pale{background:var(--panel)}.key{background:var(--key);color:#101418}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.three p{margin:0}
+.b{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:6px;align-items:center;padding:6px 0;font-size:14px}
+.b i{display:block;font-style:normal;height:30px;line-height:30px;padding-left:7px;font-weight:700;background:linear-gradient(90deg,var(--key) var(--w),var(--line) var(--w));color:var(--ink)}.b i.on{color:#101418}
+ul{padding-left:20px;margin:0;max-width:72ch}li{margin:6px 0}small{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.three{grid-template-columns:1fr}.r{grid-template-columns:repeat(5,minmax(0,1fr));padding:10px 0}.r .n,.r .f{grid-column:1/-1;padding:2px 0}.h .n,.h .f{display:none}.h{position:static}.r>.c{padding:6px 2px}.b{grid-template-columns:repeat(4,minmax(0,1fr))}.b>:first-child{grid-column:1/-1;font-weight:700}.b.t>:first-child{display:none}}
+.scroll{overflow-x:auto;max-width:100%}nav{display:flex;flex-wrap:wrap;gap:0 22px;padding:4px 0 18px}nav a{flex:none;font-weight:700;white-space:nowrap;padding:10px 0}html{scroll-padding-top:12px}
+:root{--red:light-dark(#c8321f,#ff8a75);--tint:light-dark(#fde6e1,#48221c)}.v{color:var(--red)}
+#flow{display:block;width:100%;min-width:900px;font-family:Manrope,system-ui,sans-serif}
+.s{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1.5fr)) 84px;gap:18px;border-top:1px solid var(--line);padding:13px 0;font-size:15px;line-height:1.45}.s h3{font-size:16px;margin:0}.s.t{font-weight:700;font-size:14px;border:0;padding-bottom:6px}.s em{font-style:normal;font-weight:700;font-size:13px;text-align:center;padding:4px 6px;align-self:start}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px;align-items:start}
+.nd{background:var(--panel);padding:8px 12px;margin-top:6px;font-size:14px;line-height:1.35;display:flex;justify-content:space-between;gap:8px;align-items:center}.nd s{text-decoration:none;color:var(--mute);font-size:13px;white-space:nowrap}
+.nd.w{background:var(--key);color:#101418;font-weight:700}.nd.w s{color:#101418;font-weight:400}.nd.kv{outline:2px solid var(--ink);outline-offset:-2px}.nd.io{background:var(--ink);color:var(--bg);font-weight:700;margin:0}.nd.io s{color:var(--bg)}
+.grp{border-left:3px solid var(--ink);margin-left:14px;padding:12px 0 12px 16px}.grp b{font-size:15px}.tri,.duo{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}.duo{grid-template-columns:1fr 1fr}.add{font-weight:700;font-size:14px;margin:10px 0 0 -16px;padding-left:16px;position:relative}.add::before{content:"+";position:absolute;left:-12px;top:-2px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center;line-height:21px}
+#dr{display:block;width:100%;height:190px;margin:8px 0 18px}.flip{display:flex;gap:16px;align-items:center;margin:0 0 22px;font-size:15px;line-height:1.4}.flip b{flex:none;font-size:34px;line-height:1;white-space:nowrap;color:var(--red)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.s{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.s.t{display:none}.s h3{grid-column:1}.s em{grid-column:2;grid-row:1}.s div{grid-column:1/-1}.s div::before{content:attr(data-l) ": ";font-weight:700}.tri .nd{flex-direction:column;align-items:flex-start;gap:0;padding:8px}}
+.gapx{background:var(--red);color:var(--bg)}.dp{border-top:2px solid var(--ink);padding:16px 0 22px;margin-top:22px}.dp header{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.dp h3{margin:0;font-size:20px}.dp em{font-style:normal;font-weight:700;font-size:13px;padding:4px 10px}
+.dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:12px;font-size:15px;line-height:1.5}.dg b{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+.pt{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1.6fr) 80px;gap:16px;border-top:1px solid var(--line);padding:9px 0;font-size:15px;line-height:1.4;align-items:center}.pt b{font-weight:700}.pt em{font-style:normal;font-weight:700;font-size:13px;text-align:center;padding:4px 6px}
+#forms-grid{display:grid;grid-template-columns:minmax(220px,1.8fr) repeat(6,minmax(92px,1fr));gap:4px;min-width:820px;font-size:14px;margin-top:14px}#forms-grid>*{padding:8px 8px;display:flex;align-items:center}#forms-grid .h{font-weight:700;font-size:13px;align-items:flex-end;padding-left:4px}#forms-grid .c{justify-content:center;font-weight:700;font-size:13px}
+.cT{background:var(--key);color:#101418}.cP{background:var(--part)}.cC{outline:1.5px solid var(--ink);outline-offset:-1.5px}.cI,.cN{border:1px dashed var(--mute);color:var(--mute)}
+.cr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,3fr) 90px;gap:18px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:15px;line-height:1.35}#ck{margin-top:18px}.ct{position:relative;height:26px}.ct i{position:absolute;top:7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);outline:1.5px solid var(--bg)}.ct i.x{background:var(--red)}.ct u{position:absolute;top:-10px;bottom:-10px;border-left:2px solid var(--ink)}.ct span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--mute)}.cr em{font-style:normal;font-weight:700;font-size:13px;text-align:center;padding:5px 6px}.cr em.x{background:var(--red);color:var(--bg)}.cr em.ok{outline:1.5px solid var(--mute);outline-offset:-1.5px}
+@media(max-width:640px){.cr{grid-template-columns:minmax(0,1fr) 80px;gap:4px 12px}.cr .ct{grid-column:1/-1;grid-row:2}.cr.ax>span{display:none}}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:20px}.sg{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:8px 0 10px}.sg i{aspect-ratio:1;border:1.5px solid var(--mute)}.sg .on{background:var(--ink);border-color:var(--ink)}.sg .hid{background:var(--red);border-color:var(--red)}
+.ak{display:grid;grid-template-columns:minmax(0,1.2fr) 90px minmax(0,2fr);gap:18px;border-top:1px solid var(--line);padding:12px 0;font-size:15px;line-height:1.45;align-items:center}.ak em{font-style:normal;font-weight:700;font-size:13px;text-align:center;padding:5px 6px}.ak .x{background:var(--red);color:var(--bg)}
+@media(max-width:640px){.seats{grid-template-columns:minmax(0,1fr)}.ak{grid-template-columns:minmax(0,1fr) 90px;gap:6px 12px}.ak span{grid-column:1/-1}}
+@media(max-width:900px){.dg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.dg{grid-template-columns:minmax(0,1fr);gap:12px}.pt{grid-template-columns:minmax(0,1fr) 60px 70px;gap:4px 10px}.pt span:nth-child(3){grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<div class="band"><div class="in">
+<h1>No single kind of evidence shows what a chip really did</h1>
+<p>We mapped 17 kinds of evidence an inference pass can leave. Showing that a reply is <b>correct</b> is well covered. Showing <b>when</b>, <b>where</b> and <b>how busy</b> the chip was is not, especially with software alone.</p>
+<p><small><b>What:</b> is the reply what the named model gives? <b>When:</b> was it computed in a known time window? <b>Where:</b> on which chip? <b>How much:</b> was the chip too busy for other work? <b>All of it:</b> is every reply on record?</small></p>
+<nav class="scroll"><a href="#map">Evidence map</a><a href="#request">One request, step by step</a><a href="#version">Can you be certain?</a><a href="#threads">Every step in depth</a><a href="#attack">Attacks</a><a href="#clock">The clock</a><a href="#speed">The chip’s speed</a><a href="#forms">Forms of evidence</a><a href="#layer">Inside the pass</a><a href="#build">What to build</a></nav>
+<div id="map"></div>
+<p style="margin-top:14px"><small>“Weak” and “Part” mean it helps but can be beaten or covers only some cases. “Lab” means our own tests, on Qwen 1.5B and 7B. Other sources were mostly read as abstracts. Evidence signed by trusted hardware is left out.</small></p>
+</div></div>
+<div class="band key"><div class="in three">
+<div><h3>Correctness is crowded</h3><p>The first six rows all answer the same question. They differ in cost and in who can check. More work there adds nothing on when, where or how much.</p></div>
+<div><h3>Evidence made later is weak</h3><p>We served a reply with one weight changed. A proof made afterwards with the honest weights was accepted. Rerunning the reply has the same gap.</p></div>
+<div><h3>A challenge must change the run</h3><p>If it touches only a summary, an operator can save the internal values and answer from them. That was 306 times faster than running the model.</p></div>
+</div></div>
+<div class="band" id="request"><div class="in">
+<h2>Follow one question through the server</h2>
+<p>This is Qwen2.5-1.5B on vLLM 0.35. The tokens and probabilities come from a real run. <b class="v">Red steps</b> can give a different result when an honest server repeats them.</p>
+<div class="scroll" tabindex="0" aria-label="Diagram of a request moving through the server"><svg id="flow" viewBox="0 0 1160 520" role="img" aria-label="A question goes to the API server, which builds the prompt and settings. The engine queues it and reuses saved work. The GPU runs the model and picks a token, looping once per token. The API server turns tokens into text."></svg></div>
+<div id="steps"></div>
+<p style="margin-top:14px"><small>Server steps checked in vLLM’s source: <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/entrypoints/openai/chat_completion/serving.py">chat defaults</a>, <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/worker/gpu/sample/sampler.py">sampler</a>, <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/v1/worker/gpu/sample/states.py">seeds</a>, <a href="https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/config/cache.py">prefix cache</a>. The example always takes the top token, so it is easy to follow. We traced it outside vLLM, on a CPU.</small></p>
+</div></div>
+<div class="band pale" id="version"><div class="in">
+<h2>Can you be certain they run your version?</h2>
+<p>Not from software alone. You can check the numbers it produced, and when. You cannot see the code.</p>
+<div class="three" style="margin-top:20px">
+<div><h3>Can be shown</h3><p>The numbers are the ones your version gives. They were made inside the time window. That holds across a random sample of the log.</p></div>
+<div><h3>Does not matter</h3><p>Whether they rewrote the code. A different program that gives the same internal values did the same computation.</p></div>
+<div><h3>Cannot be shown</h3><p>That nothing else ran, and that nothing was left off the log. That takes trusted hardware, an outside measurement, or a chip with no spare time.</p></div>
+</div>
+<p style="margin-top:22px"><b>So a change is worth making if it does one of four things:</b> it makes a value checkable, makes it fresh, takes away a choice, or leaves less unexplained time and memory.</p>
+</div></div>
+<div class="band" id="threads"><div class="in">
+<h2>Steps 2 to 7, one at a time</h2>
+<div id="deep"></div>
+<h3 style="margin-top:44px;font-size:22px">Inside step 6: every part has a check</h3>
+<p>Sizes are per token, per layer. “Tested” means our integer version, where every number is exact.</p>
+<div id="parts"></div>
+</div></div>
+<div class="band pale" id="attack"><div class="in">
+<h2>We built the recorder, then attacked it</h2>
+<p>Ordinary vLLM now logs every batch and fingerprints every token. It catches changed answers. <b class="v">Hidden work can still get past it.</b></p>
+<div class="seats"><div><h3>What the log says</h3><div class="sg" id="sa"></div><p>40 requests in this batch.</p></div>
+<div><h3>What really ran</h3><div class="sg" id="sb"></div><p>The same 40, plus <b class="v">24 nobody was told about</b>. The logged request got exactly the same numbers.</p></div></div>
+<p style="margin-top:20px"><b>Why it works.</b> On the T4, vLLM rounds the same way for every batch size from 33 to 64. It also does for 2 to 16, 17 to 19, and 20 to 32. So the numbers show which group a batch was in, and nothing finer. This held with 40, 500 and 2,000 tokens of context.</p>
+<div id="atk"></div>
+<h3 style="margin-top:34px;font-size:22px">A defence that helps: leave no empty seats</h3>
+<p>We filled every batch to 64 with requests the inspector chose. Sneaking in even 4 more then changed all 64 replies. On a quiet chip this took 1.9 times the GPU time. Hidden batches and a second program still get past it, so <b>time is what is left to check</b>. The next section does that.</p>
+<p><small>One model, one kind of chip, one T4. Each run had 64 requests of 48 tokens. GPU times here are the operator’s own measurements. <a href="https://arxiv.org/abs/2606.00279">Earlier work</a> named unreported requests as a threat and saw that some batch sizes give equal results.</small></p>
+</div></div>
+<div class="band" id="clock"><div class="in">
+<h2>Then we gave the inspector a clock</h2>
+<p>The inspector now sends a random value, and the chip must run a full batch of 64 fresh requests at every step. Each step’s fingerprint goes straight back, and the inspector times it. <b>Extra work makes the window run long.</b></p>
+<div id="ck"></div>
+<p style="margin-top:14px"><small>Seconds for one window of 240 steps, chip locked at 600 MHz. Each dot is one window. The line is the inspector’s limit, 11.40 seconds. The windows with 3 hidden batches went over it by only 0.01 seconds or less.</small></p>
+<div class="three" style="margin-top:26px">
+<div><h3>It works if the speed is known</h3><p>Honest windows varied by only 0.5%. Even 3 hidden batches, about 1% of the chip’s time, went over the limit.</p></div>
+<div><h3>It fails if the speed can change</h3><p>The operator raised the clock and hid 30 batches. The window still finished early, and every fingerprint matched. That is <b class="v">1,920 hidden tokens beside 15,360 logged ones.</b></p></div>
+<div><h3>Full speed is noisy</h3><p>Running flat out leaves little spare speed. But heat and the power limit then made honest windows vary by 5%, and 2% hidden work mostly passed.</p></div>
+</div>
+<p style="margin-top:24px"><b>One limit does not fit every chip.</b> Two T4s were set to 795 MHz. One held it. The other slipped to about 740 when hot, and all 8 of its honest windows broke the first chip’s limit.</p>
+<p><b>So the next thing to check is <a href="#speed">the chip’s speed</a>.</b> For comparison, <a href="https://arxiv.org/abs/2610.07476">a study of power readings</a> found that power alone lets an operator hide at least 41% of the declared capacity, and 5.9% in its most restricted case.</p>
+<p><small>Two T4s and one small model. The inspector ran as a separate program on the same machine, so network delay is not included. Faster code that gives the same results would also free up time. We tried one faster way to pick tokens. It saved no time and changed the results. An inspector could also flag windows that finish too early, but the operator can simply wait before replying. The next section tests that.</small></p>
+</div></div>
+<div class="band pale" id="speed"><div class="in">
+<h2>Can the inspector tell how fast the chip really runs?</h2>
+<p>We gave the operator a better trick. It raises the clock, does the logged work early, and fills the spare time with hidden work. Then it <b>holds each reply back until an honest chip would have sent it.</b></p>
+<div class="three" style="margin-top:22px">
+<div><h3>Reply times cannot tell</h3><p>A fast chip can always act slow. The operator hid up to <b class="v">102 batches beside 240 logged ones</b>, and all windows with the best imitation finished on time.</p></div>
+<div><h3>Power can, on a known chip</h3><p>A faster clock draws more power. Compared with the same chip’s own honest runs, and allowing for heat, all 32 attack windows stood out. So did 1 of 16 honest ones.</p></div>
+<div><h3>One power limit misses</h3><p>For the same work, one T4 drew 61 watts and another drew 56. The first chip’s limit missed all the smaller attacks on the second.</p></div>
+</div>
+<div id="sk"></div>
+<p style="margin-top:14px"><small>Average watts in one window, with a declared clock of 600 MHz. Each dot is one window. The line is the highest reading from chip 1’s calibration, 61.4 watts. The last column counts windows over that line.</small></p>
+<h3 style="margin-top:30px">The best answer so far: leave no spare speed</h3>
+<p>The inspector can ask for the fastest speed the chip can hold, instead of a slow fixed one. Raising the clock then gains very little. What is left is honest noise from heat.</p>
+<div class="ak"><b>Declared 600 MHz, two T4s</b><em class="x">21 to 27%</em><span>Share of the window left free by raising the clock.</span></div>
+<div class="ak"><b>Fastest steady speed, four T4s</b><em class="cT">3 to 6%</em><span>The most hidden work that still passed, with the operator aiming at the time limit. It followed how much honest windows varied, 1% to 4%. On one chip the operator hid 14 batches without raising the clock at all. On the last three chips, power caught all 12 windows with a raised clock and hidden work, and flagged 1 of 24 honest windows.</span></div>
+<div class="ak"><b>Fastest steady speed, one L4</b><em class="cT">Under 0.5%</em><span>Not one hidden batch fit, because honest windows varied by only 0.5%. But 128 requests per step took only 19% longer than 64. Extra requests riding in the same step would cost little time. That needs custom code that leaves the logged numbers unchanged, which we did not test.</span></div>
+<p style="margin-top:24px"><b>What this needs from the real world.</b> The inspector must calibrate each chip itself, because an operator could hide work during calibration too. It also needs its own power meter. We read the chip’s built-in sensor, which an operator could fake. <a href="https://arxiv.org/abs/2611.29982">A November 2026 study</a> used a clip-on current probe to catch hidden training. It did not test hidden inference.</p>
+<p><small>Tested on two T4s at 600 MHz, four T4s at full speed and one L4. The heat correction was chosen after seeing the 600 MHz data. At full speed it caught raised clocks, but only 2 of 12 windows that used honest slack. We also tried work limited by memory speed. It left no room on one chip and up to 11% on another. Listening for the clock by radio looks hard: <a href="https://casrl.ece.ucf.edu/wp-content/uploads/2021/11/2022-SP-em.pdf">one study</a> could hear a GPU’s memory clock from metres away, but hardly its core clock.</small></p>
+</div></div>
+<div class="band" id="forms"><div class="in">
+<h2>Every form of evidence, against every step</h2>
+<div class="scroll" tabindex="0" aria-label="Table of evidence forms against steps"><div id="forms-grid"></div></div>
+<p style="margin-top:16px"><small><b>Tested</b>: we ran it. <b>Published</b>: others report it. <b>Change</b>: vLLM needs a modification. <b>Idea</b>: no test yet. “Tested” for the exact hash in step 6 covers our integer version, and ordinary vLLM once the batch list is recorded. Recording the batch to get exact reruns is not our idea: <a href="https://arxiv.org/abs/2606.00279">a June 2026 paper</a> showed it first, and we confirmed it on vLLM 0.35.</small></p>
+</div></div>
+<div class="band" id="layer"><div class="in">
+<h2>Inside the pass: one layer, repeated 28 times</h2>
+<p>Every token goes through this. Sizes are what one token leaves behind at each point in ordinary 16-bit serving. Yellow boxes multiply by the model’s weights.</p>
+<div class="two">
+<div class="lay">
+<div class="nd io">Layer input <s>3 KB</s></div>
+<div class="grp"><b>Attention: look back at earlier tokens</b>
+<div class="nd">Normalise <s>3 KB</s></div>
+<div class="tri"><div class="nd w">Query <s>3 KB</s></div><div class="nd w">Key <s>0.5 KB</s></div><div class="nd w">Value <s>0.5 KB</s></div></div>
+<div class="nd kv">Save key and value in the KV cache <s>1 KB</s></div>
+<div class="nd">Compare the query with every earlier key</div>
+<div class="nd">Softmax: turn matches into shares of 100%</div>
+<div class="nd">Mix the values by those shares <s>3 KB</s></div>
+<div class="nd w">Output matrix <s>3 KB</s></div>
+<div class="add">Add to the layer input</div></div>
+<div class="grp"><b>Feed-forward: 88% of the layer’s weights</b>
+<div class="nd">Normalise <s>3 KB</s></div>
+<div class="duo"><div class="nd w">Gate <s>18 KB</s></div><div class="nd w">Up <s>18 KB</s></div></div>
+<div class="nd">SiLU curve on the gate, then multiply the two <s>18 KB</s></div>
+<div class="nd w">Down <s>3 KB</s></div>
+<div class="add">Add to the running total</div></div>
+<div class="nd io">Layer output, passed to the next layer <s>3 KB</s></div>
+</div>
+<div class="side">
+<h3>Rounding enters at every step</h3>
+<p>Same model, same tokens, honest run. The only change: writing the reply token by token instead of checking it in one pass. The values move by about 1%.</p>
+<svg id="dr" role="img" aria-label="Relative change after each of 28 layers, rising to about one percent"></svg>
+<div class="flip"><b>4 of 16</b><span>honest replies would fail an exact recheck, because 5 of 429 tokens flipped. Our integer version had no flips.</span></div>
+<h3>Where to tap it</h3>
+<ul><li><b>Yellow boxes:</b> multiplying is most of the work, and each result can be checked without redoing it.</li>
+<li><b>Everything else:</b> cheap enough for a checker to recompute.</li>
+<li><b>KV cache:</b> it lives on between tokens. If it is swapped or damaged, every later token is affected.</li>
+<li><b>Layer output:</b> the smallest full summary of a layer, but it missed a one-weight change that the yellow boxes caught.</li></ul>
+</div></div></div></div>
+<div class="band pale"><div class="in">
+<h2>Where the trail goes cold today</h2>
+<div class="three" style="margin-top:18px">
+<div><h3>The dice are not recorded</h3><p>If the client sends no seed, vLLM makes one up in the GPU worker, or uses a faster sampler that has no per-request seed. We found neither in the response, so the reply alone is not enough to rerun it exactly.</p></div>
+<div><h3>Settings nobody sent</h3><p>A plain Qwen request also gets top-k 20, top-p 0.8 and a repetition penalty of 1.1. Our vLLM audit now handles all of them. Our older integer replay handles only temperature.</p></div>
+<div><h3>Neighbours leave no trace</h3><p>Which requests shared a batch, what was reused and what was paused all shift the rounding. The client is not told. This is also where hidden work would sit.</p></div>
+</div>
+<p style="margin-top:22px"><b>We then tried it on real vLLM.</b> The auditor saw only the logged tokens and settings. The alarm rule was fixed on one run and tested on fresh questions. It flagged 1 of 240 honest replies and 119 of 120 replies with a single token changed. For 8-bit weights it needed ten replies together, and then caught 99.7% of groups. Nobody has yet tried to beat this rule on purpose.</p>
+</div></div>
+<div class="band" id="build"><div class="in">
+<h2>Three things worth building</h2>
+<div class="three" style="margin-top:18px">
+<div><h3>A. Timed inference</h3><p>The inspector publishes a random value each window. Every sampling seed comes from it. The operator commits each reply, plus one 32-byte hash of its internal values, before the window closes. An audit reruns both.</p>
+<p style="margin-top:12px"><b>Now built and attacked.</b> The seed alone failed: a reply made early was accepted, because the model always picks its top token at temperature 0. Eight random tokens in front of the prompt fixed that, and 36 of 36 test answers stayed right.</p>
+<p style="margin-top:12px"><b>What is left:</b> an operator can guess the reply and check it in one pass. So this proves how much was computed, and says little about how long the chip was busy.</p></div>
+<div><h3>B. The same on ordinary serving</h3><p><b>This now looks like the main route.</b> We built a recorder for ordinary vLLM, and it reran exactly. It caught every changed answer and missed <a href="#attack">hidden work</a>. With a full chip and <a href="#clock">an outside clock</a>, hidden work shows too, unless the operator can change <a href="#speed">the chip’s speed</a>. Running at the fastest steady speed left 3% to 6% to hide in on T4s, and under 0.5% on an L4. Next is an outside power meter.</p></div>
+<div><h3>C. Fill the idle time</h3><p>A shows work done. Hidden work is what capacity is left. Real inference uses about <a href="https://kubuondr.substack.com/p/proof-of-useful-work-for-verifying">40 to 90% of peak</a>, so checked filler work has to close that gap. This is the hardest part.</p></div>
+</div></div></div>
+<div class="band pale"><div class="in">
+<h2>Weak points of timed inference</h2>
+<ul><li><b>Predictable replies.</b> In 8 sampled replies, 6 became a one-in-a-million guess after 7 to 20 tokens. Two never did. The random tokens in front of the prompt fix this.</li>
+<li><b>Other chips.</b> It shows the work happened in the window. It does not say on which chip.</li>
+<li><b>Spare capacity.</b> It gives a lower bound on work done, so hidden work still fits in whatever is left.</li></ul>
+<p style="margin-top:14px">We found no published scheme that ties real inference to a time window this way. That is a limited search, so treat it as a lead.</p>
+</div></div>
+<div class="band"><div class="in">
+<h2>Hashing the internal values catches what the reply hides</h2>
+<p>Four replies, five changed models. Each bar shows how many of the four runs the evidence flagged. Each hash is 32 bytes.</p>
+<div id="lad"></div>
+<p style="margin-top:14px"><small>Qwen2.5-1.5B on a CPU. Hashing every matrix product covers 3.0 MB per token, and we have not measured that cost on a GPU.</small></p>
+</div></div>
+<script>{
+const A=(u,t)=>`<a href="${u}">${t}</a>`,Y='y',N='';
+const rows=[['About the values it computed'],
+['Reply and seed, rerun later','Yes','','','','','A changed model whose reply comes out the same. Lab.'],
+['Token probabilities','Part','','','','','Changes smaller than the noise. '+A('https://arxiv.org/abs/2511.20621','DiFR')+' needs about 300 tokens to spot 4-bit weights.'],
+['Fingerprints of internal values','Part','','','','','About 10 steps of hidden fine-tuning stay inside the noise. Lab; see also '+A('https://arxiv.org/abs/2501.16007','TOPLOC')+'.'],
+['Hash of all internal values','Yes','','','','','Make it afterwards with the honest model. Lab.'],
+['Every matrix product','Yes','','','','','Make it afterwards with the honest model. Lab.'],
+['Succinct proof','Yes','','','','','Make it afterwards. '+A('https://arxiv.org/abs/2611.14083','Sable')+' costs 41 to 50 times serving.'],
+['About time and work'],
+['Challenge on a summary','','Weak','','','','Save the internal values and answer from them. Lab.'],
+['Seed from a fresh random value','Part','Part','','Part','','Guess predictable replies in advance, or use other chips. Lab.'],
+['Reply timing','','','Weak','Part','','Raise the clock, hide work in the time saved, and reply on time. Lab.'],
+['Memory challenges','','Yes','Weak','Part','','Compress the weights and use the freed space. Lab; '+A('https://arxiv.org/abs/2602.09369','Monfared et al.')],
+['Filler work with checked answers','','Yes','Weak','Part','','Hidden training still ran at 6.5% speed. Lab, best software result.'],
+['Chip quirks','','','Weak','','','Similar chips look alike. Lab found 5 to 6 bits; '+A('https://arxiv.org/abs/2605.01930','Tee and Happel')+' did better on 24 chips.'],
+['Operator’s own counters','','','','Weak','','Disguise the work or change the numbers. '+A('https://arxiv.org/abs/2606.19262','43 to 87% accuracy')+' on the hardest cases.'],
+['Batch and schedule records','Part','Part','','Weak','Part','Leave out hidden requests. With the list, a rerun is exact.'],
+['Needs equipment on site'],
+['Pause and test every chip','','Yes','Yes','Part','','Resume hidden work after the pause. '+A('https://www.greaterwrong.com/posts/eJuQC6LmgWC4EqWcb/keyless-proof-of-work-gpu-location-checks','Proposal')+', not built.'],
+['Supply current, inspector’s probe','','Yes','Yes','Yes','','Hide training in the reference recording. '+A('https://arxiv.org/abs/2611.29982','188 of 188 episodes caught')+' on one chip, with no adaptive attacker.'],
+['Network taps','Part','Yes','Part','','Yes','Work that never crosses the wire. '+A('https://arxiv.org/abs/2606.10724','Cankaya et al.')+', design only.']];
+const cols=['What','When','Where','How much','All of it'];
+const cell=(v,l)=>`<div class="c ${v=='Yes'?'y':v?'p':''}" aria-label="${l}: ${v||'No'}">${v||'–'}</div>`;
+map.innerHTML=`<div class="r h"><div class="n">Evidence</div>${cols.map(c=>`<div class="c">${c}</div>`).join('')}<div class="f">Cheapest known forgery, and source</div></div>`+rows.map(r=>r.length==1?`<div class="g">${r[0]}</div>`:`<div class="r"><div class="n">${r[0]}</div>${cols.map((c,i)=>cell(r[i+1],c)).join('')}<div class="f">${r[6]}</div></div>`).join('');
+const L=[['One weight',0,0,0,4],['One bias',2,4,4,4],['One norm weight',2,4,4,4],['4-bit weights in one matrix',3,4,4,4],['Small update to one matrix',3,4,4,4]];
+lad.innerHTML=`<div class="b t"><b>Change</b><b>Reply</b><b>Final scores</b><b>Layer states</b><b>All products</b></div>`+L.map(r=>`<div class="b"><span>${r[0]}</span>${r.slice(1).map(v=>`<i class="${v?'on':''}" style="--w:${v*25}%">${v} of 4</i>`).join('')}</div>`).join('');
+const S=[['1. Ask','A 7-token question arrives: “What is the capital of France?”','The request can be changed, dropped or never logged.','The client’s own copy of what it sent.','Part'],
+['2. Build the prompt','Qwen’s template adds a system prompt the user never wrote. 7 tokens become 36.','A hidden or altered system prompt. A different tokenizer.','All 36 token ids. vLLM can return them on request.','Yes'],
+['3. Fill in settings','Blank settings get Qwen’s defaults: temperature 0.7, top-k 20, top-p 0.8, repetition penalty 1.1.','Quietly different settings. A seed nobody wrote down.','Every setting after defaults, and the seed.','Part'],
+['4. Queue and batch','The engine groups requests for each GPU step. If memory runs short, it pauses one and recomputes it later.','Neighbours change the rounding. Hidden jobs can share the chip.','Who was in each step, and when.','Part'],
+['5. Reuse saved work','Prompts are cached in blocks of 16 tokens. Here 2 blocks, 32 of the 36 tokens, could be reused.','Saved values from another run, or damaged ones, feed every later token.','Block hashes. vLLM can publish them, but it is off by default.','Part'],
+['6. Run the model','One pass over the prompt, then one pass per new token, through 28 layers.','Wrong, shrunken or altered weights. Skipped layers. Rounding.','A hash of the internal values, made during the run.','Yes'],
+['7. Score and pick','The model scores all 151,936 tokens. Penalties, temperature, top-k and top-p apply, then one is drawn.','A tiny rounding change can flip a close call. The draw can be rigged.','The seed, and the top probabilities.','Part'],
+['8. Send the text','Tokens become text. The server cuts at stop strings and streams it. 8 tokens here, counting the end marker.','Text edited after the model finished. Cut text hides tokens that were generated.','A hash of the reply’s token ids, before sending.','Part']];
+steps.innerHTML='<div class="s t"><span>Step</span><span>What happens</span><span>What can go wrong</span><span>What to record</span><span>Our checks</span></div>'+S.map((r,i)=>`<div class="s"><h3 class="${i>2&&i<7?'v':''}">${r[0]}</h3><div data-l="What happens">${r[1]}</div><div data-l="Can go wrong">${r[2]}</div><div data-l="Record">${r[3]}</div><em class="${r[4]=='Yes'?'y':r[4]=='Part'?'p':'gapx'}">${r[4]}</em></div>`).join('');
+const X=(x,y,s,c='',w=400)=>`<text x="${x}" y="${y}" font-size="15" font-weight="${w}" fill="var(--${c||'ink'})">${s}</text>`;
+const box=(x,y,w,t,a,b,red,h=84)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--${red?'tint':'panel'})" ${red?'stroke="var(--red)" stroke-width="1.5"':''}/>`+X(x+14,y+27,t,red?'red':'',800)+X(x+14,y+50,a)+X(x+14,y+70,b,'mute');
+const ar=(d,c='ink')=>`<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="2.5" marker-end="url(#a${c})"/>`;
+const mk=c=>`<marker id="a${c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--${c})"/></marker>`;
+flow.innerHTML=`<defs>${mk('ink')}${mk('red')}</defs>`+[['You',0],['API server',112],['Engine',246],['GPU',380]].map(([n,y],i)=>`<line x1="0" x2="1160" y1="${y+2}" y2="${y+2}" stroke="var(--line)"/>`+X(0,y+26,n,'mute',700)).join('')
++box(110,14,240,'1. Ask','What is the capital','of France?  7 tokens')+box(110,128,220,'2. Build the prompt','7 tokens become 36','adds a system prompt')+box(362,128,240,'3. Fill in settings','temperature 0.7, top-k 20','no seed unless you send one')
++box(362,262,240,'4. Queue and batch','shares each GPU step','with other requests',1)+box(634,262,220,'5. Reuse saved work','up to 32 of 36 tokens','from the KV cache',1)
++box(362,396,240,'6. Run the model','28 layers','1 prompt pass, then 7 short',1)+box(634,396,240,'7. Score and pick','“The” 84%, “Paris” 15%','out of 151,936 tokens',1)
++box(916,128,234,'8. Send the text','8 tokens become text','cut, then streamed')+box(916,14,234,'Reply','The capital of France','is Paris.')
++ar('M220 98V126')+ar('M330 170H360')+ar('M482 212V260')+ar('M602 304H632')+ar('M700 346V371H540V394')+ar('M602 438H632')+ar('M874 438H1033V214')+ar('M1033 128V100')
++ar('M754 480V506H300V304H360','red')+X(318,500,'Repeat for every token: 8 times here','red',700);
+const dv=[0,.001489,.002708,.005802,.005893,.006124,.007315,.009589,.009413,.010102,.009268,.007805,.007208,.006912,.007109,.007555,.007332,.009611,.008359,.007936,.01039,.012221,.010416,.009023,.010191,.007893,.006997,.006442,.009394];
+const drawDr=()=>{const w=dr.clientWidth||400,h=190,x=i=>38+i*(w-50)/28,y=v=>h-28-v/.0125*(h-52),t=(a,b,s,o='')=>`<text x="${a}" y="${b}" font-size="13" fill="var(--mute)" ${o}>${s}</text>`;
+dr.setAttribute('viewBox',`0 0 ${w} ${h}`);dr.innerHTML=[0,.005,.01].map(v=>`<line x1="38" x2="${w-10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`+t(0,y(v)+4,v*100+'%')).join('')+`<polyline points="${dv.map((v,i)=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5"/>`+t(38,h-6,'Start')+t(w-10,h-6,'After layer 28','text-anchor="end"')+t(38,13,'How far the values moved')};
+const DP=[["2. Build the prompt", "Checkable now", "y", "Your message, a public template and a public tokenizer. All fixed, and tiny.", "Return the prompt’s token ids to the client and hash them. Put the inspector’s random tokens in front.", "The model saw exactly the public template plus your message. A rerun flagged a hidden system prompt in 120 of 120 replies.", "Logging a different question. Only the client can spot that, by comparing the log with what they sent."], ["3. Fill in settings", "Checkable now", "y", "Every setting after defaults. A seed, only if the client sent one.", "Make the seed from the inspector’s random value and the request, so nobody picks it. Log the final settings.", "The stated settings were used. A wrong temperature was flagged in 239 of 240 replies.", "Running the request several times and sending the favourite. One log entry per client request closes that."], ["4. Queue and batch", "Needs a change", "p", "A list, for each GPU step, of who ran and how many tokens. vLLM builds it anyway and can log a summary with GPU time.", "Hash the list at every step, each hash including the last. Fix the scheduling rule. Fill empty seats with the inspector’s own requests.", "With the list, ordinary vLLM reran bit for bit: 64 of 64 replies, on a second T4 as well. The inspector needed the neighbours’ lengths. Their contents made no difference in the 4 replies we checked.", "Hidden requests, if seats are left empty. Hidden batches between steps, a second program, or idle time that was made up."], ["5. Reuse saved work", "Needs a change", "p", "29 KB of saved values per token, and a label for every 16 tokens. The label is made from the tokens. Nothing checks the values.", "Hash each block’s values when saved, and check on reuse. That is 459 KB per block. Or turn reuse off, which the random tokens in front do anyway.", "The values used are the values that were saved. Rebuilding a block from its tokens shows whether they were right. Starting from an empty cache, our rerun matched exactly with reuse on.", "Holding other data in memory and calling it cache. A hash made after the values were already wrong."], ["6. Run the model", "Checkable once step 4 is logged", "p", "1.2 MB of matrix results per token. Almost all of it is thrown away.", "Fingerprint the model’s final output for every token, with vLLM’s fast settings left on. That ran 8% to 14% slower. Then rerun with step 4’s list.", "The agreed weights made these numbers. One changed weight left 60 of 64 replies the same, but changed the scores of all 64.", "Extra work that never touches these numbers. No record of the model’s own values can show it."], ["7. Score and pick", "Checkable now", "y", "A score for each of 151,936 tokens, 304 KB in all. Then one draw.", "Keep the top 64 scores and the seed. Have the operator mark close calls as they happen, so later mismatches have no excuse.", "The auditor can repeat vLLM’s draw. It got 99.8% of honest tokens exactly.", "Steering a close call, if you allow for rounding. That check flagged 1 of 17 steered replies. An exact rerun caught all 17."]],LP=[["Look up the token", "3 KB", "Look it up again", "Tested"], ["Normalise", "3 KB", "Recompute, very cheap", "Tested"], ["Query, key, value", "4 KB", "Matrix check, without redoing it", "Tested"], ["Mark positions", "4 KB", "Recompute", "Tested"], ["Save key and value", "1 KB", "Hash now, compare on reuse", "Idea"], ["Compare, softmax, mix", "3 KB", "Recompute. Needs all earlier keys and values", "Tested"], ["Output matrix", "3 KB", "Matrix check", "Tested"], ["Gate and up", "36 KB", "Matrix check. Most of the data is here", "Tested"], ["SiLU and multiply", "18 KB", "Recompute", "Tested"], ["Down", "3 KB", "Matrix check", "Tested"], ["Final scores", "304 KB", "Matrix check, or keep the top 64", "Tested"]],FG=[["Keep everything", "TTCCTT"], ["Exact hash", "TTTCTT"], ["Hash tree, opened at random", "TTCCCT"], ["Fingerprint that tolerates rounding", "---CTT"], ["Matrix check", "----T-"], ["Short proof", "----P-"], ["Fresh random value in the run", "TTC-TT"], ["Rerun on a second machine", "TTTTTT"], ["Planted test requests", "II-III"], ["Mark hidden in the reply", "-----P"], ["Counting small mismatches over many replies", "TT--TT"], ["Step times and counters", "--TCI-"], ["Signature from trusted hardware", "NNNNNN"], ["Power, network or memory measurement", "--P-P-"]],AK=[["Swap one token at a close call", "Caught", "y", "All 17 changed replies failed the exact rerun. The older check, which allows for rounding, flagged only 1 of them."], ["Change one weight", "Caught", "y", "All 64 replies failed."], ["Add 4 hidden requests to every batch", "Caught", "y", "All 64 replies failed, because the batch grew into a size with different rounding."], ["Hide requests in a matching batch size", "Missed", "x", "510 hidden tokens beside 3,072 logged ones. Every fingerprint matched. GPU time rose 4%."], ["The same, on a quiet chip", "Missed", "x", "7,997 hidden tokens beside 3,072 logged ones. Every fingerprint matched. GPU time rose 22%."], ["Run hidden batches between logged ones", "Missed", "x", "Every fingerprint matched. Only the time changed."], ["Run a second program on the chip", "Missed", "x", "It got about 5% of the chip’s full speed. GPU time rose 7% to 8%."], ["Try several arrival orders, keep a favourite", "Possible", "p", "16 of 64 replies had more than one version over 8 orders. A fixed scheduling rule is needed."]],CK=[["Honest", [11.31, 11.32, 11.3, 11.3, 11.32, 11.3, 11.34, 11.35], "Passed", "ok"], ["3 hidden batches", [11.4, 11.4, 11.41, 11.41], "Caught", "y"], ["7 hidden batches", [11.55, 11.56, 11.55, 11.53], "Caught", "y"], ["15 hidden batches", [11.81, 11.79, 11.84, 11.8], "Caught", "y"], ["Second program, 2% of the time", [11.67, 11.7, 11.69, 11.69], "Caught", "y"], ["Clock raised, 30 hidden batches", [10.83, 10.78, 10.78, 10.8], "Missed", "x"], ["Clock raised, 60 hidden batches", [11.82, 11.75, 11.58, 11.71], "Caught", "y"]],SK=[["Chip 1", null, null, null], ["Honest", [60.92, 60.88, 61.19, 60.99, 60.71, 61.11, 61.3, 60.61], "0 of 8", "ok", 61.41], ["Raised to 675 MHz, 26 to 29 hidden batches", [63.06, 63.13, 63.18, 63.09], "4 of 4", "y", 61.41], ["Raised to 795 MHz, 58 to 60 hidden batches", [66.08, 65.61, 65.79, 66.12], "4 of 4", "y", 61.41], ["Raised as far as it goes, 72 to 75 hidden batches", [68.03, 68.11, 67.43, 67.27], "4 of 4", "y", 61.41], ["Chip 2", null, null, null], ["Honest", [55.97, 55.99, 56.13, 56.18, 56.86, 56.68, 56.46, 56.46], "0 of 8", "ok", 61.41], ["Raised to 630 MHz, 10 to 11 hidden batches", [56.74, 56.71, 57.17, 57.09], "0 of 4", "x", 61.41], ["Raised to 675 MHz, 25 to 27 hidden batches", [58.07, 58.31, 58.78, 58.3], "0 of 4", "x", 61.41], ["Raised as far as it goes, 93 to 102 hidden batches", [66.98, 66.63, 66.57, 66.23], "4 of 4", "y", 61.41]];
+const wx=v=>(v-55)/15*100;sk.innerHTML=SK.map(c=>c[1]?`<div class="cr"><b>${c[0]}</b><div class="ct"><u style="left:${wx(c[4])}%"></u>${c[1].map(v=>`<i class="${c[3]}" style="left:${wx(v)}%" title="${v} W"></i>`).join('')}</div><em class="${c[3]}">${c[2]}</em></div>`:`<h3 style="margin:22px 0 8px">${c[0]}</h3>`).join('')+`<div class="cr ax"><span></span><div class="ct">${[56,58,60,62,64,66,68].map(v=>`<span style="left:${wx(v)}%">${v} W</span>`).join('')}</div><span></span></div>`;
+const cx=v=>(v-9.5)/2.75*100;ck.innerHTML=CK.map(c=>`<div class="cr"><b>${c[0]}</b><div class="ct"><u style="left:${cx(11.4)}%"></u>${c[1].map(v=>`<i class="${c[3]}" style="left:${cx(v)}%" title="${v} s"></i>`).join('')}</div><em class="${c[3]}">${c[2]}</em></div>`).join('')+`<div class="cr ax"><span></span><div class="ct">${[10,10.5,11,11.5,12].map(v=>`<span style="left:${cx(v)}%">${v}</span>`).join('')}</div><span></span></div>`;
+sa.innerHTML='<i class="on"></i>'.repeat(40)+'<i></i>'.repeat(24);sb.innerHTML='<i class="on"></i>'.repeat(40)+'<i class="hid"></i>'.repeat(24);
+atk.innerHTML=AK.map(a=>`<div class="ak"><b>${a[0]}</b><em class="${a[2]}">${a[1]}</em><span>${a[3]}</span></div>`).join('');
+deep.innerHTML=DP.map(d=>`<section class="dp"><header><h3>${d[0]}</h3><em class="${d[2]}">${d[1]}</em></header><div class="dg"><div><b>What it leaves</b>${d[3]}</div><div><b>What we could change</b>${d[4]}</div><div><b>What a check then shows</b>${d[5]}</div><div><b>What still gets past</b>${d[6]}</div></div></section>`).join('');
+parts.innerHTML=LP.map(p=>`<div class="pt"><b>${p[0]}</b><span>${p[1]}</span><span>${p[2]}</span><em class="c${p[3][0]}">${p[3]}</em></div>`).join('');
+const W={T:'Tested',P:'Published',C:'Change',I:'Idea',N:'Not reviewed','-':''};
+document.getElementById('forms-grid').innerHTML='<span class="h">Form</span>'+['2. Prompt','3. Settings','4. Batch','5. Reuse','6. Run','7. Pick'].map(h=>`<span class="h">${h}</span>`).join('')+FG.map(f=>`<span>${f[0]}</span>`+[...f[1]].map(c=>`<span class="c ${c=='-'?'':'c'+c}">${W[c]}</span>`).join('')).join('');
+const roD=new ResizeObserver(drawDr);roD.observe(dr);
+}</script></body></html>

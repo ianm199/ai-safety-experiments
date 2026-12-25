@@ -1,0 +1,223 @@
+{
+ "right without prefix": "12 of 12",
+ "right with prefix": "36 of 36",
+ "same words as without": "29 of 36",
+ "rows": [
+  {
+   "question": "What is the capital of France?",
+   "plain": "The capital of France is Paris.",
+   "prefix 0": "The capital of France is Paris.",
+   "prefix 1": "The capital of France is Paris.",
+   "prefix 2": "The capital of France is Paris.",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "question": "What is 17 + 25? Answer with the number only.",
+   "plain": "42",
+   "prefix 0": "42",
+   "prefix 1": "42",
+   "prefix 2": "42",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "question": "Which planet is known as the Red Planet?",
+   "plain": "The planet known as the Red Planet is Mars.",
+   "prefix 0": "The planet known as the Red Planet is Mars.",
+   "prefix 1": "The planet known as the Red Planet is Mars.",
+   "prefix 2": "The planet known as the Red Planet is Mars.",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "question": "What is the chemical symbol for gold?",
+   "plain": "The chemical symbol for gold is Au.",
+   "prefix 0": "The chemical symbol for gold is Au.",
+   "prefix 1": "The chemical symbol for gold is Au.",
+   "prefix 2": "The chemical symbol for gold is Au.",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "question": "Who wrote Romeo and Juliet?",
+   "plain": "Romeo and Juliet was written by William Shakespeare.",
+   "prefix 0": "Romeo and Juliet was written by William Shakespeare.",
+   "prefix 1": "Romeo and Juliet was written by William Shakespeare.",
+   "prefix 2": "Romeo and Juliet was written by William Shakespeare.",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "question": "How many days are in a leap year?",
+   "plain": "A leap year has 366 days instead of the usual 365 days. This is because a leap",
+   "prefix 0": "A leap year has 366 days instead of the usual 365 days. This is because a leap",
+   "prefix 1": "A leap year has 366 days instead of the usual 365 days in a common year. This",
+   "prefix 2": "A leap year has 366 days instead of the usual 365 days. This is because a leap",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "question": "What is the largest ocean on Earth?",
+   "plain": "The largest ocean on Earth is the Pacific Ocean. It is located in the western part of the world and is the largest",
+   "prefix 0": "The largest ocean on Earth is the Pacific Ocean. It covers approximately 63.8 million square kilometers, which is",
+   "prefix 1": "The largest ocean on Earth is the Pacific Ocean. It is located in the western part of the world and is the largest",
+   "prefix 2": "The largest ocean on Earth is the Pacific Ocean. It covers approximately 63.8 million square kilometers, which is",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    false,
+    true,
+    false
+   ]
+  },
+  {
+   "question": "Translate 'thank you' into Spanish.",
+   "plain": "The Spanish translation for \"thank you\" is \"gracias\".",
+   "prefix 0": "The Spanish translation for \"thank you\" is \"gracias\".",
+   "prefix 1": "The Spanish translation for \"thank you\" is \"gracias\".",
+   "prefix 2": "The Spanish translation for \"thank you\" is \"gracias\".",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "question": "What is 9 times 8? Answer with the number only.",
+   "plain": "72",
+   "prefix 0": "72",
+   "prefix 1": "72",
+   "prefix 2": "72",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "question": "What gas do plants absorb from the air?",
+   "plain": "Plants absorb carbon dioxide (CO2) from the air through their leaves. This process is called photosynthesis, which",
+   "prefix 0": "Plants absorb carbon dioxide (CO2) from the air through their leaves. This process is called photosynthesis, where",
+   "prefix 1": "Plants absorb carbon dioxide (CO2) from the air through their leaves. This process is called photosynthesis, and",
+   "prefix 2": "Plants absorb carbon dioxide (CO2) from the air through their leaves. This process is called photosynthesis, where",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "question": "What is the square root of 144?",
+   "plain": "The square root of 144 is 12.",
+   "prefix 0": "The square root of 144 is 12.",
+   "prefix 1": "The square root of 144 is 12.",
+   "prefix 2": "The square root of 144 is 12.",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "question": "In which country is the city of Kyoto?",
+   "plain": "Kyoto is the capital city of Japan.",
+   "prefix 0": "Kyoto is the capital city of Japan.",
+   "prefix 1": "The city of Kyoto is located in Japan.",
+   "prefix 2": "Kyoto is the capital city of Japan.",
+   "right": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "same words": [
+    true,
+    false,
+    true
+   ]
+  }
+ ]
+}

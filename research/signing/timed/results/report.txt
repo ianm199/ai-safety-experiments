@@ -1,0 +1,19 @@
+chip 4863700b-2c82-eca5-e627-0987190fbad2 | live memory 4.6 GB | fill 70.5 s
+plain  step  ms  min   126.2  median   128.8  max   132.7
+plain  work  ms  min   246.8  median   247.1  max   264.9
+plain  busy  ms  min   248.6  median   335.9  max   372.7
+plain  idle  ms  min   246.5  median   246.9  max   247.0
+plain rerun same answers: 20 of 20
+plain changed same answers: 20 of 20
+memory step  ms  min   127.2  median   129.9  max   132.4
+memory work  ms  min   504.0  median   504.6  max   505.2
+memory busy  ms  min   511.4  median   566.9  max   632.4
+memory idle  ms  min   503.8  median   504.3  max   505.6
+memory rerun same answers: 20 of 20
+memory changed same answers: 0 of 20
+copy out 4.17 s, in 1.06 s | copy right at start True
+updated copy right 10 of 10 | damaged copy accepted False
+new memory per step 1.835008 MB, step 131.3 ms, gather 2.0 ms, rate 0.112 Gbit/s
+send all of it at 10 Gbit/s: 3.679 s, 5.82 times the slowest honest answer
+send all of it at 100 Gbit/s: 0.368 s, 0.58 times the slowest honest answer
+send all of it at 400 Gbit/s: 0.092 s, 0.15 times the slowest honest answer

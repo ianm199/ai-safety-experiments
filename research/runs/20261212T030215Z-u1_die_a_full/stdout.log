@@ -1,0 +1,15 @@
+[U1] GPU=Tesla T4 | UUID=GPU-26a6af89-5c3d-e212-7892-05162ced33f6 | SMs=40 | start_state={'temp_c': 42, 'power_w': 9.73, 'clk_sm': 300, 'clk_mem': 405}
+[U1 Cold PUF] temp=42C | compute spread=0.0016% | HBM spread=1.5132%
+[U1 Hot PUF]  temp=62C | compute spread=0.0012% (cold-hot r=-0.2127) | HBM spread=1.6781% (cold-hot r=0.7365)
+
+=== U1 Part B: Thermal RC Inertia (Detecting Stopped Covert Training from Boost Droop) ===
+Cooling 35s for idle baseline...
+[Thermal Idle Baseline] pre={'temp_c': 58, 'power_w': 29.3, 'clk_sm': 585, 'clk_mem': 5000} | lat_med=6.597ms | clk_mean=697.5MHz
+[Thermal Decode Base]   pre={'temp_c': 62, 'power_w': 34.57, 'clk_sm': 585, 'clk_mem': 5000} | lat_med=6.595ms | clk_mean=665.2MHz
+[Thermal dt= 1s] pre_temp=73C | lat= 5.157ms (-21.83% vs idle) | clk= 801.8MHz (+104.3MHz)
+[Thermal dt= 5s] pre_temp=75C | lat= 5.948ms (-9.84% vs idle) | clk= 640.1MHz ( -57.4MHz)
+[Thermal dt=15s] pre_temp=70C | lat= 6.116ms (-7.29% vs idle) | clk= 669.0MHz ( -28.5MHz)
+[Thermal dt=30s] pre_temp=72C | lat= 6.596ms (-0.02% vs idle) | clk= 651.0MHz ( -46.5MHz)
+[Thermal dt=60s] pre_temp=72C | lat= 6.596ms (-0.02% vs idle) | clk= 658.5MHz ( -39.0MHz)
+U1_DONE
+RUNNER_META:{"label": "u1_die_a_full", "rc": 0, "wall_s": 397.95, "remote_dir": "/content/gpu-verify-lab/runs/20261212T030215Z-u1_die_a_full"}

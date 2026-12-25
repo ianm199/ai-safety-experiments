@@ -1,0 +1,44 @@
+{
+ "honest-again": {
+  "replies": 120,
+  "flagged alone": 0,
+  "groups of ten flagged": 0.0011,
+  "tokens not reproduced": "10 of 7631"
+ },
+ "honest": {
+  "replies": 120,
+  "flagged alone": 1,
+  "groups of ten flagged": 0.0146,
+  "tokens not reproduced": "19 of 7631"
+ },
+ "int8": {
+  "replies": 120,
+  "flagged alone": 48,
+  "groups of ten flagged": 0.9974,
+  "tokens not reproduced": "168 of 7643"
+ },
+ "one-token-edited": {
+  "replies": 120,
+  "flagged alone": 119,
+  "groups of ten flagged": 1.0,
+  "tokens not reproduced": "132 of 7639"
+ },
+ "other-seed": {
+  "replies": 120,
+  "flagged alone": 120,
+  "groups of ten flagged": 1.0,
+  "tokens not reproduced": "1967 of 7648"
+ },
+ "small-update": {
+  "replies": 120,
+  "flagged alone": 64,
+  "groups of ten flagged": 0.9997,
+  "tokens not reproduced": "189 of 7627"
+ },
+ "temperature": {
+  "replies": 120,
+  "flagged alone": 120,
+  "groups of ten flagged": 1.0,
+  "tokens not reproduced": "835 of 7640"
+ }
+}

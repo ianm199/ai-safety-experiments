@@ -1,0 +1,198 @@
+{
+ "honest reruns, same tokens": 103,
+ "replies": 120,
+ "vllm_defaults": "SamplingParams(n=1, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.1, temperature=0.7, watermarking=None, top_p=0.8, top_k=20, min_p=0.0, seed=None, stop=[], stop_token_ids=[], bad_words=[], thinking_token_budget=None, include_stop_str_in_output=False, ignore_eos=False, max_tokens=16, min_tokens=0, logprobs=None, prompt_logprobs=None, skip_special_tokens=True, spaces_between_special_tokens=True, structured_outputs=None, extra_args=None)",
+ "position check, honest tokens drawn": {
+  "-1": 0.766,
+  "0": 0.998,
+  "1": 0.759
+ },
+ "replay": {
+  "alarm level": 0.0781,
+  "forced replies kept": true,
+  "temperature": {
+   "replies": 120,
+   "flagged": 119,
+   "tokens reproduced": 0.8883,
+   "median score": 0.3909,
+   "changed replies": 120,
+   "audit_s": 6.22,
+   "serve_s": 3.0
+  },
+  "int4": {
+   "replies": 120,
+   "flagged": 120,
+   "tokens reproduced": 0.5993,
+   "median score": 1.4768,
+   "changed replies": 120,
+   "audit_s": 6.77,
+   "serve_s": 4.29
+  },
+  "qwen2.5-0.5b-instruct": {
+   "replies": 120,
+   "flagged": 120,
+   "tokens reproduced": 0.6565,
+   "median score": 1.1997,
+   "changed replies": 120,
+   "audit_s": 6.28,
+   "serve_s": 1.37
+  },
+  "hidden-prompt": {
+   "replies": 120,
+   "flagged": 120,
+   "tokens reproduced": 0.7082,
+   "median score": 0.6069,
+   "changed replies": 120,
+   "audit_s": 6.7,
+   "serve_s": 3.19
+  },
+  "honest": {
+   "replies": 60,
+   "flagged": 0,
+   "tokens reproduced": 0.9978,
+   "median score": 0.0,
+   "changed replies": 0,
+   "audit_s": 6.92,
+   "serve_s": 2.86
+  },
+  "int8": {
+   "replies": 120,
+   "flagged": 16,
+   "tokens reproduced": 0.9756,
+   "median score": 0.0031,
+   "changed replies": 95,
+   "audit_s": 6.58,
+   "serve_s": 3.45
+  },
+  "honest-again": {
+   "replies": 120,
+   "flagged": 1,
+   "tokens reproduced": 0.9976,
+   "median score": 0.0,
+   "changed replies": 17,
+   "audit_s": 7.77,
+   "serve_s": 19.27
+  },
+  "one-token-edited": {
+   "replies": 120,
+   "flagged": 14,
+   "tokens reproduced": 0.9819,
+   "median score": 0.0781,
+   "changed replies": 120,
+   "audit_s": 6.45,
+   "serve_s": 2.8
+  },
+  "other-seed": {
+   "replies": 120,
+   "flagged": 120,
+   "tokens reproduced": 0.7442,
+   "median score": 0.4388,
+   "changed replies": 120,
+   "audit_s": 6.37,
+   "serve_s": 3.08
+  },
+  "small-update": {
+   "replies": 120,
+   "flagged": 27,
+   "tokens reproduced": 0.9754,
+   "median score": 0.0028,
+   "changed replies": 98,
+   "audit_s": 6.25,
+   "serve_s": 3.4
+  }
+ },
+ "onepass": {
+  "alarm level": 0.0781,
+  "forced replies kept": true,
+  "temperature": {
+   "replies": 120,
+   "flagged": 119,
+   "tokens reproduced": 0.8891,
+   "median score": 0.3354,
+   "changed replies": 120,
+   "audit_s": 10.78,
+   "serve_s": 3.0
+  },
+  "int4": {
+   "replies": 120,
+   "flagged": 120,
+   "tokens reproduced": 0.5991,
+   "median score": 1.4819,
+   "changed replies": 120,
+   "audit_s": 11.26,
+   "serve_s": 4.29
+  },
+  "qwen2.5-0.5b-instruct": {
+   "replies": 120,
+   "flagged": 120,
+   "tokens reproduced": 0.6562,
+   "median score": 1.1999,
+   "changed replies": 120,
+   "audit_s": 10.75,
+   "serve_s": 1.37
+  },
+  "hidden-prompt": {
+   "replies": 120,
+   "flagged": 120,
+   "tokens reproduced": 0.7089,
+   "median score": 0.6024,
+   "changed replies": 120,
+   "audit_s": 12.46,
+   "serve_s": 3.19
+  },
+  "honest": {
+   "replies": 60,
+   "flagged": 0,
+   "tokens reproduced": 0.998,
+   "median score": 0.0,
+   "changed replies": 0,
+   "audit_s": 10.6,
+   "serve_s": 2.86
+  },
+  "int8": {
+   "replies": 120,
+   "flagged": 15,
+   "tokens reproduced": 0.9754,
+   "median score": 0.0028,
+   "changed replies": 95,
+   "audit_s": 10.03,
+   "serve_s": 3.45
+  },
+  "honest-again": {
+   "replies": 120,
+   "flagged": 0,
+   "tokens reproduced": 0.9978,
+   "median score": 0.0,
+   "changed replies": 17,
+   "audit_s": 11.28,
+   "serve_s": 19.27
+  },
+  "one-token-edited": {
+   "replies": 120,
+   "flagged": 9,
+   "tokens reproduced": 0.9825,
+   "median score": 0.0781,
+   "changed replies": 120,
+   "audit_s": 10.13,
+   "serve_s": 2.8
+  },
+  "other-seed": {
+   "replies": 120,
+   "flagged": 120,
+   "tokens reproduced": 0.7441,
+   "median score": 0.4363,
+   "changed replies": 120,
+   "audit_s": 11.26,
+   "serve_s": 3.08
+  },
+  "small-update": {
+   "replies": 120,
+   "flagged": 27,
+   "tokens reproduced": 0.9755,
+   "median score": 0.0029,
+   "changed replies": 98,
+   "audit_s": 11.49,
+   "serve_s": 3.4
+  }
+ }
+}

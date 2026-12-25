@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T191350Z-b1_5_vllm_and_cheat5",
+ "adopted": true,
+ "source": "../runs/20261212T191350Z-b1_5_vllm_and_cheat5",
+ "problem": null,
+ "label": "b1_5_vllm_and_cheat5",
+ "start": "2026-12-12T19:13:50Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "13fe4282904ac8a2601b60a89bd0c780212f759fb12478ca15a9ea31fd195802",
+   "bytes": 426
+  },
+  "stdout.log": {
+   "sha256": "06c9f45bcc26bd10460ed6bacb41bb8b24b364c4d14df083ab3cab23c42cd25d",
+   "bytes": 1338
+  }
+ }
+}

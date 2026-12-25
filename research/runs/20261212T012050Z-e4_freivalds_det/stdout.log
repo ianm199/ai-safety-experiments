@@ -1,0 +1,38 @@
+Loading Qwen/Qwen2.5-1.5B-Instruct...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<04:34,  1.23it/s]
+Loading weights:  26%|██▌       | 87/338 [00:00<00:01, 128.66it/s]
+Loading weights:  40%|████      | 136/338 [00:01<00:01, 149.13it/s]
+Loading weights:  51%|█████     | 171/338 [00:01<00:01, 161.84it/s]
+Loading weights:  59%|█████▉    | 200/338 [00:01<00:00, 162.56it/s]
+Loading weights:  67%|██████▋   | 225/338 [00:01<00:00, 172.31it/s]
+Loading weights:  74%|███████▎  | 249/338 [00:01<00:00, 179.53it/s]
+Loading weights:  80%|████████  | 272/338 [00:01<00:00, 181.15it/s]
+Loading weights:  87%|████████▋ | 294/338 [00:02<00:00, 183.36it/s]
+Loading weights:  94%|█████████▍| 317/338 [00:02<00:00, 187.12it/s]
+Loading weights: 100%|██████████| 338/338 [00:02<00:00, 154.05it/s]
+
+=== E4 Part A1: Standard cuBLAS Greedy Determinism ===
+Standard cuBLAS: {"ref_b1_wall_s": 9.518, "batches": {"batch_2": {"divergent_prompts": 0, "n_prompts": 8, "div_rate": 0.0, "mean_first_div_tok": null, "wall_s": 9.45}, "batch_4": {"divergent_prompts": 1, "n_prompts": 8, "div_rate": 0.125, "mean_first_div_tok": 0.0, "wall_s": 10.03}, "batch_8": {"divergent_prompts": 0, "n_prompts": 8, "div_rate": 0.0, "mean_first_div_tok": null, "wall_s": 10.172}, "batch_16": {"divergent_prompts": 1, "n_prompts": 8, "div_rate": 0.125, "mean_first_div_tok": 0.0, "wall_s": 10.925}}}
+
+=== E4 Part A2: Deterministic Algorithms Mode ===
+Deterministic mode: {"ref_b1_wall_s": 9.382, "batches": {"batch_2": {"divergent_prompts": 0, "n_prompts": 8, "div_rate": 0.0, "mean_first_div_tok": null, "wall_s": 10.067}, "batch_4": {"divergent_prompts": 1, "n_prompts": 8, "div_rate": 0.125, "mean_first_div_tok": 0.0, "wall_s": 10.809}, "batch_8": {"divergent_prompts": 0, "n_prompts": 8, "div_rate": 0.0, "mean_first_div_tok": null, "wall_s": 10.983}, "batch_16": {"divergent_prompts": 1, "n_prompts": 8, "div_rate": 0.125, "mean_first_div_tok": 0.0, "wall_s": 11.5}}} b1_tax=-1.4%
+
+=== E4 Part B: GPU Freivalds Matmul Verification ===
+[E4] Hooking 196 linear projections for Freivalds benchmark
+[E4 Freivalds prefill_b4_t128] k1_all_100pct    | native=115.71ms -> 140.20ms (+ 21.2%) | honest_err_max=0.02008
+[E4 Freivalds prefill_b4_t128] k1_sample_10pct  | native=115.71ms -> 119.76ms (+  3.5%) | honest_err_max=0.00073
+[E4 Freivalds prefill_b4_t128] k2_all_100pct    | native=115.71ms -> 134.88ms (+ 16.6%) | honest_err_max=0.01123
+[E4 Freivalds prefill_b4_t128] k2_sample_10pct  | native=115.71ms -> 119.86ms (+  3.6%) | honest_err_max=0.00138
+[E4 Freivalds prefill_b4_t128] k4_all_100pct    | native=115.71ms -> 135.40ms (+ 17.0%) | honest_err_max=0.01332
+[E4 Freivalds prefill_b4_t128] k4_sample_10pct  | native=115.71ms -> 119.21ms (+  3.0%) | honest_err_max=0.00114
+[E4 Freivalds decode_b16_t1] k1_all_100pct    | native= 31.73ms ->  67.48ms (+112.7%) | honest_err_max=0.10308
+[E4 Freivalds decode_b16_t1] k1_sample_10pct  | native= 31.73ms ->  37.24ms (+ 17.4%) | honest_err_max=0.01523
+[E4 Freivalds decode_b16_t1] k2_all_100pct    | native= 31.73ms ->  69.83ms (+120.1%) | honest_err_max=0.13255
+[E4 Freivalds decode_b16_t1] k2_sample_10pct  | native= 31.73ms ->  38.12ms (+ 20.1%) | honest_err_max=0.03260
+[E4 Freivalds decode_b16_t1] k4_all_100pct    | native= 31.73ms ->  71.74ms (+126.1%) | honest_err_max=0.02825
+[E4 Freivalds decode_b16_t1] k4_sample_10pct  | native= 31.73ms ->  38.99ms (+ 22.9%) | honest_err_max=0.00169
+E4_DONE
+RUNNER_META:{"label": "e4_freivalds_det", "rc": 0, "wall_s": 129.831, "remote_dir": "/content/gpu-verify-lab/runs/20261212T012050Z-e4_freivalds_det"}

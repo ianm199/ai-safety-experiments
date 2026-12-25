@@ -1,0 +1,7 @@
+/tmp/ipykernel_617/90424408.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[D3 Analog Twin-Breaker] label=die2 gpu=NVIDIA L4 sms=58 uuid=GPU-2596ba86-9a2f-ed63-72aa-22eeab195ba9
+[D3 die2 pass=1] Idle=26.64W (T=39.0C) | Low=28.14W (2040MHz) | Mid=41.31W (2040MHz) | TDP100=71.71W clk=1058.5+/-43.4MHz
+[D3 die2 pass=2] Idle=27.68W (T=46.0C) | Low=28.31W (2040MHz) | Mid=35.22W (2040MHz) | TDP100=72.08W clk=1050.2+/-36.0MHz
+D3_DONE
+RUNNER_META:{"label": "w6_d3_v2_die2", "rc": 0, "wall_s": 72.935, "remote_dir": "/content/gpu-verify-lab/runs/20261212T161234Z-w6_d3_v2_die2"}

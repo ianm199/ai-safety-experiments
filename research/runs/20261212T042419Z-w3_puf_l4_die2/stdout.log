@@ -1,0 +1,6 @@
+/tmp/ipykernel_494/1695450473.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[W3-PUF] NVIDIA L4 | 58 SMs | 23.66 GB | GPU-9963ed8f-cf2d-5002-ce6d-dc736151be8c | 49.0C
+[W3-PUF Summary] GPU-9963ed8f-cf2d-5002-ce6d-dc736151be8c | cold=49.0C hot=63.0C | sm_spread=8.10% mat_spread=20.06% part_2d=19.37% | r_ch(sm/mat)=0.9978/0.9475 | r_load(sm/mat)=0.9951/0.9849
+W3_PUF_DONE
+RUNNER_META:{"label": "w3_puf_l4_die2", "rc": 0, "wall_s": 24.232, "remote_dir": "/content/gpu-verify-lab/runs/20261212T042419Z-w3_puf_l4_die2"}

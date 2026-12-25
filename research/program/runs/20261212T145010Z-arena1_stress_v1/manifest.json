@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T145010Z-arena1_stress_v1",
+ "adopted": true,
+ "source": "../runs/20261212T145010Z-arena1_stress_v1",
+ "problem": null,
+ "label": "arena1_stress_v1",
+ "start": "2026-12-12T14:50:10Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "2a574d90cc3863e4a64cdee28d1955b986bbc163e3e7994b800aa27ed02dd98e",
+   "bytes": 1298
+  },
+  "stdout.log": {
+   "sha256": "b373e79afa078c5fb73a9e250f23c7d403454f3382ff7e0d0ee83a7fa539f1fb",
+   "bytes": 2955
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "digest_match": false,
+  "reply_match": false,
+  "tokens": 32,
+  "cpu_decode_equals_cpu_replay": true,
+  "cpu_reply": " Verifying public-weight LLM inference is cheaper than zero-knowledge ML because it does not require the verifier to interact with the LLM, whereas zero-knowledge",
+  "l4_reply": " Verifying public-weight LLM inference is cheaper than zero-knowledge ML because it does not require the generation and verification of additional cryptographic keys or proofs, whereas zero"
+}

@@ -1,0 +1,8 @@
+/tmp/ipykernel_1366/4060124396.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[U4b Sumcheck F_m61] qwen1.5b_mlp_b4t128  (512x1536x8960) | native= 0.197ms | sumcheck=  3.30ms (16.78x native) | verified=True
+[U4b Sumcheck F_m61] llama8b_attn_b4t256  (1024x4096x4096) | native= 0.446ms | sumcheck=  3.00ms ( 6.72x native) | verified=True
+[U4b Sumcheck F_m61] square_2048          (2048x2048x2048) | native= 0.243ms | sumcheck=  1.97ms ( 8.11x native) | verified=True
+[U4b Sumcheck F_m61] square_4096          (4096x4096x4096) | native= 1.767ms | sumcheck=  3.84ms ( 2.17x native) | verified=True
+U4B_DONE
+RUNNER_META:{"label": "u4b_sumcheck", "rc": 0, "wall_s": 4.151, "remote_dir": "/content/gpu-verify-lab/runs/20261212T034748Z-u4b_sumcheck"}

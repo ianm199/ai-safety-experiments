@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untrusted Physical Systems: Cross-Domain Primitives for Verifiable AI GPUs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1b1e23; --muted: #5e646e; --line: #dfdcd4; --card: #ffffff;
+  --subtle: #f4f2ec; --sel: #eef3f4; --code-bg: #efede7;
+  --accent: #0b7f78; --accent-soft: #e0f2f0;
+  --good: #1d754e; --good-bg: #dff2e8;
+  --warn: #946209; --warn-bg: #f8eed1;
+  --bad: #b52e24; --bad-bg: #fae1de;
+  --blue: #2563eb; --blue-bg: #e6effd;
+  --bar-a: #eb6834; --bar-b: #2a78d6; --bar-c: #0b7f78; --bar-muted: #8a8f98;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --bg: #131518; --fg: #e7e6e1; --muted: #989ea8; --line: #2a2e35; --card: #1a1d22;
+    --subtle: #20242a; --sel: #20292b; --code-bg: #232830;
+    --accent: #4fd1c5; --accent-soft: #133836;
+    --good: #6ed1a0; --good-bg: #153325;
+    --warn: #e5be62; --warn-bg: #362c11;
+    --bad: #f28b82; --bad-bg: #3f1d1b;
+    --blue: #6aa2ff; --blue-bg: #192942;
+    --bar-a: #eb7444; --bar-b: #4c96ee; --bar-c: #4fd1c5; --bar-muted: #7c828d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], html.dark {
+  --bg: #131518; --fg: #e7e6e1; --muted: #989ea8; --line: #2a2e35; --card: #1a1d22;
+  --subtle: #20242a; --sel: #20292b; --code-bg: #232830;
+  --accent: #4fd1c5; --accent-soft: #133836;
+  --good: #6ed1a0; --good-bg: #153325;
+  --warn: #e5be62; --warn-bg: #362c11;
+  --bad: #f28b82; --bad-bg: #3f1d1b;
+  --blue: #6aa2ff; --blue-bg: #192942;
+  --bar-a: #eb7444; --bar-b: #4c96ee; --bar-c: #4fd1c5; --bar-muted: #7c828d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14.5px/1.55 var(--body); }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
+header.hero { display: flex; flex-direction: column; gap: 10px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(1.75rem, 3.6vw, 2.3rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.32rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.02rem; }
+p { margin: 0; max-width: 68ch; }
+.meta { color: var(--muted); font: 12px var(--mono); }
+.lead { font-size: 1.06rem; max-width: 68ch; }
+.claim { font-weight: 600; max-width: 68ch; }
+code { font: 0.84em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; overflow-x: auto; }
+ul.tight { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; max-width: 68ch; }
+
+/* Pills & badges */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-btn { font: 500 12px var(--mono); color: var(--fg); background: var(--subtle); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.pill-btn:hover { border-color: var(--accent); }
+.pill-btn[aria-pressed="true"] { background: var(--accent); color: #0f171c; border-color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.blue { background: var(--blue-bg); color: var(--blue); }
+.pill.neu { background: var(--subtle); color: var(--muted); border: 1px solid var(--line); }
+
+/* KPI cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.card .k { font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.card .k.good { color: var(--good); } .card .k.warn { color: var(--warn); } .card .k.bad { color: var(--bad); } .card .k.blue { color: var(--blue); }
+.card .big { font: 600 24px/1.15 var(--display); font-variant-numeric: tabular-nums; margin: 2px 0; }
+.card .sub { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+/* V4/S5 Matrix */
+.mtx { border-collapse: collapse; width: 100%; min-width: 780px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.mtx th, .mtx td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.mtx th:first-child, .mtx td:first-child, .mtx th:nth-child(2), .mtx td:nth-child(2) { text-align: left; }
+.mtx td:first-child { font: 500 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
+.mtx td:nth-child(2) { font-weight: 500; min-width: 195px; }
+.mtx th { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.mtx tr:last-child td { border-bottom: 0; }
+.mtx tr { transition: opacity 0.14s ease, background 0.14s ease; }
+.mtx tr.dim { opacity: 0.2; }
+.mtx tr.hi { background: var(--accent-soft); }
+.dot { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 22px; padding: 0 5px; border-radius: 999px; font: 600 11px var(--mono); }
+.dot.good { background: var(--good-bg); color: var(--good); }
+.dot.warn { background: var(--warn-bg); color: var(--warn); }
+.dot.bad { background: var(--bad-bg); color: var(--bad); }
+.dot.blue { background: var(--blue-bg); color: var(--blue); }
+.trace-drawer { border-top: 2px solid var(--accent); padding-top: 10px; font: 12.5px/1.55 var(--mono); }
+.legend-row { display: flex; flex-wrap: wrap; gap: 12px; font: 11.5px var(--mono); color: var(--muted); }
+
+/* S1 Step Strip */
+.step-strip { display: flex; align-items: stretch; gap: 8px; min-width: 720px; }
+.step-card { flex: 1; background: var(--subtle); border: 1px solid var(--line); border-radius: 8px; padding: 12px 13px; display: flex; flex-direction: column; gap: 5px; }
+.step-card.bad { background: var(--bad-bg); border-color: var(--bad); }
+.step-card.warn { background: var(--warn-bg); border-color: var(--warn); }
+.step-card.good { background: var(--good-bg); border-color: var(--good); }
+.step-num { font: 600 11px var(--mono); color: var(--muted); }
+.step-card strong { font-size: 13.5px; line-height: 1.25; }
+.step-card span { font-size: 12.5px; color: var(--muted); line-height: 1.42; }
+.step-card.bad span, .step-card.warn span, .step-card.good span { color: var(--fg); }
+.step-arrow { display: flex; align-items: center; font: 600 16px var(--mono); color: var(--muted); user-select: none; }
+.step-takeaway { font-size: 13.5px; padding: 10px 13px; border-radius: 7px; background: var(--subtle); border-left: 3px solid var(--accent); }
+
+/* V7 Blueprint Diff */
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 680px; }
+.diff-col { display: flex; flex-direction: column; gap: 8px; }
+.diff-col-head { font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+.diff-item { border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; background: var(--subtle); }
+.diff-item.cut { background: var(--bad-bg); border-color: var(--bad); border-style: dashed; }
+.diff-item.keep { background: var(--good-bg); border-color: var(--good); }
+.diff-item strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.diff-item span { font-size: 12px; color: var(--fg); line-height: 1.4; }
+
+/* Master-Detail Explorer */
+.ex { display: grid; grid-template-columns: 340px 1fr; gap: 12px; align-items: start; }
+@media (max-width: 780px) { .ex { grid-template-columns: 1fr; } }
+.ex-list { background: var(--card); border: 1px solid var(--line); border-radius: 8px; max-height: 540px; overflow: auto; }
+.ex-list button { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; cursor: pointer; color: var(--fg); font: 13.5px/1.35 var(--body); }
+.ex-list button:last-child { border-bottom: 0; }
+.ex-list button[aria-current="true"] { background: var(--sel); box-shadow: inset 3px 0 0 var(--accent); }
+.ex-list .subline { grid-column: 1 / -1; font: 11.5px var(--mono); color: var(--muted); }
+.ex-detail { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; min-width: 0; }
+.ex-detail dl { margin: 12px 0 0; display: grid; grid-template-columns: 132px 1fr; gap: 9px 14px; font-size: 13.5px; }
+.ex-detail dt { color: var(--muted); font: 600 11px var(--mono); text-transform: uppercase; padding-top: 2px; }
+.ex-detail dd { margin: 0; min-width: 0; line-height: 1.5; }
+
+/* Tables & details */
+.scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--line); line-height: 1.45; }
+table.data th { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--subtle); }
+table.data tr:last-child td { border-bottom: 0; }
+td.g { background: var(--good-bg); color: var(--good); font-weight: 600; }
+td.m { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+td.b { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 15px; }
+summary { cursor: pointer; font-weight: 500; }
+details p { margin-top: 8px; color: var(--muted); font-size: 13.5px; }
+
+/* Wall cards */
+.walls { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+.wall { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--bad); border-radius: 8px; padding: 13px 15px; display: flex; flex-direction: column; gap: 5px; }
+.wall .whead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.wall strong { font-size: 13.5px; }
+.wall p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <div class="topbar">
+      <div class="meta">2026-12-11 · CROSS-DOMAIN RESEARCH MAP · 6 MATURE ADVERSARIAL FIELDS → VERIFIABLE AI COMPUTE</div>
+      <button type="button" class="pill-btn" id="theme-toggle" aria-pressed="false">Dark mode</button>
+    </div>
+    <h1>Verifying Untrusted Physical Machines: Lessons From Six Mature Fields</h1>
+    <p class="lead">AI compute verification is roughly 1% explored, yet six adjacent fields have spent 20 to 50 years fighting adversaries who physically own the hardware. This map distills the five hard walls those fields already proved and seven concrete mechanisms ready to transfer to GPUs.</p>
+  </header>
+
+  <section aria-label="Headline takeaways">
+    <div class="cards">
+      <div class="card">
+        <span class="k blue">6 Adjacent Fields</span>
+        <div class="big">40+ Years Deep</div>
+        <div class="sub">Embedded attestation, Proofs of Space-Time, silicon PUFs, interactive proofs, nuclear treaties, and kernel anti-cheat.</div>
+      </div>
+      <div class="card">
+        <span class="k bad">5 Proven Walls</span>
+        <div class="big">Skip Dead Ends</div>
+        <div class="sub">White-box obfuscation, naive memory checksumming, relay-blind protocols, loose tolerances, and unincentivized audits all broke decades ago.</div>
+      </div>
+      <div class="card">
+        <span class="k good">7 GPU Transfers</span>
+        <div class="big">~1% Explored</div>
+        <div class="sub">Stacked-DRG HBM residency, DrawnApart SM PUFs, thermal inertia, small-field sumcheck, and delayed audit waves remain nearly untested on LLMs.</div>
+      </div>
+      <div class="card">
+        <span class="k warn">5 Uncharted Probes</span>
+        <div class="big">&lt; 2 CU Total</div>
+        <div class="sub">Every transfer below maps to a concrete Colab T4/L4/A100 falsification probe you can run without custom silicon.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: THE 5 PROVEN WALLS -->
+  <section id="walls-section">
+    <h2>1. Five Hard Walls Other Fields Already Proved</h2>
+    <p class="claim">Before inventing new GPU verification schemes, respect the five structural limits established across cryptography, embedded hardware, and DRM.</p>
+    <div class="walls">
+      <div class="wall">
+        <div class="whead"><strong>1. White-Box Obfuscation Fails</strong><span class="pill bad">Barak 2001 · DCA 2016</span></div>
+        <p>Virtual black-box obfuscation is impossible in general (Barak et al.). Every practical white-box cipher fell to Differential Computation Analysis (Bos et al., CHES 2016). Shipping an "inference-only" binary to an adversary cannot prevent weight extraction or backpropagation.</p>
+      </div>
+      <div class="wall">
+        <div class="whead"><strong>2. Pure Memory Checksums Leak</strong><span class="pill bad">Castelluccia CCS 2009</span></div>
+        <p>SWATT and Pioneer tried to attest untrusted devices via tightly timed memory traversal. Castelluccia et al. broke them using code compression, spare memory gaps, and faster proxy hardware — the exact attacks awaiting naive GPU HBM checks.</p>
+      </div>
+      <div class="wall">
+        <div class="whead"><strong>3. Relays Break Without `c` or Die ID</strong><span class="pill bad">Brands–Chaum 1993</span></div>
+        <p>Any challenge-response protocol above sub-microsecond latency (`15 cm/ns` round-trip) suffers Mafia Fraud: an adversary forwards challenges to a clean decoy GPU while a second GPU runs covert training.</p>
+      </div>
+      <div class="wall">
+        <div class="whead"><strong>4. Tolerance Slack Hides Forgeries</strong><span class="pill bad">Fang et al. 2022–23</span></div>
+        <p>Approximate step verification (Proof-of-Learning) collapsed because floating-point slack lets adversaries forge valid-looking trajectories. Our `E3` run reproduced this directly: 10 real covert LoRA steps hid under dynamic-batch noise.</p>
+      </div>
+      <div class="wall">
+        <div class="whead"><strong>5. The Verifier's Dilemma</strong><span class="pill bad">Luu 2015 · TrueBit 2017</span></div>
+        <p>Rare-event spot checking dies unless auditors stay sharp. Instantaneous detection feedback also hands cheaters a black-box oracle to binary-search your threshold — why anti-cheat uses delayed waves and forced-error jackpots.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: V4/S5 CROSS-DOMAIN TRANSFER MATRIX -->
+  <section id="matrix-section">
+    <h2>2. Cross-Domain Transfer Map: Ten Primitives Mapped to AI GPUs</h2>
+    <p class="claim">Filter by the specific evasion problem you want to close to see which external primitives survive transfer to commodity GPUs.</p>
+    <div class="panel">
+      <div class="pills" id="mtx-pills" role="group" aria-label="Filter primitives by target threat">
+        <button type="button" class="pill-btn" data-sc="all" aria-pressed="true">All 10 Primitives</button>
+        <button type="button" class="pill-btn" data-sc="between" aria-pressed="false">Prove "Nothing Loaded" Between Runs</button>
+        <button type="button" class="pill-btn" data-sc="proxy" aria-pressed="false">Kill Second-GPU Proxy Attack</button>
+        <button type="button" class="pill-btn" data-sc="cotenant" aria-pressed="false">Catch Covert Co-Tenancy</button>
+        <button type="button" class="pill-btn" data-sc="math" aria-pressed="false">Fast Math / Crypto Proofs</button>
+        <button type="button" class="pill-btn" data-sc="colab" aria-pressed="false">Testable on Colab Today</button>
+      </div>
+      <div class="scroll">
+        <table class="mtx" id="xfer-mtx">
+          <thead>
+            <tr>
+              <th>Origin Field</th>
+              <th>Primitive</th>
+              <th>No Custom Silicon</th>
+              <th>Owner = Adversary</th>
+              <th>Kills Proxy</th>
+              <th>GPU Maturity</th>
+              <th>Colab Testable</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-tags="between colab">
+              <td>Filecoin / SWATT</td>
+              <td>Stacked-DRG HBM Proof-of-Residency</td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot warn">!</span></td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="pill warn">1%</span></td>
+              <td><span class="dot good">✓</span></td>
+            </tr>
+            <tr data-tags="proxy colab">
+              <td>Hardware Sec (NDSS 22)</td>
+              <td><code>DrawnApart</code> Per-SM Timing PUF</td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="pill bad">0% (LLM)</span></td>
+              <td><span class="dot good">✓</span></td>
+            </tr>
+            <tr data-tags="between proxy colab">
+              <td>Physics / Side-Channel</td>
+              <td>Thermal RC &amp; Boost-Clock Inertia</td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot warn">!</span></td>
+              <td><span class="dot warn">!</span></td>
+              <td><span class="pill bad">0%</span></td>
+              <td><span class="dot good">✓</span></td>
+            </tr>
+            <tr data-tags="proxy">
+              <td>Crypto (Brands–Chaum)</td>
+              <td>Speed-of-Light Distance Bounding</td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="pill warn">5%</span></td>
+              <td><span class="dot bad">✕</span></td>
+            </tr>
+            <tr data-tags="between cotenant colab">
+              <td>Crypto (VDF / PoUW)</td>
+              <td>VDF-Interleaved Slack Saturation</td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot warn">!</span></td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="pill warn">2%</span></td>
+              <td><span class="dot good">✓</span></td>
+            </tr>
+            <tr data-tags="math colab">
+              <td>TCS (Thaler / GKR)</td>
+              <td>Small-Field MatMul Sumcheck</td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="pill blue">15%</span></td>
+              <td><span class="dot good">✓</span></td>
+            </tr>
+            <tr data-tags="math colab">
+              <td>TCS (Freivalds 1977)</td>
+              <td>Temporal-Batch Freivalds (`T=64`)</td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="pill warn">5%</span></td>
+              <td><span class="dot good">✓</span></td>
+            </tr>
+            <tr data-tags="math colab">
+              <td>Game Theory (TrueBit)</td>
+              <td>O(log T) Bisection + Forced Errors</td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot warn">!</span></td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="pill warn">5%</span></td>
+              <td><span class="dot good">✓</span></td>
+            </tr>
+            <tr data-tags="cotenant colab">
+              <td>Game Anti-Cheat</td>
+              <td>L2/HBM Tail-Latency + Delayed Waves</td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot warn">!</span></td>
+              <td><span class="dot warn">!</span></td>
+              <td><span class="pill bad">0%</span></td>
+              <td><span class="dot good">✓</span></td>
+            </tr>
+            <tr data-tags="between proxy">
+              <td>Nuclear Arms Control</td>
+              <td>Differential Physical ZK &amp; Cavity Seals</td>
+              <td><span class="dot bad">✕</span></td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="dot good">✓</span></td>
+              <td><span class="pill warn">2%</span></td>
+              <td><span class="dot bad">✕</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="legend-row">
+        <span><span class="dot good">✓</span> Direct property</span>
+        <span><span class="dot warn">!</span> Partial / conditional (requires composition)</span>
+        <span><span class="dot bad">✕</span> Does not provide this property alone</span>
+      </div>
+      <div class="trace-drawer" id="mtx-trace">
+        <strong>Key composition insight:</strong> No single software primitive fills every column. Pairing <strong>DRG HBM Residency</strong> (fills space) + <strong>DrawnApart SM-PUF &amp; Thermal Inertia</strong> (binds responses to one physical die and recent heat history) + <strong>Temporal-Batch Freivalds / Sumcheck</strong> (verifies matmuls cheaply) attacks three separate evasion layers at once.
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: S1 ADVERSARIAL STRESS-TEST STRIPS -->
+  <section id="stress-section">
+    <h2>3. Adversarial Stress-Tests: How Each Novel Mechanism Works &amp; Where It Breaks</h2>
+    <p class="claim">Click through four high-potential cross-domain transfers to trace the mechanism alongside the exact counter-attack you should test first.</p>
+    <div class="panel">
+      <div class="pills" id="stress-pills" role="group" aria-label="Select novel mechanism">
+        <button type="button" class="pill-btn" data-st="drg" aria-pressed="true">01 DRG HBM Residency</button>
+        <button type="button" class="pill-btn" data-st="puf" aria-pressed="false">02 SM-PUF + Thermal Inertia</button>
+        <button type="button" class="pill-btn" data-st="sat" aria-pressed="false">03 Decode-Slack Saturation</button>
+        <button type="button" class="pill-btn" data-st="sumcheck" aria-pressed="false">04 Sumcheck + Bisection</button>
+      </div>
+      <div class="scroll">
+        <div class="step-strip" id="stress-strip"></div>
+      </div>
+      <div class="step-takeaway" id="stress-takeaway"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: V7 BLUEPRINT DIFF -->
+  <section id="diff-section">
+    <h2>4. Paradigm Shift: The Narrow GPU Bubble vs. Cross-Domain Composition</h2>
+    <p class="claim">Most AI-governance proposals test isolated single-layer checks. Mature untrusted-systems engineering composes orthogonal physical, timing, and algebraic constraints.</p>
+    <div class="panel">
+      <div class="scroll">
+        <div class="diff-grid">
+          <div class="diff-col">
+            <div class="diff-col-head"><span>Narrow GPU-Bubble Approaches</span><span class="pill bad">Fragile Alone</span></div>
+            <div class="diff-item cut">
+              <div><strong>General-purpose SNARKs on 70B LLMs</strong><span>400×–500,000× proving tax; verifies only submitted outputs.</span></div>
+              <span class="pill bad">Too Slow</span>
+            </div>
+            <div class="diff-item cut">
+              <div><strong>Passive board-wattage classifiers</strong><span>Our E1/E1b runs proved prefill triggers 92% false positives and pacing collapses power AUC.</span></div>
+              <span class="pill bad">Prefill Blind</span>
+            </div>
+            <div class="diff-item cut">
+              <div><strong>Unbound HBM / weight hashes</strong><span>Vulnerable to second-GPU proxy, lossless BF16 packing, and LoRA inside KV headroom.</span></div>
+              <span class="pill bad">Proxyable</span>
+            </div>
+            <div class="diff-item cut">
+              <div><strong>Instant pass/fail threshold alerts</strong><span>Gives an adaptive adversary a free binary-search oracle to tune camouflage.</span></div>
+              <span class="pill bad">Oracle Leak</span>
+            </div>
+          </div>
+          <div class="diff-col">
+            <div class="diff-col-head"><span>Cross-Domain Composed Stack</span><span class="pill good">Orthogonal Layers</span></div>
+            <div class="diff-item keep">
+              <div><strong>Small-field Sumcheck + Temporal Freivalds</strong><span>O(N²) linear prover overhead; amortizes HBM reads across 64+ decode steps.</span></div>
+              <span class="pill good">~2–10% Tax</span>
+            </div>
+            <div class="diff-item keep">
+              <div><strong>DRAM-write counters + L2 latency jitter</strong><span>Targets the physical backprop write asymmetry plus remote co-tenancy contention.</span></div>
+              <span class="pill good">Physical Invariant</span>
+            </div>
+            <div class="diff-item keep">
+              <div><strong>DRG HBM fill + SM-PUF + Thermal RC</strong><span>Incompressible space bound to one die's SM timing skew and 30 s thermal history.</span></div>
+              <span class="pill good">Space + Die + Time</span>
+            </div>
+            <div class="diff-item keep">
+              <div><strong>Delayed audit waves + forced errors</strong><span>Borrows anti-cheat delayed waves and TrueBit jackpots to break adaptive hill-climbing.</span></div>
+              <span class="pill good">Incentive Safe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: MASTER-DETAIL EXPLORER (12 FOUNDATIONAL PRIMITIVES) -->
+  <section id="explorer-section">
+    <h2>5. Deep Reference: 12 Foundational Primitives &amp; Attacks (1973–2026)</h2>
+    <p class="claim">Explore the exact source papers, proven limits, GPU transfer ideas, and counter-attacks across all six fields.</p>
+    <div class="pills" id="ex-filters" role="group" aria-label="Filter primitives">
+      <button type="button" class="pill-btn" data-cat="all" aria-pressed="true">All (12)</button>
+      <button type="button" class="pill-btn" data-cat="wall" aria-pressed="false">Proven Walls</button>
+      <button type="button" class="pill-btn" data-cat="mem" aria-pressed="false">Space &amp; Time</button>
+      <button type="button" class="pill-btn" data-cat="phys" aria-pressed="false">Physical Identity</button>
+      <button type="button" class="pill-btn" data-cat="math" aria-pressed="false">Math &amp; Games</button>
+      <button type="button" class="pill-btn" data-cat="ops" aria-pressed="false">Arms Control &amp; Anti-Cheat</button>
+    </div>
+    <div class="ex">
+      <div class="ex-list" id="ex-list" role="listbox" aria-label="Cross-domain primitives"></div>
+      <div class="ex-detail" id="ex-detail"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 5 UNCHARTED COLAB GPU EXPERIMENTS -->
+  <section id="exp-section">
+    <h2>6. Five Uncharted GPU Experiments You Can Run on Colab (&lt; 2 CU Total)</h2>
+    <p class="claim">Each probe tests a cross-domain mechanism that has almost zero empirical GPU data in the AI verification literature. All five run on rented Colab T4/L4/A100 GPUs using `gpu-verify-lab`.</p>
+    <div class="scroll">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Probe &amp; Origin</th>
+            <th>Core Hypothesis</th>
+            <th>Concrete Colab Protocol</th>
+            <th>Primary Metric &amp; Falsifier</th>
+            <th>Novelty</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>U1. GPU `DrawnApart` SM-PUF + Thermal Inertia</strong><br><span class="pill good">Highest Surprise</span></td>
+            <td>Per-SM execution timing skew (`%smid` + `clock64()`) uniquely fingerprints identical Colab GPUs, and thermal boost-droop at `t₂` exposes hidden training that stopped 5–20 s earlier.</td>
+            <td>Spin up 3 separate Colab T4/L4 sessions (same SKU). Write a tiny CuPy RawKernel measuring per-SM cycle histograms across 100 trials to test cross-die classification. Then run 20 s covert LoRA → stop for `Δt ∈ {1, 5, 15, 30} s` → run a 2 s probe kernel and measure boost-clock/latency droop vs. a genuinely idle/decode-only GPU.</td>
+            <td><strong>Metric:</strong> Die-ID accuracy across identical SKUs; ROC-AUC of thermal droop vs. `Δt` cooldown.<br><strong>Falsifier:</strong> Identical SKUs overlap (&lt;75% ID accuracy) OR cooling erases the training history within `&lt; 2 s`.</td>
+            <td class="g">0% explored for AI governance (~0.4 CU)</td>
+          </tr>
+          <tr>
+            <td><strong>U2. HBM Proof-of-Residency vs. KV-Headroom LoRA &amp; Packing</strong><br><span class="pill good">Tests Your Exact Idea</span></td>
+            <td>Pointer-chasing across 90% filled HBM catches full model eviction by `&gt;50×` latency, yet an adversary can still run meaningful covert LoRA inside the remaining 10% KV headroom + lossless BF16/FP16 exponent packing.</td>
+            <td>Measure HBM-resident vs. PCIe-pinned-RAM pointer-chase latency (`2,000` sequential hops across `14 GB` on T4 / `22 GB` on L4). Then test two attacks: (a) measure actual lossless compression ratio of `Qwen2.5-1.5B` FP16/BF16 weights (bit-plane + zstd); (b) run gradient-checkpointed ZeRO-Offload LoRA strictly inside `1.5 GB` free headroom while answering residency pings.</td>
+            <td><strong>Metric:</strong> HBM vs. PCIe latency ratio; lossless free-VRAM reclaimed (%); covert LoRA tok/s inside 10% headroom.<br><strong>Falsifier:</strong> If lossless packing frees `&lt; 5%` AND 10%-headroom LoRA stalls below 5% normal speed, HBM residency is far stronger than expected.</td>
+            <td class="g">~1% explored (~0.4 CU)</td>
+          </tr>
+          <tr>
+            <td><strong>U3. Zero-Access Remote Tail-Latency Contention Probe</strong><br><span class="pill blue">From Anti-Cheat</span></td>
+            <td>A remote client with zero NVML/power access can detect co-running covert LoRA (`E1b` `camo_interleaved`) purely from per-token decode latency jitter and autocorrelation caused by L2/HBM contention.</td>
+            <td>Run `Qwen2.5-1.5B` serving `B=4` decode while logging microsecond per-token inter-arrival latencies (`torch.cuda.Event` + wall clock) across (1) clean serving, (2) noisy multi-tenant serving, and (3) serving interleaved with stealth LoRA backward micro-steps. Train a latency-only detector.</td>
+            <td><strong>Metric:</strong> Remote latency-only ROC-AUC separating covert co-tenancy from noisy legitimate multi-tenant serving.<br><strong>Falsifier:</strong> Noisy multi-tenant batching masks covert LoRA latency jitter (`AUC &lt; 0.65`).</td>
+            <td class="g">0% explored (~0.3 CU)</td>
+          </tr>
+          <tr>
+            <td><strong>U4. Temporal-Batch Freivalds + Small-Field Sumcheck</strong><br><span class="pill blue">From Thaler / TCS</span></td>
+            <td>Accumulating `R_t @ X_t` across `64–128` decode tokens collapses Freivalds' `+120%` decode HBM-roofline penalty (found in `E4`) down to `&lt; 4%`, and closes `E3`'s 10-step covert LoRA blind spot.</td>
+            <td>Modify `E4` to accumulate `[k, d_in]` and `[k, d_out]` projections in tiny SRAM/HBM buffers over `T ∈ {16, 64, 128}` decode steps, executing one `W^T` verification matmul per window. Test single-step covert LoRA SNR (`E3` step 1–10) and compare against a CuPy finite-field sumcheck kernel on one MLP projection.</td>
+            <td><strong>Metric:</strong> Decode overhead (%) at `T=64`; step-5 covert LoRA detection SNR.<br><strong>Falsifier:</strong> Temporal-batch Freivalds stays `&gt; 15%` overhead OR FP16 accumulation noise masks 5-step covert LoRA.</td>
+            <td class="m">~5% explored (~0.3 CU)</td>
+          </tr>
+          <tr>
+            <td><strong>U5. Active Decode-Slack Saturation vs. Cycle Skimming</strong><br><span class="pill warn">From PoUW / VDF</span></td>
+            <td>Because autoregressive decode leaves `~50%` of SM capacity idle, an active verifier can inject timed fill-in GEMM challenges to squeeze covert cycle skimming down to a narrow margin.</td>
+            <td>Run concurrent CUDA streams on L4/T4: Stream 0 serves `B=8` decode; Stream 1 executes unpredictable verifier GEMM challenges with tight millisecond deadlines; Stream 2 (adversary) tries to skim covert LoRA steps without breaking either decode p99 latency or challenge deadlines.</td>
+            <td><strong>Metric:</strong> Max covert LoRA tok/s achievable before deadline miss rate exceeds 1%.<br><strong>Falsifier:</strong> Adversary skims `&gt; 30%` of peak LoRA throughput without violating deadlines or p99 serving SLOs.</td>
+            <td class="g">~1% explored (~0.4 CU)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 7: SELF-CHECK -->
+  <section id="check-section">
+    <h2>7. Core Takeaways to Keep Sharp</h2>
+    <div class="stack">
+      <details>
+        <summary>1. Why does Stacked-DRG HBM residency beat naive "hash the model weights in HBM"?</summary>
+        <p>Model weights in FP16/BF16 have structured, low-entropy exponent distributions that compress losslessly by ~20–30%, letting an attacker pack them in place and free memory (Castelluccia's compression attack). A Stacked Depth-Robust Graph fills idle HBM with incompressible, pebbling-hard nodes bound to the weight digest so deleting slices forces sequential recomputation far slower than the challenge deadline.</p>
+      </details>
+      <details>
+        <summary>2. How does combining `DrawnApart` SM-PUFs with thermal inertia attack two different cheat modes at once?</summary>
+        <p>Per-SM timing skew (`DrawnApart`) gives a die-specific hardware identity that flags a proxy redirect to a second clean GPU. Thermal RC inertia (`10–60 s`) encodes recent die power dissipation, exposing covert training that stopped seconds before a spot-check.</p>
+      </details>
+      <details>
+        <summary>3. Why did game anti-cheat abandon instant detection in favor of delayed waves?</summary>
+        <p>An instant alert turns any classifier or timing heuristic into a black-box oracle: the attacker tweaks camouflage parameters (like interleave ratio or micro-batch size) until the alert goes silent. Delayed randomized audit waves destroy the attacker's feedback loop.</p>
+      </details>
+      <details>
+        <summary>4. What single fundamental limit still survives ALL pure-software transfers?</summary>
+        <p>Unregistered hardware. Even if you perfectly bind space (DRG), die identity (SM-PUF), thermal history, and linear algebra (Sumcheck/Freivalds) on every *known* GPU, pure software cannot count hidden GPUs sitting in an unmonitored room running off-grid training or taking 10%-FLOP gradient updates from your monitored inference rollouts.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  // Theme toggle
+  const toggleBtn = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  const mediaDark = window.matchMedia("(prefers-color-scheme: dark)");
+  function syncTheme() {
+    const isDark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && mediaDark.matches);
+    toggleBtn.setAttribute("aria-pressed", String(isDark));
+    toggleBtn.textContent = isDark ? "Light mode" : "Dark mode";
+  }
+  syncTheme();
+  toggleBtn.addEventListener("click", function () {
+    const isDark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && mediaDark.matches);
+    root.setAttribute("data-theme", isDark ? "light" : "dark");
+    syncTheme();
+  });
+
+  // Section 2: Matrix filter
+  const mtxTraces = {
+    all: "<strong>Key composition insight:</strong> No single software primitive fills every column. Pairing <strong>DRG HBM Residency</strong> (fills space) + <strong>DrawnApart SM-PUF &amp; Thermal Inertia</strong> (binds responses to one physical die and recent heat history) + <strong>Temporal-Batch Freivalds / Sumcheck</strong> (verifies matmuls cheaply) attacks three separate evasion layers at once.",
+    between: "<strong>Prove 'Nothing Loaded' Between Runs:</strong> Combine Stacked-DRG HBM Residency (blocks eviction over PCIe) with Thermal RC Inertia (exposes recent heavy compute even after a short stop) and VDF-interleaved occupancy. Physical cavity seals close the loop at the rack level.",
+    proxy: "<strong>Kill Second-GPU Proxy Attack:</strong> Distance bounding (`15 cm/ns`) defeats distant relays physically. In pure software on the same rack, <strong>DrawnApart per-SM timing skew</strong> and thermal inertia are the primary untested mechanisms for binding replies to one specific physical die.",
+    cotenant: "<strong>Catch Covert Co-Tenancy:</strong> Active decode-slack saturation shrinks spare SM cycles, while remote <strong>L2/HBM tail-latency contention</strong> and delayed audit waves (anti-cheat) detect interleaved backward kernels without local telemetry trust.",
+    math: "<strong>Fast Math / Crypto Proofs:</strong> Small-field matrix-mult <strong>Sumcheck</strong> (`O(N²)` prover), <strong>Temporal-Batch Freivalds</strong> (`T=64` decode amortization), and <strong>TrueBit O(log T) bisection</strong> cut cryptographic verification by 100×–10,000× relative to naive SNARKs.",
+    colab: "<strong>Testable on Colab Today:</strong> Eight of ten primitives run directly on rented Colab T4/L4/A100 GPUs with PyTorch and CuPy RawKernels — zero custom silicon needed to measure real SNR and evasion frontiers."
+  };
+  const mtxBtns = document.querySelectorAll("#mtx-pills .pill-btn");
+  const mtxRows = document.querySelectorAll("#xfer-mtx tbody tr");
+  const mtxTraceEl = document.getElementById("mtx-trace");
+  mtxBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const sc = btn.dataset.sc;
+      mtxBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      mtxRows.forEach(function (r) {
+        r.classList.remove("dim", "hi");
+        if (sc !== "all") {
+          const tags = (r.dataset.tags || "").split(" ");
+          if (tags.indexOf(sc) !== -1) r.classList.add("hi");
+          else r.classList.add("dim");
+        }
+      });
+      mtxTraceEl.innerHTML = mtxTraces[sc] || mtxTraces.all;
+    });
+  });
+
+  // Section 3: S1 Stress-test strips
+  const stressData = {
+    drg: {
+      steps: [
+        { num: "01", title: "Pin 90% HBM with DRG", desc: "Fill HBM with approved weights + incompressible Stacked-DRG nodes tied to the weight hash.", cls: "good" },
+        { num: "02", title: "Random pointer-chase pings", desc: "Poisson-timed nonces force 2,000 dependent HBM hops (< 1 ms) — 50× faster than PCIe reload.", cls: "good" },
+        { num: "03", title: "Attack A: KV-headroom LoRA", desc: "Owner leaves weights resident and runs ZeRO-Offload LoRA inside the free 10% KV headroom.", cls: "bad" },
+        { num: "04", title: "Attack B: Lossless packing", desc: "Owner packs low-entropy FP16 exponent bits (20–30% savings) or proxies pings to a second GPU.", cls: "warn" }
+      ],
+      takeaway: "<strong>What U2 tests on Colab:</strong> Quantifies the exact HBM-vs-PCIe latency cliff, real lossless packing savings on Qwen2.5 weights, and covert LoRA speed inside 10% KV headroom."
+    },
+    puf: {
+      steps: [
+        { num: "01", title: "Enroll die's SM timing vector", desc: "Run DrawnApart micro-kernel across all SMs (`%smid` + `clock64()`) to record process-variation skew.", cls: "good" },
+        { num: "02", title: "Measure thermal RC baseline", desc: "Record boost-clock droop curve over 2 s from cold/decode state vs. post-training hot state.", cls: "good" },
+        { num: "03", title: "Adversary proxies or pauses", desc: "Owner routes check to clean GPU B (different SM vector) or stops training 5 s early (die still hot).", cls: "warn" },
+        { num: "04", title: "Attack: Thermal / clock spoofing", desc: "Owner locks clocks artificially low (`nvidia-smi -lgc`) or pre-heats GPU B with dummy load to match.", cls: "bad" }
+      ],
+      takeaway: "<strong>What U1 tests on Colab:</strong> Measures whether identical Colab T4/L4 dies separate cleanly by SM timing skew and how long thermal boost-droop remembers a hidden training burst."
+    },
+    sat: {
+      steps: [
+        { num: "01", title: "Serve live decode (~50% SM)", desc: "Autoregressive decode saturates HBM bandwidth while leaving half of Tensor Core FLOPs idle.", cls: "" },
+        { num: "02", title: "Inject timed fill-in GEMMs", desc: "Verifier sends unpredictable matrix/VDF work on a concurrent stream to pin SM util at 95%.", cls: "good" },
+        { num: "03", title: "Adversary skims covert LoRA", desc: "Owner steals cycles with a hidden stream or custom FP4 kernel faster than the verifier's benchmark.", cls: "bad" },
+        { num: "04", title: "Attack: RL-as-Customer-Traffic", desc: "Owner feeds synthetic GRPO rollouts as 'legitimate inference' — achieving 100% honest saturation.", cls: "bad" }
+      ],
+      takeaway: "<strong>What U5 tests on Colab:</strong> Measures the exact covert LoRA throughput skimmable under concurrent decode + verifier saturation deadlines."
+    },
+    sumcheck: {
+      steps: [
+        { num: "01", title: "Run deterministic / integer layer", desc: "Batch-invariant or integer matmuls eliminate dynamic-batch drift (0 benign noise floor).", cls: "good" },
+        { num: "02", title: "Temporal-Batch Freivalds (T=64)", desc: "Accumulate `R_t @ X_t` over 64 decode tokens, reading `W` once (~2–4% overhead vs +120% naive).", cls: "good" },
+        { num: "03", title: "Small-field Sumcheck / Bisection", desc: "Any flagged discrepancy bisects in O(log L) rounds to a single layer verified via linear-time sumcheck.", cls: "good" },
+        { num: "04", title: "Remaining gap: unsubmitted cycles", desc: "Math proofs verify submitted work tightly, yet still require space/thermal/hardware layers for off-ledger work.", cls: "warn" }
+      ],
+      takeaway: "<strong>What U4 tests on Colab:</strong> Tests whether T=64 temporal batching fixes E4's decode HBM cliff and catches E3's stealth 5-step covert LoRA."
+    }
+  };
+  const stBtns = document.querySelectorAll("#stress-pills .pill-btn");
+  const stStrip = document.getElementById("stress-strip");
+  const stTakeaway = document.getElementById("stress-takeaway");
+  function renderStress(key) {
+    const d = stressData[key];
+    stStrip.innerHTML = d.steps.map(function (s, idx) {
+      const card = '<div class="step-card ' + s.cls + '"><div class="step-num">' + s.num + '</div><strong>' + s.title + '</strong><span>' + s.desc + '</span></div>';
+      return idx < d.steps.length - 1 ? card + '<div class="step-arrow" aria-hidden="true">→</div>' : card;
+    }).join("");
+    stTakeaway.innerHTML = d.takeaway;
+  }
+  renderStress("drg");
+  stBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      stBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      renderStress(btn.dataset.st);
+    });
+  });
+
+  // Section 5: 12-item Master-Detail Explorer
+  const primitives = [
+    {
+      id: "swatt", cat: "wall", badge: "S&P 2004 / CCS 2009", badgeCls: "bad",
+      title: "SWATT, Pioneer & Castelluccia's Breaks",
+      sub: "Embedded software-based attestation (Seshadri et al.; Castelluccia et al.)",
+      origin: "Embedded sensor security without TPMs.",
+      idea: "Fill device memory and run an instruction-minimal pseudorandom checksum loop. Any injected branch to redirect tampered reads adds clock cycles and misses the timing bound.",
+      transfer: "Inspires GPU HBM pointer-chasing and warp/register-saturated self-checksumming kernels.",
+      breakMode: "Castelluccia (CCS 2009) broke SWATT via memory compression, spare memory holes, and proxying to faster hardware — directly warning against naive GPU memory checksums."
+    },
+    {
+      id: "whitebox", cat: "wall", badge: "2001–2016", badgeCls: "bad",
+      title: "White-Box Crypto, DCA & Barak Impossibility",
+      sub: "Barak et al. (2001/2010) · Bos et al. DCA (CHES 2016)",
+      origin: "DRM, mobile payments, and theoretical obfuscation.",
+      idea: "Attempts to embed a secret key or restricted functionality inside software that runs on an adversary's machine so the owner can execute it without extracting or modifying it.",
+      transfer: "Proves you cannot ship 'inference-only obfuscated weights' in pure software to stop backprop or extraction.",
+      breakMode: "General virtual black-box obfuscation is mathematically impossible; Differential Computation Analysis breaks practical white-box designs by tracing memory accesses automatically."
+    },
+    {
+      id: "distance", cat: "wall", badge: "1993–2025", badgeCls: "warn",
+      title: "Brands–Chaum Distance Bounding",
+      sub: "Speed-of-light RTT bounds (`15 cm/ns`) against Mafia Fraud",
+      origin: "Smartcards, NFC, and automotive keyless entry security.",
+      idea: "Rapid 1-bit challenge-response exchanges upper-bound physical distance via `d <= c * (t_m - t_d) / 2`, catching relay proxies that forward challenges to remote devices.",
+      transfer: "Sets the physical requirement for preventing remote proxy farms from answering a regulated datacenter's GPU challenges.",
+      breakMode: "Software network stacks add microsecond jitter (hundreds of meters of slack); tight meter-scale distance bounding requires analog/FPGA physical-layer responder logic."
+    },
+    {
+      id: "porep", cat: "mem", badge: "2018–2025", badgeCls: "good",
+      title: "Proof of Replication & Stacked Depth-Robust Graphs",
+      sub: "Filecoin SDR · Chia PoSpace · Fisch, Benet, Pietrzak",
+      origin: "Decentralized storage blockchains.",
+      idea: "Encodes stored data through layered Depth-Robust Graphs (DRGs) with high pebbling complexity. Deleting data forces slow sequential recomputation, making on-the-fly regeneration miss tight challenge deadlines.",
+      transfer: "Direct upgrade to Ian's HBM residency idea: fills idle GPU HBM with incompressible, pebbling-hard bytes bound to the model weight hash so nothing else fits without blowing reload latency.",
+      breakMode: "Still allows covert LoRA inside mandatory free KV-cache headroom (5–15% HBM) and requires die identity to defeat a second proxy GPU."
+    },
+    {
+      id: "vdf", cat: "mem", badge: "CRYPTO 2018", badgeCls: "good",
+      title: "Verifiable Delay Functions (VDFs)",
+      sub: "Boneh, Bünz, Fisch · Pietrzak & Wesolowski proofs",
+      origin: "Cryptographic time-locks and blockchain randomness beacons.",
+      idea: "Functions requiring `T` strictly sequential steps (unparallelizable across cores, e.g., repeated squaring) with `O(log T)` or `O(1)` verification time.",
+      transfer: "Binds elapsed wall-clock time between inference checkpoints or anchors periodic HBM residency challenges to unforgeable time ticks.",
+      breakMode: "A sequential VDF occupies only 1 thread/SM on a GPU (leaving 99% of SMs free!) unless paired with parallel space/bandwidth saturation or a dedicated VDF ASIC check."
+    },
+    {
+      id: "drawnapart", cat: "phys", badge: "NDSS 2022", badgeCls: "good",
+      title: "DrawnApart: Per-SM GPU Timing Fingerprinting",
+      sub: "Laor et al. (Ben-Gurion / Adelaide) · WebGL/WebGPU & CUDA",
+      origin: "Browser privacy & hardware micro-architecture security.",
+      idea: "Manufacturing process variations make every Streaming Multiprocessor (SM) on a GPU run slightly faster or slower. Measuring parallel thread completion skew across SMs uniquely identifies individual identical GPUs.",
+      transfer: "Untested in AI governance! Could bind software proofs and HBM residency challenges to one physical die in pure CUDA (`%smid` + `clock64()`), fighting the second-GPU proxy attack.",
+      breakMode: "Temperature shifts, driver updates, and deliberate clock-locking (`nvidia-smi -lgc`) may add drift or allow an owner to emulate slower timings — needs empirical testing (Probe U1)."
+    },
+    {
+      id: "clock_thermal", cat: "phys", badge: "S&P 2005+", badgeCls: "good",
+      title: "Remote Clock Skew & Thermal RC Inertia",
+      sub: "Kohno–Broido–Claffy (2005) · DRAM retention PUFs · Thermal channels",
+      origin: "Network forensics and physical side-channel security.",
+      idea: "Crystal oscillator clock skew identifies physical hosts remotely across the internet; silicon package thermal capacitance holds a 10–60 s physical memory of recent heat dissipation.",
+      transfer: "Thermal boost-clock droop during a short probe kernel at `t₂` can reveal whether the GPU was secretly running 300–700 W training seconds before `t₂`.",
+      breakMode: "An adversary with aggressive liquid cooling or dummy pre-heating heaters could smooth thermal signatures; needs real measurement of signal duration vs. ambient noise (Probe U1)."
+    },
+    {
+      id: "sumcheck", cat: "math", badge: "2013–2026", badgeCls: "good",
+      title: "GKR & Small-Field Matrix-Mult Sumcheck",
+      sub: "Thaler (2013–2026) · Spartan · Jolt · Linear-time provers",
+      origin: "Interactive proof theory (Lund–Fortnow–Karloff–Nisan; GKR).",
+      idea: "Proves `C = A · B` via multilinear polynomial sumcheck in `O(N²)` prover time (avoiding `O(N³)` circuit blowup). 2024–2026 small-field optimizations operate directly on 32/64-bit native values.",
+      transfer: "Cuts cryptographic matmul proving from `400×–500k×` down toward single-digit overhead on GPUs — the most viable cryptographic bridge for verifiable transformer layers.",
+      breakMode: "Still proves only the *submitted* forward pass; requires integer/fixed-point exactness (`DetLLM`) to avoid floating-point circuit blowup."
+    },
+    {
+      id: "freivalds", cat: "math", badge: "1977 / 2026", badgeCls: "good",
+      title: "Freivalds' Algorithm & Temporal Batching",
+      sub: "Freivalds (1977) · Random Linear Combinations (RLC)",
+      origin: "Randomized algorithms & verifiable linear algebra.",
+      idea: "Checks `Y == X W^T` by sampling random vector `r` and checking `r^T Y == (r^T X) W^T` in `O(N²)` time with error probability `<= 2^{-k}` over finite fields.",
+      transfer: "In `E4`, per-step decode Freivalds hit `+120%` overhead by re-reading `W` from HBM. Accumulating `R_t @ X_t` across `64–128` decode tokens amortizes the single `W` read down to `~2–4%`.",
+      breakMode: "Over FP16, rounding error caps sensitivity at `~0.1–0.5%` single-layer weight perturbations; over exact integer matmuls (`DetLLM`), sensitivity becomes bit-exact."
+    },
+    {
+      id: "truebit", cat: "math", badge: "2011–2017", badgeCls: "blue",
+      title: "Refereed Delegation, Bisection & Forced Errors",
+      sub: "Canetti–Riva–Rothblum (RDoC 2011) · TrueBit (Teutsch–Reitwiessner 2017)",
+      origin: "Delegated computation & blockchain dispute resolution.",
+      idea: "Two untrusted workers (or a prover and challenger) narrow a disagreement over a `T`-step trace via `O(log T)` bisection down to ONE atomic step. Forced-error jackpots keep auditors active.",
+      transfer: "Turns full-model or multi-step training disputes into `~14` interactive rounds ending in a single verified matmul; forced errors solve lazy auditing in compute treaties.",
+      breakMode: "Requires bit-exact step reproducibility (which `DetLLM` / `LLM-42` are just now making practical for LLMs) and at least one honest challenger."
+    },
+    {
+      id: "nuclear", cat: "ops", badge: "Nature 2014", badgeCls: "blue",
+      title: "Zero-Knowledge Physical Inspection & Information Barriers",
+      sub: "Glaser, Barak, Goldston (Princeton / Nature 2014) · IAEA Safeguards",
+      origin: "Nuclear warhead dismantlement & treaty verification.",
+      idea: "Verifies physical warheads match a golden reference via differential neutron counts on pre-loaded detectors without learning classified internal designs; seals physical enclosures with tamper-evident tags.",
+      transfer: "Inspires blinded differential GPU twin testing (compare a suspect cluster against an audited twin without seeing proprietary weights) and low-cost RF/optical rack cavity seals.",
+      breakMode: "Requires physical on-site access to place seals or detectors — strong for multilateral treaties, unavailable in pure remote software."
+    },
+    {
+      id: "anticheat", cat: "ops", badge: "2015–2026", badgeCls: "blue",
+      title: "Kernel Anti-Cheat, DMA Timing & Delayed Ban Waves",
+      sub: "Riot Vanguard · EAC · PCIe FPGA DMA detection",
+      origin: "Competitive multiplayer gaming (millions of adversarial hardware owners).",
+      idea: "Detects external PCIe FPGA DMA cheats via bus-timing anomalies, IOMMU enforcement, and server-side physical invariants. Delays enforcement in batched waves so cheaters cannot A/B-test bypasses.",
+      transfer: "Directly informs GPU governance: use remote tail-latency/L2 contention invariants to catch covert co-tenancy and delay audit flags so adversaries cannot gradient-descend around your detector.",
+      breakMode: "Statistical behavioral detection always trades false-positive risk against stealthy low-duty-cycle cheating (the exact `E1b` Pareto frontier)."
+    }
+  ];
+
+  const fBtns = document.querySelectorAll("#ex-filters .pill-btn");
+  const listEl = document.getElementById("ex-list");
+  const detailEl = document.getElementById("ex-detail");
+  let activeCat = "all";
+  let activeId = primitives[0].id;
+
+  function renderDetail(it) {
+    detailEl.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">' +
+        '<div><h3>' + it.title + '</h3><div class="meta" style="margin-top:3px">' + it.sub + '</div></div>' +
+        '<span class="pill ' + it.badgeCls + '">' + it.badge + '</span>' +
+      '</div>' +
+      '<dl>' +
+        '<dt>Origin Field</dt><dd>' + it.origin + '</dd>' +
+        '<dt>Core Mechanism</dt><dd>' + it.idea + '</dd>' +
+        '<dt>GPU Transfer</dt><dd>' + it.transfer + '</dd>' +
+        '<dt>Known Break</dt><dd>' + it.breakMode + '</dd>' +
+      '</dl>';
+  }
+
+  function renderList() {
+    const vis = primitives.filter(function (p) { return activeCat === "all" || p.cat === activeCat; });
+    if (!vis.some(function (p) { return p.id === activeId; })) activeId = vis[0].id;
+    listEl.innerHTML = vis.map(function (p) {
+      return '<button type="button" role="option" data-id="' + p.id + '" aria-current="' + (p.id === activeId) + '">' +
+        '<span><strong>' + p.title + '</strong></span>' +
+        '<span class="pill ' + p.badgeCls + '">' + p.badge + '</span>' +
+        '<span class="subline">' + p.sub + '</span>' +
+      '</button>';
+    }).join("");
+    listEl.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { activeId = b.dataset.id; renderList(); });
+    });
+    renderDetail(vis.find(function (p) { return p.id === activeId; }) || vis[0]);
+  }
+
+  fBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeCat = btn.dataset.cat;
+      fBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      renderList();
+    });
+  });
+  renderList();
+})();
+</script>
+</body>
+</html>

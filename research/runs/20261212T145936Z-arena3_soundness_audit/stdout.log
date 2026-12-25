@@ -1,0 +1,54 @@
+/tmp/ipykernel_887/981815051.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[Arena 3] Cryptographic Soundness Red-Team Audit (v1 vs Blue v2)...
+
+=== ARENA 3 SOUNDNESS AUDIT SUMMARY ===
+{
+  "honest_baseline": {
+    "accepted": true,
+    "reason": "VERIFIED"
+  },
+  "attack1_weight_tamper": {
+    "without_pub_weight_check_v0": {
+      "accepted": true,
+      "reason": "VERIFIED"
+    },
+    "with_pub_weight_binding_v2": {
+      "accepted": false,
+      "reason": "public_weight_binding_fail"
+    },
+    "patched": true
+  },
+  "attack2_quantization_scale_forgery": {
+    "v1_vulnerable": true,
+    "v1_explanation": "v1 proved exact integer Y_i32 = A_i8 @ W_i8 without binding the float/fixed-point requantization scale into Layer 2.",
+    "v2_patch_honest_ok": true,
+    "v2_patch_forged_accepted": false,
+    "v2_forged_range_violations": 7837,
+    "v2_patch_gpu_ms_for_8k": 0.077,
+    "patched": true
+  },
+  "attack3_intermediate_activation_forgery": {
+    "without_claim_binding": {
+      "accepted": true,
+      "reason": "VERIFIED"
+    },
+    "with_gkr_claim_binding": {
+      "accepted": false,
+      "reason": "round_1_sum_mismatch"
+    },
+    "patched": true
+  },
+  "attack4_logup_fake_activation": {
+    "honest_lhs_eq_rhs": true,
+    "forged_1elem_accepted": false,
+    "patched": true
+  },
+  "attack5_m31_single_challenge_grinding": {
+    "webgpu_v1_soundness_bits": 31,
+    "v1_vulnerable_to_gpu_grinding": true,
+    "v2_patch": "2x parallel M31 challenges (62-bit soundness) or 3x (93-bit) in WebGPU demo; CUDA prover already uses M61 (61-bit) and 2x M61 reaches 122-bit."
+  }
+}
+ARENA3_DONE
+RUNNER_META:{"label": "arena3_soundness_audit", "rc": 0, "wall_s": 4.714, "remote_dir": "/content/gpu-verify-lab/runs/20261212T145936Z-arena3_soundness_audit"}

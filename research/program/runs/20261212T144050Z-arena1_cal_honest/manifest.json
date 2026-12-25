@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T144050Z-arena1_cal_honest",
+ "adopted": true,
+ "source": "../runs/20261212T144050Z-arena1_cal_honest",
+ "problem": null,
+ "label": "arena1_cal_honest",
+ "start": "2026-12-12T14:40:50Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "32ab7f63dec9355b3c70a8a02b8800c84980276ba873e3c08b267be1b7e14275",
+   "bytes": 1323
+  },
+  "stdout.log": {
+   "sha256": "c9b5ac51594a96421d58b6f63e120ddd28df27d2390e08f606c5967f2a7a4d1c",
+   "bytes": 3122
+  }
+ }
+}

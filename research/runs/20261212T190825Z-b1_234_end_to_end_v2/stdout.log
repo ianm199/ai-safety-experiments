@@ -1,0 +1,52 @@
+/tmp/ipykernel_567/3613649293.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[Bucket 1 Production-Real Proof-of-Inference End-to-End Suite] GPU=NVIDIA L4
+
+==================== [B1 E2E] Qwen/Qwen2.5-1.5B-Instruct ====================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 15/338 [00:00<00:02, 146.77it/s]
+Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 336.79it/s]
+Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 397.18it/s]
+Loading weights:  49%|████▉     | 167/338 [00:00<00:00, 451.53it/s]
+Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 469.01it/s]
+Loading weights:  79%|███████▉  | 268/338 [00:00<00:00, 458.52it/s]
+Loading weights:  95%|█████████▍| 321/338 [00:00<00:00, 479.77it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 447.55it/s]
+[B1] Loaded exact-INT8 Qwen/Qwen2.5-1.5B-Instruct | digest=144e56699ce5b653...
+[B1 Honest Serve] req=req-342d18b28e37 | decode=6466.4ms (4.9 tok/s) | text=' Verifying public-weight LLM inference is cheaper than zero-knowledge ML because it does not require the generation and '
+[B1 Post-Hoc Prove] prefill_replay=231.16ms | crypto=1542.66ms | total_prove=1799.95ms | proof=254.11 KB
+[B1 Honest Verify] {'accepted': True, 'failed_check': None, 'n_layers_verified': 28, 'projections_verified': 197, 'verify_transcript_ms': 44.12, 'verify_weight_fold_ms': 618.34, 'verify_total_ms': 874.44, 'proof_kb': 254.11}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 15/338 [00:00<00:02, 137.48it/s]
+Loading weights:  19%|█▉        | 65/338 [00:00<00:00, 334.81it/s]
+Loading weights:  35%|███▌      | 119/338 [00:00<00:00, 423.37it/s]
+Loading weights:  49%|████▉     | 165/338 [00:00<00:00, 437.02it/s]
+Loading weights:  64%|██████▎   | 215/338 [00:00<00:00, 458.01it/s]
+Loading weights:  78%|███████▊  | 265/338 [00:00<00:00, 472.10it/s]
+Loading weights:  93%|█████████▎| 315/338 [00:00<00:00, 464.51it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 443.84it/s]
+[B1 Zero-Trust CLI Subprocess] ACCEPTED (908.31 ms total, 607.38 ms W-fold)
+[B1 Red-Team cheat1_silent_int4      ] CAUGHT -> L5:gate_proj:public_weight_mismatch
+[B1 Red-Team cheat2_model_swap       ] CAUGHT -> L0:q_proj:public_weight_mismatch
+Traceback (most recent call last):
+  File "/content/gpu-verify-lab/poi/test_b1_end_to_end.py", line 232, in <module>
+    main()
+    ~~~~^^
+  File "/content/gpu-verify-lab/poi/test_b1_end_to_end.py", line 222, in main
+    "qwen1.5b": run_suite("Qwen/Qwen2.5-1.5B-Instruct", run_subprocess_cli=True, max_tokens=32),
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/gpu-verify-lab/poi/test_b1_end_to_end.py", line 163, in run_suite
+    run_weight_cheat("cheat3_1step_lora", mut_lora, res_lora)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/gpu-verify-lab/poi/test_b1_end_to_end.py", line 116, in run_weight_cheat
+    mutate_fn()
+    ~~~~~~~~~^^
+  File "/content/gpu-verify-lab/poi/test_b1_end_to_end.py", line 159, in mut_lora
+    delta = (A @ B).clamp(-1, 1)
+             ~~^~~
+NotImplementedError: "addmm_cuda" not implemented for 'Short'
+RUNNER_META:{"label": "b1_234_end_to_end_v2", "rc": 1, "wall_s": 67.669, "remote_dir": "/content/gpu-verify-lab/runs/20261212T190825Z-b1_234_end_to_end_v2"}

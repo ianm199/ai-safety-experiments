@@ -1,0 +1,18 @@
+{
+ "rk": 1,
+ "id": "20261212T190212Z-b1_1_exact_engine_v2",
+ "adopted": true,
+ "source": "../runs/20261212T190212Z-b1_1_exact_engine_v2",
+ "problem": null,
+ "label": "b1_1_exact_engine_v2",
+ "start": "2026-12-12T19:02:12Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "stdout.log": {
+   "sha256": "977087f4c0adbe1a77a402a581ad94517514264870eaba49bf9d943dc4ccb193",
+   "bytes": 6637
+  }
+ }
+}

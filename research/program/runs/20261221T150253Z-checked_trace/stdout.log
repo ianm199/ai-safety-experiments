@@ -1,0 +1,7 @@
+key 7.6 s 11.0 MB
+one weight changed | products that differ from the honest run: 1
+one bias changed by 0.00006 | products that differ from the honest run: 0
+one bias changed by 1 | products that differ from the honest run: 124
+one norm weight changed by 1 | products that differ from the honest run: 127
+4-bit weights in one matrix | products that differ from the honest run: 122
+small update to one matrix | products that differ from the honest run: 122

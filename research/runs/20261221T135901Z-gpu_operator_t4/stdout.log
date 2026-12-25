@@ -1,0 +1,23 @@
+/tmp/ipykernel_1198/1329640676.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<00:36,  9.28it/s]
+Loading weights:  12%|█▏        | 39/338 [00:00<00:01, 210.02it/s]
+Loading weights:  26%|██▌       | 88/338 [00:00<00:00, 329.69it/s]
+Loading weights:  40%|███▉      | 135/338 [00:00<00:00, 380.54it/s]
+Loading weights:  53%|█████▎    | 179/338 [00:00<00:00, 399.88it/s]
+Loading weights:  65%|██████▌   | 220/338 [00:00<00:00, 379.99it/s]
+Loading weights:  77%|███████▋  | 259/338 [00:00<00:00, 380.81it/s]
+Loading weights:  90%|████████▉ | 303/338 [00:00<00:00, 391.81it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 363.80it/s]
+Tesla T4 fingerprint matches: True
+replay {'greedy': None, 'sampled': None, 'recorded on the L4': None, 'Berlin': 'token 0: logged 94409, model gives 59604', 'cost-128': None, 'cost-512': None, 'cost-1024': None, 'seed changed': 'token 2: logged 11174, model gives 2162'}
+served 444 tokens at 4.7 per second
+cost-128 {'replay_s': 0.206, 'prove_s': 0.341}
+cost-512 {'replay_s': 0.994, 'prove_s': 1.332}
+cost-1024 {'replay_s': 3.241, 'prove_s': 4.163}
+DONE
+RUNNER_META:{"label": "gpu_operator_t4", "rc": 0, "wall_s": 243.736, "remote_dir": "/content/gpu-verify-lab/runs/20261221T135901Z-gpu_operator_t4"}

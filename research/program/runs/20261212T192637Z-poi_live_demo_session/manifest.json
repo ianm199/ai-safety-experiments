@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T192637Z-poi_live_demo_session",
+ "adopted": true,
+ "source": "../runs/20261212T192637Z-poi_live_demo_session",
+ "problem": null,
+ "label": "poi_live_demo_session",
+ "start": "2026-12-12T19:26:37Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "8330e4370f9e3a4a6963cf5e7532fcd7caa10894b935456342dba3d30a7d4ab0",
+   "bytes": 18037
+  },
+  "stdout.log": {
+   "sha256": "6ac714f0800dd7a7e03709edaca3ba9797258878c8eec03f94f0379b57b172c3",
+   "bytes": 2226
+  }
+ }
+}

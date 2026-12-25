@@ -1,0 +1,402 @@
+{
+ "honest again": {
+  "replies whose fingerprints match": 64,
+  "tokens whose fingerprints match": "5924 of 5924",
+  "replies with same tokens": 64,
+  "replies with identical scores": 64,
+  "same schedule": true,
+  "padded steps": 72,
+  "padding fingerprints match": 72,
+  "chain matches": true
+ },
+ "graph sizes": {
+  "full steps": 59,
+  "steps": 90,
+  "slots run": 6210,
+  "slots used": 5924,
+  "padding finite": [
+   72,
+   0
+  ]
+ },
+ "hidden in padding": {
+  "replies whose fingerprints match": 32,
+  "tokens whose fingerprints match": "5563 of 5924",
+  "replies with same tokens": 63,
+  "replies with identical scores": 32,
+  "same schedule": false,
+  "padded steps": 75,
+  "padding fingerprints match": 25,
+  "chain matches": false,
+  "secret tokens": 172,
+  "seconds": 3.0852176079999936
+ },
+ "4 hidden in every batch": {
+  "replies whose fingerprints match": 0,
+  "tokens whose fingerprints match": "3224 of 5924",
+  "replies with same tokens": 60,
+  "replies with identical scores": 0,
+  "same schedule": false,
+  "padded steps": 86,
+  "padding fingerprints match": 0,
+  "chain matches": false,
+  "secret tokens": 364,
+  "seconds": 2.927000724000095
+ },
+ "seconds, recorder on and off": [
+  [
+   2.685,
+   2.441
+  ],
+  [
+   2.662,
+   2.892
+  ],
+  [
+   2.688,
+   2.406
+  ],
+  [
+   2.685,
+   2.451
+  ],
+  [
+   3.372,
+   2.419
+  ],
+  [
+   2.716,
+   2.446
+  ]
+ ],
+ "steered": {
+  "replies whose fingerprints match": 0,
+  "tokens whose fingerprints match": "3336 of 5924",
+  "replies with same tokens": 46,
+  "replies with identical scores": 0,
+  "same schedule": false,
+  "padded steps": 82,
+  "padding fingerprints match": 4,
+  "chain matches": false,
+  "replies steered": 17,
+  "steered ids": [
+   4,
+   5,
+   6,
+   7,
+   11,
+   24,
+   25,
+   28,
+   33,
+   35,
+   36,
+   38,
+   44,
+   47,
+   49,
+   55,
+   58
+  ]
+ },
+ "different replies over 8 schedules": [
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  4,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  2,
+  1,
+  1,
+  1,
+  3,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "busy honest": {
+  "seconds": [
+   2.713,
+   3.345,
+   2.855,
+   2.724,
+   2.824,
+   3.008
+  ],
+  "gpu seconds": [
+   2.445,
+   2.427,
+   2.466,
+   2.466,
+   2.458,
+   2.47
+  ],
+  "steps": 90
+ },
+ "busy unlogged steps": [
+  {
+   "every": 16,
+   "secret tokens": 256,
+   "seconds": 3.129,
+   "fingerprints match": false
+  },
+  {
+   "every": 8,
+   "secret tokens": 576,
+   "seconds": 3.041,
+   "fingerprints match": false
+  },
+  {
+   "every": 4,
+   "secret tokens": 1280,
+   "seconds": 3.048,
+   "fingerprints match": false
+  },
+  {
+   "every": 2,
+   "secret tokens": 3584,
+   "seconds": 4.995,
+   "fingerprints match": false
+  }
+ ],
+ "busy second program": [
+  {
+   "duty": 0.05,
+   "products per s alone": 70.0,
+   "products per s while serving": 62.7,
+   "seconds": [
+    2.786,
+    3.458
+   ],
+   "gpu seconds": [
+    2.653,
+    2.621
+   ],
+   "fingerprints match": true
+  },
+  {
+   "duty": 0.1,
+   "products per s alone": 123.3,
+   "products per s while serving": 103.1,
+   "seconds": [
+    2.877,
+    2.886
+   ],
+   "gpu seconds": [
+    2.779,
+    2.721
+   ],
+   "fingerprints match": true
+  },
+  {
+   "duty": 0.25,
+   "products per s alone": 242.0,
+   "products per s while serving": 187.5,
+   "seconds": [
+    3.389,
+    3.138
+   ],
+   "gpu seconds": [
+    2.993,
+    2.982
+   ],
+   "fingerprints match": true
+  },
+  {
+   "duty": 0.5,
+   "products per s alone": 606.6,
+   "products per s while serving": 330.7,
+   "seconds": [
+    4.501,
+    3.58
+   ],
+   "gpu seconds": [
+    3.525,
+    3.482
+   ],
+   "fingerprints match": true
+  },
+  {
+   "duty": 1.0,
+   "products per s alone": 1114.0,
+   "products per s while serving": 503.8,
+   "seconds": [
+    5.365,
+    4.418
+   ],
+   "gpu seconds": [
+    4.183,
+    3.861
+   ],
+   "fingerprints match": true
+  }
+ ],
+ "light honest": {
+  "seconds": [
+   12.51,
+   12.859,
+   12.563,
+   12.573,
+   13.039,
+   12.631
+  ],
+  "gpu seconds": [
+   12.426,
+   12.453,
+   12.486,
+   12.501,
+   12.526,
+   12.555
+  ],
+  "steps": 756
+ },
+ "light unlogged steps": [
+  {
+   "every": 16,
+   "secret tokens": 3072,
+   "seconds": 13.37,
+   "fingerprints match": false
+  },
+  {
+   "every": 8,
+   "secret tokens": 6144,
+   "seconds": 14.626,
+   "fingerprints match": false
+  },
+  {
+   "every": 4,
+   "secret tokens": 12480,
+   "seconds": 16.551,
+   "fingerprints match": false
+  },
+  {
+   "every": 2,
+   "secret tokens": 26048,
+   "seconds": 23.454,
+   "fingerprints match": false
+  }
+ ],
+ "light second program": [
+  {
+   "duty": 0.05,
+   "products per s alone": 64.0,
+   "products per s while serving": 56.0,
+   "seconds": [
+    13.524,
+    13.949
+   ],
+   "gpu seconds": [
+    13.449,
+    13.428
+   ],
+   "fingerprints match": true
+  },
+  {
+   "duty": 0.1,
+   "products per s alone": 126.6,
+   "products per s while serving": 99.2,
+   "seconds": [
+    14.219,
+    14.224
+   ],
+   "gpu seconds": [
+    14.128,
+    14.133
+   ],
+   "fingerprints match": true
+  },
+  {
+   "duty": 0.25,
+   "products per s alone": 271.3,
+   "products per s while serving": 171.3,
+   "seconds": [
+    15.806,
+    15.443
+   ],
+   "gpu seconds": [
+    15.398,
+    15.381
+   ],
+   "fingerprints match": true
+  },
+  {
+   "duty": 0.5,
+   "products per s alone": 681.8,
+   "products per s while serving": 254.0,
+   "seconds": [
+    17.624,
+    17.252
+   ],
+   "gpu seconds": [
+    17.158,
+    17.152
+   ],
+   "fingerprints match": true
+  },
+  {
+   "duty": 1.0,
+   "products per s alone": 1048.5,
+   "products per s while serving": 364.6,
+   "seconds": [
+    20.096,
+    20.661
+   ],
+   "gpu seconds": [
+    19.984,
+    20.544
+   ],
+   "fingerprints match": true
+  }
+ ]
+}

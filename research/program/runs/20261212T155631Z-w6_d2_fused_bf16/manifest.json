@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T155631Z-w6_d2_fused_bf16",
+ "adopted": true,
+ "source": "../runs/20261212T155631Z-w6_d2_fused_bf16",
+ "problem": null,
+ "label": "w6_d2_fused_bf16",
+ "start": "2026-12-12T15:56:31Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "a44f49cd020bdedc7433455684bbcb4d70c342fa6c1809d18a47ed11023fd4cc",
+   "bytes": 5490
+  },
+  "stdout.log": {
+   "sha256": "822fa37ac53c15e5f9ce35cb59721f7c3c344c9e4e7e9852cf962f6f7a476f0f",
+   "bytes": 5271
+  }
+ }
+}

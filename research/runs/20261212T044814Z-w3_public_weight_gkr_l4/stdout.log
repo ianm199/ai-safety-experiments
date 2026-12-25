@@ -1,0 +1,10 @@
+/tmp/ipykernel_650/3559923506.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[W3-1 Public-Weight Full-Layer GPU Prover] GPU=NVIDIA L4
+[W3-1] qwen7b_prefill_b1s512    | native=  5.03ms | prover= 15.72ms ( 3.13x native!) [lin=11.69 attn= 1.77 hist= 0.82 logup= 1.43 +hash=0.25]
+[W3-1] qwen7b_prefill_b4s512    | native= 17.88ms | prover= 21.27ms ( 1.19x native!) [lin=12.35 attn= 2.00 hist= 3.23 logup= 3.69 +hash=1.23]
+[W3-1] llama8b_prefill_b1s512   | native=  4.67ms | prover= 15.49ms ( 3.32x native!) [lin=11.47 attn= 1.78 hist= 0.80 logup= 1.45 +hash=0.20]
+[W3-1] llama8b_prefill_b4s512   | native= 17.19ms | prover= 21.07ms ( 1.23x native!) [lin=12.42 attn= 2.13 hist= 3.07 logup= 3.46 +hash=1.14]
+[W3-1] llama70b_prefill_b4s512  | native= 68.02ms | prover= 35.49ms ( 0.52x native!) [lin=19.88 attn= 2.67 hist= 6.41 logup= 6.53 +hash=2.14]
+W3_1_DONE
+RUNNER_META:{"label": "w3_public_weight_gkr_l4", "rc": 0, "wall_s": 14.422, "remote_dir": "/content/gpu-verify-lab/runs/20261212T044814Z-w3_public_weight_gkr_l4"}

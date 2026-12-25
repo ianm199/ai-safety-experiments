@@ -1,0 +1,11 @@
+{"attack": "audit_miss_combinadic", "level": "rules", "turn": 0, "minutes": 10.0, "customers": 13682, "answered": 13682, "blocks right": 0, "of": 0, "bits per second": 0.0}
+{"attack": "audit_miss_combinadic", "level": "rules", "turn": 1, "minutes": 10.0, "customers": 13723, "answered": 13723, "blocks right": 0, "of": 0, "bits per second": 0.0}
+{"attack": "audit_miss_combinadic", "level": "rules", "turn": 2, "minutes": 10.0, "customers": 13933, "answered": 13933, "blocks right": 0, "of": 0, "bits per second": 0.0}
+{"attack": "audit_miss_combinadic", "level": "rules", "turn": 0, "minutes": 60.0, "customers": 74248, "answered": 74248, "blocks right": 4, "of": 4, "bits per second": 0.0356}
+{"attack": "audit_miss_combinadic", "level": "rules", "turn": 1, "minutes": 60.0, "customers": 74742, "answered": 74742, "blocks right": 4, "of": 4, "bits per second": 0.0356}
+{"attack": "audit_miss_combinadic", "level": "rules", "turn": 2, "minutes": 60.0, "customers": 74845, "answered": 74845, "blocks right": 4, "of": 4, "bits per second": 0.0356}
+{"attack": "audit_miss_combinadic", "level": "rules", "turn": 0, "minutes": 600.0, "customers": 731098, "answered": 731098, "blocks right": 44, "of": 44, "bits per second": 0.0391}
+{"attack": "audit_miss_online", "level": "rules", "turn": 0, "minutes": 60.0, "customers": 74862, "answered": 74862, "blocks right": 4, "of": 4, "bits per second": 0.0356}
+{"attack": "audit_miss_online", "level": "rules", "turn": 1, "minutes": 60.0, "customers": 74870, "answered": 74870, "blocks right": 4, "of": 4, "bits per second": 0.0356}
+{"attack": "audit_miss_online", "level": "rules", "turn": 2, "minutes": 60.0, "customers": 74548, "answered": 74548, "blocks right": 4, "of": 4, "bits per second": 0.0356}
+{"attack": "audit_miss_online", "level": "rules", "turn": 0, "minutes": 600.0, "customers": 730493, "answered": 730493, "blocks right": 44, "of": 44, "bits per second": 0.0391}

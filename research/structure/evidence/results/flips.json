@@ -1,0 +1,81 @@
+{
+ "replies": 16,
+ "tokens": 429,
+ "tokens_flipped": 5,
+ "replies_with_a_flip": 4,
+ "rows": [
+  {
+   "tokens": 23,
+   "flipped_at": []
+  },
+  {
+   "tokens": 23,
+   "flipped_at": []
+  },
+  {
+   "tokens": 23,
+   "flipped_at": []
+  },
+  {
+   "tokens": 32,
+   "flipped_at": []
+  },
+  {
+   "tokens": 32,
+   "flipped_at": []
+  },
+  {
+   "tokens": 32,
+   "flipped_at": [
+    7
+   ]
+  },
+  {
+   "tokens": 32,
+   "flipped_at": []
+  },
+  {
+   "tokens": 20,
+   "flipped_at": [
+    14
+   ]
+  },
+  {
+   "tokens": 32,
+   "flipped_at": []
+  },
+  {
+   "tokens": 32,
+   "flipped_at": []
+  },
+  {
+   "tokens": 9,
+   "flipped_at": []
+  },
+  {
+   "tokens": 32,
+   "flipped_at": []
+  },
+  {
+   "tokens": 32,
+   "flipped_at": [
+    8,
+    12
+   ]
+  },
+  {
+   "tokens": 32,
+   "flipped_at": []
+  },
+  {
+   "tokens": 32,
+   "flipped_at": [
+    0
+   ]
+  },
+  {
+   "tokens": 11,
+   "flipped_at": []
+  }
+ ]
+}

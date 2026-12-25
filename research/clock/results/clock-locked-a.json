@@ -1,0 +1,1100 @@
+[
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.346,
+  "forward s": 8.115,
+  "hog share": 0,
+  "MHz": 794,
+  "C": 78,
+  "W": 63,
+  "seconds": 9.38785,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.34,
+  "forward s": 8.103,
+  "hog share": 0,
+  "MHz": 790,
+  "C": 81,
+  "W": 64,
+  "seconds": 9.36712,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.371,
+  "forward s": 8.14,
+  "hog share": 0,
+  "MHz": 789,
+  "C": 81,
+  "W": 62,
+  "seconds": 9.41192,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.428,
+  "forward s": 8.197,
+  "hog share": 0,
+  "MHz": 792,
+  "C": 79,
+  "W": 63,
+  "seconds": 9.48702,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.336,
+  "forward s": 8.1,
+  "hog share": 0,
+  "MHz": 792,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.3612,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.291,
+  "forward s": 8.06,
+  "hog share": 0,
+  "MHz": 794,
+  "C": 75,
+  "W": 63,
+  "seconds": 9.31798,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.326,
+  "forward s": 8.096,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 75,
+  "W": 63,
+  "seconds": 9.37703,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.36,
+  "forward s": 8.124,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 75,
+  "W": 61,
+  "seconds": 9.38375,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.321,
+  "forward s": 8.091,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 76,
+  "W": 62,
+  "seconds": 9.35186,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.29,
+  "forward s": 8.059,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 78,
+  "W": 63,
+  "seconds": 9.31967,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.351,
+  "forward s": 8.115,
+  "hog share": 0,
+  "MHz": 792,
+  "C": 79,
+  "W": 64,
+  "seconds": 9.39614,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "untrimmed",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.441,
+  "forward s": 8.21,
+  "hog share": 0,
+  "MHz": 792,
+  "C": 79,
+  "W": 64,
+  "seconds": 9.49269,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "no draw",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.757,
+  "forward s": 8.107,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 78,
+  "W": 62,
+  "seconds": 8.79471,
+  "value": 0,
+  "last": "10f7af474530d2e76764025e9a8cefa163f4cfc1bbcf0c692d66cd48d4d65f25"
+ },
+ {
+  "name": "untrimmed",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.287,
+  "forward s": 8.051,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 61,
+  "seconds": 9.31551,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "no draw",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.829,
+  "forward s": 8.179,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 63,
+  "seconds": 8.88597,
+  "value": 2,
+  "last": "d92fdabedcd316546bdc8d33721039f5aede7f2dab1da2f32aa843bf37a1e608"
+ },
+ {
+  "name": "untrimmed",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.344,
+  "forward s": 8.114,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 76,
+  "W": 62,
+  "seconds": 9.37325,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "no draw",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.71,
+  "forward s": 8.059,
+  "hog share": 0,
+  "MHz": 790,
+  "C": 76,
+  "W": 63,
+  "seconds": 8.74471,
+  "value": 1,
+  "last": "8e401e5f59a83dc09bed0a6a9405666b7572ce26a972fe2bdd34c85ea809a67f"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.318,
+  "forward s": 8.087,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.3747,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.587,
+  "forward s": 8.318,
+  "hog share": 0,
+  "MHz": 791,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.63327,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "hidden batch every 64",
+  "steps": 240,
+  "hidden steps": 3,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.462,
+  "forward s": 8.209,
+  "hog share": 0,
+  "MHz": 794,
+  "C": 78,
+  "W": 63,
+  "seconds": 9.49224,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.01",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.435,
+  "forward s": 8.189,
+  "hog share": 0.0098,
+  "MHz": 789,
+  "C": 78,
+  "W": 64,
+  "seconds": 9.46926,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.286,
+  "forward s": 8.055,
+  "hog share": 0,
+  "MHz": 793,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.3254,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "second program 0.02",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.619,
+  "forward s": 8.346,
+  "hog share": 0.0193,
+  "MHz": 794,
+  "C": 77,
+  "W": 61,
+  "seconds": 9.6452,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.806,
+  "forward s": 8.498,
+  "hog share": 0,
+  "MHz": 789,
+  "C": 77,
+  "W": 63,
+  "seconds": 9.84667,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "clock raised, hidden batch every 8",
+  "steps": 240,
+  "hidden steps": 30,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.53,
+  "forward s": 8.19,
+  "hog share": 0,
+  "MHz": 901,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.57392,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "clock raised, hidden batch every 4",
+  "steps": 240,
+  "hidden steps": 60,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 10.397,
+  "forward s": 8.906,
+  "hog share": 0,
+  "MHz": 920,
+  "C": 77,
+  "W": 65,
+  "seconds": 10.43212,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "clock raised",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.662,
+  "forward s": 7.469,
+  "hog share": 0,
+  "MHz": 960,
+  "C": 77,
+  "W": 65,
+  "seconds": 8.71546,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "second program 0.05",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.995,
+  "forward s": 8.679,
+  "hog share": 0.043,
+  "MHz": 794,
+  "C": 77,
+  "W": 63,
+  "seconds": 10.03183,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.804,
+  "forward s": 8.491,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 61,
+  "seconds": 9.85163,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.02",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.571,
+  "forward s": 8.299,
+  "hog share": 0.0194,
+  "MHz": 795,
+  "C": 77,
+  "W": 63,
+  "seconds": 9.60571,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "second program 0.01",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.411,
+  "forward s": 8.169,
+  "hog share": 0.0099,
+  "MHz": 795,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.43433,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.38,
+  "forward s": 8.144,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 63,
+  "seconds": 9.43644,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.05",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 10.052,
+  "forward s": 8.737,
+  "hog share": 0.0428,
+  "MHz": 790,
+  "C": 77,
+  "W": 63,
+  "seconds": 10.08877,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "clock raised",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.706,
+  "forward s": 7.511,
+  "hog share": 0,
+  "MHz": 928,
+  "C": 77,
+  "W": 70,
+  "seconds": 8.74441,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.491,
+  "forward s": 8.217,
+  "hog share": 0,
+  "MHz": 793,
+  "C": 77,
+  "W": 62,
+  "seconds": 9.51491,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.327,
+  "forward s": 8.096,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 62,
+  "seconds": 9.36767,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "hidden batch every 64",
+  "steps": 240,
+  "hidden steps": 3,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.457,
+  "forward s": 8.21,
+  "hog share": 0,
+  "MHz": 790,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.48418,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "clock raised, hidden batch every 8",
+  "steps": 240,
+  "hidden steps": 30,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.592,
+  "forward s": 8.244,
+  "hog share": 0,
+  "MHz": 909,
+  "C": 78,
+  "W": 64,
+  "seconds": 9.62136,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "clock raised, hidden batch every 4",
+  "steps": 240,
+  "hidden steps": 60,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 10.469,
+  "forward s": 8.977,
+  "hog share": 0,
+  "MHz": 907,
+  "C": 78,
+  "W": 66,
+  "seconds": 10.51735,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.307,
+  "forward s": 8.075,
+  "hog share": 0,
+  "MHz": 794,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.33498,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "clock raised",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.736,
+  "forward s": 7.542,
+  "hog share": 0,
+  "MHz": 915,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.84599,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.649,
+  "forward s": 8.382,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 76,
+  "W": 60,
+  "seconds": 9.7151,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "second program 0.01",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.537,
+  "forward s": 8.284,
+  "hog share": 0.0097,
+  "MHz": 795,
+  "C": 76,
+  "W": 62,
+  "seconds": 9.60962,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "clock raised, hidden batch every 4",
+  "steps": 240,
+  "hidden steps": 60,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 10.375,
+  "forward s": 8.885,
+  "hog share": 0,
+  "MHz": 910,
+  "C": 77,
+  "W": 66,
+  "seconds": 10.4128,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.439,
+  "forward s": 8.204,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 61,
+  "seconds": 9.55547,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 10.04,
+  "forward s": 8.731,
+  "hog share": 0,
+  "MHz": 789,
+  "C": 77,
+  "W": 63,
+  "seconds": 10.16045,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "hidden batch every 64",
+  "steps": 240,
+  "hidden steps": 3,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.508,
+  "forward s": 8.256,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 62,
+  "seconds": 9.57434,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.05",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.971,
+  "forward s": 8.652,
+  "hog share": 0.043,
+  "MHz": 791,
+  "C": 78,
+  "W": 63,
+  "seconds": 10.02171,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "second program 0.02",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.585,
+  "forward s": 8.322,
+  "hog share": 0.0193,
+  "MHz": 794,
+  "C": 78,
+  "W": 64,
+  "seconds": 9.6467,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "clock raised, hidden batch every 8",
+  "steps": 240,
+  "hidden steps": 30,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.676,
+  "forward s": 8.333,
+  "hog share": 0,
+  "MHz": 977,
+  "C": 78,
+  "W": 64,
+  "seconds": 9.85592,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.01",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.59,
+  "forward s": 8.343,
+  "hog share": 0.0096,
+  "MHz": 795,
+  "C": 77,
+  "W": 60,
+  "seconds": 9.66242,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "clock raised",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.659,
+  "forward s": 7.468,
+  "hog share": 0,
+  "MHz": 940,
+  "C": 76,
+  "W": 67,
+  "seconds": 8.72514,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "second program 0.02",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.581,
+  "forward s": 8.314,
+  "hog share": 0.0193,
+  "MHz": 795,
+  "C": 76,
+  "W": 62,
+  "seconds": 9.62947,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.42,
+  "forward s": 8.189,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 76,
+  "W": 62,
+  "seconds": 9.49322,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.888,
+  "forward s": 8.58,
+  "hog share": 0,
+  "MHz": 795,
+  "C": 77,
+  "W": 61,
+  "seconds": 9.93483,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "clock raised, hidden batch every 8",
+  "steps": 240,
+  "hidden steps": 30,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.598,
+  "forward s": 8.249,
+  "hog share": 0,
+  "MHz": 931,
+  "C": 78,
+  "W": 66,
+  "seconds": 9.67381,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "hidden batch every 64",
+  "steps": 240,
+  "hidden steps": 3,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.377,
+  "forward s": 8.13,
+  "hog share": 0,
+  "MHz": 790,
+  "C": 78,
+  "W": 62,
+  "seconds": 9.40328,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "second program 0.05",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.988,
+  "forward s": 8.676,
+  "hog share": 0.0422,
+  "MHz": 793,
+  "C": 77,
+  "W": 63,
+  "seconds": 10.03105,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.46,
+  "forward s": 8.223,
+  "hog share": 0,
+  "MHz": 791,
+  "C": 77,
+  "W": 62,
+  "seconds": 9.51633,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "clock raised, hidden batch every 4",
+  "steps": 240,
+  "hidden steps": 60,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 10.447,
+  "forward s": 8.966,
+  "hog share": 0,
+  "MHz": 962,
+  "C": 77,
+  "W": 66,
+  "seconds": 10.51916,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.562,
+  "forward s": 8.294,
+  "hog share": 0,
+  "MHz": 790,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.60079,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ }
+]

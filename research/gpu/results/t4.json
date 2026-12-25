@@ -1,0 +1,61 @@
+{
+ "20261221T135901Z-gpu_operator_t4": {
+  "gpu": "Tesla T4",
+  "fingerprint_matches": true,
+  "tensors_that_differ": [],
+  "replay_on_gpu": {
+   "greedy": "accepted",
+   "sampled": "accepted",
+   "recorded on the L4": "accepted",
+   "Berlin": "token 0: logged 94409, model gives 59604",
+   "cost-128": "accepted",
+   "cost-512": "accepted",
+   "cost-1024": "accepted",
+   "seed changed": "token 2: logged 11174, model gives 2162"
+  },
+  "gpu_replies_accepted_by_cpu_replay": "16 of 16",
+  "proofs_identical_to_cpu": {
+   "greedy": true,
+   "sampled": true,
+   "Berlin": true,
+   "cost-128": true,
+   "cost-512": true,
+   "cost-1024": true
+  },
+  "gpu_proofs_checked_on_cpu": {
+   "Berlin": {
+    "result": "token 0: logged 94409, model gives 59604",
+    "seconds": 0.14
+   },
+   "greedy": {
+    "result": "accepted",
+    "seconds": 0.12
+   },
+   "one-weight-changed": {
+    "result": "layers.10.up_proj_w: wrong product",
+    "seconds": 0.05
+   },
+   "sampled": {
+    "result": "accepted",
+    "seconds": 0.17
+   }
+  },
+  "build_s": 62.4,
+  "decode_tokens_per_s": 4.7,
+  "peak_gpu_GB": 5.0,
+  "cost": {
+   "cost-128": {
+    "replay_s": 0.206,
+    "prove_s": 0.341
+   },
+   "cost-512": {
+    "replay_s": 0.994,
+    "prove_s": 1.332
+   },
+   "cost-1024": {
+    "replay_s": 3.241,
+    "prove_s": 4.163
+   }
+  }
+ }
+}

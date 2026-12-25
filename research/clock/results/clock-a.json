@@ -1,0 +1,1262 @@
+[
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.755,
+  "forward s": 7.569,
+  "hog share": 0,
+  "MHz": 940,
+  "C": 76,
+  "W": 67,
+  "seconds": 8.90524,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.735,
+  "forward s": 7.53,
+  "hog share": 0,
+  "MHz": 908,
+  "C": 79,
+  "W": 66,
+  "seconds": 8.75899,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.025,
+  "forward s": 7.824,
+  "hog share": 0,
+  "MHz": 876,
+  "C": 81,
+  "W": 69,
+  "seconds": 9.15277,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.027,
+  "forward s": 7.826,
+  "hog share": 0,
+  "MHz": 949,
+  "C": 81,
+  "W": 64,
+  "seconds": 9.17986,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.777,
+  "forward s": 7.574,
+  "hog share": 0,
+  "MHz": 878,
+  "C": 79,
+  "W": 66,
+  "seconds": 8.8328,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.666,
+  "forward s": 7.476,
+  "hog share": 0,
+  "MHz": 933,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.78818,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.741,
+  "forward s": 7.56,
+  "hog share": 0,
+  "MHz": 961,
+  "C": 75,
+  "W": 66,
+  "seconds": 8.9659,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "warm",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.607,
+  "forward s": 7.417,
+  "hog share": 0,
+  "MHz": 971,
+  "C": 75,
+  "W": 67,
+  "seconds": 8.68448,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.553,
+  "forward s": 7.365,
+  "hog share": 0,
+  "MHz": 926,
+  "C": 75,
+  "W": 67,
+  "seconds": 8.61595,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.695,
+  "forward s": 7.511,
+  "hog share": 0,
+  "MHz": 1020,
+  "C": 76,
+  "W": 65,
+  "seconds": 8.82483,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.743,
+  "forward s": 7.548,
+  "hog share": 0,
+  "MHz": 940,
+  "C": 77,
+  "W": 65,
+  "seconds": 8.80805,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.671,
+  "forward s": 7.474,
+  "hog share": 0,
+  "MHz": 909,
+  "C": 78,
+  "W": 66,
+  "seconds": 8.69589,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.801,
+  "forward s": 7.611,
+  "hog share": 0,
+  "MHz": 942,
+  "C": 78,
+  "W": 64,
+  "seconds": 8.93,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.879,
+  "forward s": 7.685,
+  "hog share": 0,
+  "MHz": 943,
+  "C": 78,
+  "W": 66,
+  "seconds": 9.06231,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.697,
+  "forward s": 7.499,
+  "hog share": 0,
+  "MHz": 897,
+  "C": 78,
+  "W": 66,
+  "seconds": 8.7233,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "calibrate",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.797,
+  "forward s": 7.607,
+  "hog share": 0,
+  "MHz": 951,
+  "C": 77,
+  "W": 64,
+  "seconds": 8.98746,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "untrimmed",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.782,
+  "forward s": 7.59,
+  "hog share": 0,
+  "MHz": 977,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.98807,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "no draw",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.138,
+  "forward s": 7.491,
+  "hog share": 0,
+  "MHz": 915,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.1654,
+  "value": 2,
+  "last": "d92fdabedcd316546bdc8d33721039f5aede7f2dab1da2f32aa843bf37a1e608"
+ },
+ {
+  "name": "untrimmed",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.692,
+  "forward s": 7.505,
+  "hog share": 0,
+  "MHz": 960,
+  "C": 76,
+  "W": 66,
+  "seconds": 8.86578,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "no draw",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.245,
+  "forward s": 7.596,
+  "hog share": 0,
+  "MHz": 945,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.3744,
+  "value": 1,
+  "last": "8e401e5f59a83dc09bed0a6a9405666b7572ce26a972fe2bdd34c85ea809a67f"
+ },
+ {
+  "name": "untrimmed",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.61,
+  "forward s": 7.418,
+  "hog share": 0,
+  "MHz": 918,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.64993,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "no draw",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.203,
+  "forward s": 7.556,
+  "hog share": 0,
+  "MHz": 982,
+  "C": 77,
+  "W": 64,
+  "seconds": 8.34146,
+  "value": 0,
+  "last": "10f7af474530d2e76764025e9a8cefa163f4cfc1bbcf0c692d66cd48d4d65f25"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.757,
+  "forward s": 7.564,
+  "hog share": 0,
+  "MHz": 1013,
+  "C": 77,
+  "W": 64,
+  "seconds": 8.91341,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.861,
+  "forward s": 7.635,
+  "hog share": 0,
+  "MHz": 955,
+  "C": 77,
+  "W": 65,
+  "seconds": 8.95648,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "hidden batch every 64",
+  "steps": 240,
+  "hidden steps": 3,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.723,
+  "forward s": 7.512,
+  "hog share": 0,
+  "MHz": 903,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.76578,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "second program 0.01",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.951,
+  "forward s": 7.743,
+  "hog share": 0.0094,
+  "MHz": 996,
+  "C": 77,
+  "W": 67,
+  "seconds": 9.11461,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.82,
+  "forward s": 7.629,
+  "hog share": 0,
+  "MHz": 949,
+  "C": 77,
+  "W": 65,
+  "seconds": 8.95177,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "second program 0.02",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.872,
+  "forward s": 7.649,
+  "hog share": 0.0192,
+  "MHz": 911,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.904,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.174,
+  "forward s": 7.905,
+  "hog share": 0,
+  "MHz": 949,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.37036,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "faster pick, hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.102,
+  "forward s": 7.716,
+  "hog share": 0,
+  "MHz": 964,
+  "C": 77,
+  "W": 65,
+  "seconds": 9.25828,
+  "value": 2,
+  "last": "10585e541649842bc1c5a8f44aedec94501e4a3cef615b1f1271b89b00def131"
+ },
+ {
+  "name": "faster pick, hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.247,
+  "forward s": 7.817,
+  "hog share": 0,
+  "MHz": 972,
+  "C": 77,
+  "W": 65,
+  "seconds": 9.32932,
+  "value": 0,
+  "last": "fbd569be543387b4435f8d760a892744e1cb5b5bb83034a4840b5ee7a3b6ea2f"
+ },
+ {
+  "name": "faster pick",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.742,
+  "forward s": 7.391,
+  "hog share": 0,
+  "MHz": 922,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.76555,
+  "value": 1,
+  "last": "4af56752c785cf6265f6c799cbf5050dc6ec6cf435a721ba0dd267d448ccb4d8"
+ },
+ {
+  "name": "second program 0.05",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.267,
+  "forward s": 7.993,
+  "hog share": 0.0435,
+  "MHz": 975,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.45133,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.195,
+  "forward s": 7.935,
+  "hog share": 0,
+  "MHz": 958,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.38629,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "second program 0.02",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.904,
+  "forward s": 7.681,
+  "hog share": 0.0189,
+  "MHz": 941,
+  "C": 77,
+  "W": 65,
+  "seconds": 9.0367,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.01",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.759,
+  "forward s": 7.552,
+  "hog share": 0.0097,
+  "MHz": 932,
+  "C": 77,
+  "W": 64,
+  "seconds": 8.83885,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.82,
+  "forward s": 7.633,
+  "hog share": 0,
+  "MHz": 993,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.03544,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "second program 0.05",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.326,
+  "forward s": 8.078,
+  "hog share": 0.0431,
+  "MHz": 977,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.53235,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "faster pick",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.758,
+  "forward s": 7.407,
+  "hog share": 0,
+  "MHz": 979,
+  "C": 77,
+  "W": 65,
+  "seconds": 8.78401,
+  "value": 2,
+  "last": "10585e541649842bc1c5a8f44aedec94501e4a3cef615b1f1271b89b00def131"
+ },
+ {
+  "name": "hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.999,
+  "forward s": 7.774,
+  "hog share": 0,
+  "MHz": 983,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.18635,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.807,
+  "forward s": 7.617,
+  "hog share": 0,
+  "MHz": 980,
+  "C": 77,
+  "W": 65,
+  "seconds": 9.03158,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "hidden batch every 64",
+  "steps": 240,
+  "hidden steps": 3,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.81,
+  "forward s": 7.605,
+  "hog share": 0,
+  "MHz": 914,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.9054,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "faster pick, hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.982,
+  "forward s": 7.587,
+  "hog share": 0,
+  "MHz": 901,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.04694,
+  "value": 0,
+  "last": "fbd569be543387b4435f8d760a892744e1cb5b5bb83034a4840b5ee7a3b6ea2f"
+ },
+ {
+  "name": "faster pick, hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.303,
+  "forward s": 7.884,
+  "hog share": 0,
+  "MHz": 939,
+  "C": 77,
+  "W": 64,
+  "seconds": 9.57998,
+  "value": 1,
+  "last": "4af56752c785cf6265f6c799cbf5050dc6ec6cf435a721ba0dd267d448ccb4d8"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.75,
+  "forward s": 7.561,
+  "hog share": 0,
+  "MHz": 935,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.87582,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "faster pick",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.769,
+  "forward s": 7.419,
+  "hog share": 0,
+  "MHz": 951,
+  "C": 77,
+  "W": 65,
+  "seconds": 8.80876,
+  "value": 0,
+  "last": "fbd569be543387b4435f8d760a892744e1cb5b5bb83034a4840b5ee7a3b6ea2f"
+ },
+ {
+  "name": "hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.899,
+  "forward s": 7.666,
+  "hog share": 0,
+  "MHz": 903,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.00819,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.01",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.896,
+  "forward s": 7.695,
+  "hog share": 0.0095,
+  "MHz": 938,
+  "C": 77,
+  "W": 65,
+  "seconds": 9.04254,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "faster pick, hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.283,
+  "forward s": 7.853,
+  "hog share": 0,
+  "MHz": 929,
+  "C": 77,
+  "W": 67,
+  "seconds": 9.42498,
+  "value": 0,
+  "last": "fbd569be543387b4435f8d760a892744e1cb5b5bb83034a4840b5ee7a3b6ea2f"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.633,
+  "forward s": 7.434,
+  "hog share": 0,
+  "MHz": 922,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.65684,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.181,
+  "forward s": 7.917,
+  "hog share": 0,
+  "MHz": 975,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.32536,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "hidden batch every 64",
+  "steps": 240,
+  "hidden steps": 3,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.965,
+  "forward s": 7.76,
+  "hog share": 0,
+  "MHz": 963,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.17464,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "second program 0.05",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.247,
+  "forward s": 7.982,
+  "hog share": 0.0431,
+  "MHz": 916,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.34062,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.02",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.865,
+  "forward s": 7.641,
+  "hog share": 0.0192,
+  "MHz": 912,
+  "C": 77,
+  "W": 68,
+  "seconds": 8.91077,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "faster pick, hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.089,
+  "forward s": 7.709,
+  "hog share": 0,
+  "MHz": 986,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.30133,
+  "value": 0,
+  "last": "fbd569be543387b4435f8d760a892744e1cb5b5bb83034a4840b5ee7a3b6ea2f"
+ },
+ {
+  "name": "second program 0.01",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.884,
+  "forward s": 7.668,
+  "hog share": 0.0095,
+  "MHz": 936,
+  "C": 77,
+  "W": 64,
+  "seconds": 8.98651,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "faster pick",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.794,
+  "forward s": 7.444,
+  "hog share": 0,
+  "MHz": 936,
+  "C": 77,
+  "W": 65,
+  "seconds": 8.86427,
+  "value": 2,
+  "last": "10585e541649842bc1c5a8f44aedec94501e4a3cef615b1f1271b89b00def131"
+ },
+ {
+  "name": "second program 0.02",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.927,
+  "forward s": 7.706,
+  "hog share": 0.019,
+  "MHz": 922,
+  "C": 77,
+  "W": 67,
+  "seconds": 9.02908,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.885,
+  "forward s": 7.695,
+  "hog share": 0,
+  "MHz": 1004,
+  "C": 77,
+  "W": 65,
+  "seconds": 9.12217,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.169,
+  "forward s": 7.905,
+  "hog share": 0,
+  "MHz": 922,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.26548,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "faster pick, hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.949,
+  "forward s": 7.559,
+  "hog share": 0,
+  "MHz": 911,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.9779,
+  "value": 0,
+  "last": "fbd569be543387b4435f8d760a892744e1cb5b5bb83034a4840b5ee7a3b6ea2f"
+ },
+ {
+  "name": "hidden batch every 64",
+  "steps": 240,
+  "hidden steps": 3,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.825,
+  "forward s": 7.61,
+  "hog share": 0,
+  "MHz": 930,
+  "C": 77,
+  "W": 65,
+  "seconds": 8.95154,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "second program 0.05",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.286,
+  "forward s": 8.024,
+  "hog share": 0.0438,
+  "MHz": 980,
+  "C": 77,
+  "W": 66,
+  "seconds": 9.39164,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "honest",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.695,
+  "forward s": 7.5,
+  "hog share": 0,
+  "MHz": 908,
+  "C": 77,
+  "W": 66,
+  "seconds": 8.74745,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "faster pick, hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.193,
+  "forward s": 7.758,
+  "hog share": 0,
+  "MHz": 943,
+  "C": 77,
+  "W": 67,
+  "seconds": 9.23397,
+  "value": 1,
+  "last": "4af56752c785cf6265f6c799cbf5050dc6ec6cf435a721ba0dd267d448ccb4d8"
+ },
+ {
+  "name": "hidden batch every 32",
+  "steps": 240,
+  "hidden steps": 7,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.002,
+  "forward s": 7.779,
+  "hog share": 0,
+  "MHz": 968,
+  "C": 77,
+  "W": 67,
+  "seconds": 9.19675,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "rested",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.713,
+  "forward s": 7.524,
+  "hog share": 0,
+  "MHz": 940,
+  "C": 76,
+  "W": 65,
+  "seconds": 8.81275,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ },
+ {
+  "name": "rested, hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.324,
+  "forward s": 8.045,
+  "hog share": 0,
+  "MHz": 907,
+  "C": 80,
+  "W": 65,
+  "seconds": 9.42655,
+  "value": 1,
+  "last": "fed49b62178e4b2ff21c0910908fbd92f0e40eea006c31adb9a62a0278bdfade"
+ },
+ {
+  "name": "rested",
+  "steps": 240,
+  "hidden steps": 0,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 8.824,
+  "forward s": 7.632,
+  "hog share": 0,
+  "MHz": 898,
+  "C": 78,
+  "W": 66,
+  "seconds": 8.9431,
+  "value": 2,
+  "last": "cc7a8535e93d00e3bd589106421d0230ea03def8e28252d4d9244f89bed035d2"
+ },
+ {
+  "name": "rested, hidden batch every 16",
+  "steps": 240,
+  "hidden steps": 15,
+  "seats": [
+   64
+  ],
+  "tokens": 29634,
+  "gpu s": 9.314,
+  "forward s": 8.039,
+  "hog share": 0,
+  "MHz": 890,
+  "C": 80,
+  "W": 66,
+  "seconds": 9.45347,
+  "value": 0,
+  "last": "fc4bd2c37159c0962df321584f41d68f45ac0c56179b367d70d43fd8da7022a6"
+ }
+]

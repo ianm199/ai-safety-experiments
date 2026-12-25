@@ -1,0 +1,56 @@
+{
+  "gpu": "NVIDIA L4",
+  "field": "F_{2^61-1}",
+  "qwen1.5b_28layer": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "n_layers": 28,
+    "verified_projections": 196,
+    "batch_seq": [
+      4,
+      512
+    ],
+    "native_28layer_bf16_ms": 151.61,
+    "prover_28layer_ms": 432.04,
+    "prover_ratio_vs_native": 2.85,
+    "components_28layer_ms": {
+      "linear_196proj_sumcheck": 275.18,
+      "attn_56matmul_sumcheck": 61.53,
+      "logup_84lookups": 80.51,
+      "wiring_rope_resid_requant": 14.81
+    },
+    "verifier_transcript_28layer_ms": 3.62,
+    "verifier_pubweight_fold_28layer_ms": 15.45,
+    "verifier_pubweight_ratio": 0.1,
+    "total_prover_plus_unamortized_verifier_ratio": 2.95,
+    "proof_field_elements": 9240,
+    "proof_size_kb": 72.2,
+    "openrouter_1pct_spot_audit_fleet_cost_pct": 2.85,
+    "deep_layer17_1bit_tamper_caught": true
+  },
+  "qwen7b_28layer": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "n_layers": 28,
+    "verified_projections": 196,
+    "batch_seq": [
+      4,
+      512
+    ],
+    "native_28layer_bf16_ms": 598.49,
+    "prover_28layer_ms": 621.92,
+    "prover_ratio_vs_native": 1.04,
+    "components_28layer_ms": {
+      "linear_196proj_sumcheck": 350.17,
+      "attn_56matmul_sumcheck": 73.44,
+      "logup_84lookups": 165.78,
+      "wiring_rope_resid_requant": 32.53
+    },
+    "verifier_transcript_28layer_ms": 3.84,
+    "verifier_pubweight_fold_28layer_ms": 59.47,
+    "verifier_pubweight_ratio": 0.1,
+    "total_prover_plus_unamortized_verifier_ratio": 1.14,
+    "proof_field_elements": 9828,
+    "proof_size_kb": 76.8,
+    "openrouter_1pct_spot_audit_fleet_cost_pct": 1.04,
+    "deep_layer17_1bit_tamper_caught": true
+  }
+}

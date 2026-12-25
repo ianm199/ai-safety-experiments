@@ -99,6 +99,11 @@ for (const fn of ["tokenscope_core.wasm", "honest_2layer_ts02.ts02b", "honest_2l
   if (fs.existsSync(src)) copyFile(src, path.join(OUT, "demo", "wasm", fn));
 }
 
+// Research write-up, the 22 December review and the chip-signing explainer
+for (const [input, output] of [["writeup", ""], ["review", "review"], ["signing", "signing"]]) {
+  copyFile(path.join(ROOT, "research", input, "index.html"), path.join(OUT, "research", output, "index.html"));
+}
+
 // 5. Spec + Golden Vectors + Benchmark Artifacts
 copyFile(path.join(ROOT, "docs/SPEC.md"), path.join(OUT, "spec/SPEC.md"));
 copyFile(path.join(ROOT, "docs/VLLM_INTEGRATION_SPEC.md"), path.join(OUT, "spec/VLLM_INTEGRATION_SPEC.md"));

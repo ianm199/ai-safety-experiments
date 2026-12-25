@@ -1,0 +1,14 @@
+{
+  "model_digest": "144e56699ce5b653a7c5fc574d6398f5ff330ee2c2fd9b4dbdf71a99f854656a",
+  "verifier_sha256": "9969bb55988c3b930a62c0226fbba75da97fbe7e1e407bfe7e2097fb0b3a2f46",
+  "cases": {
+    "honest": {
+      "accepted": true,
+      "failed_check": null,
+      "reply": "Paris<|im_end|>\n<|endoftext|>",
+      "proof_kb": 181.3,
+      "verify_s": 23.0,
+      "note": "real run, real proof"
+    }
+  }
+}

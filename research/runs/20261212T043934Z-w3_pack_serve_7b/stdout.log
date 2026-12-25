@@ -1,0 +1,61 @@
+/tmp/ipykernel_558/2686815377.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[W3-2c] GPU=NVIDIA L4 (23.66 GB) | Loading Qwen/Qwen2.5-7B-Instruct...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<03:01,  1.86it/s]
+Loading weights:   5%|▍         | 16/339 [00:00<00:10, 29.68it/s]
+Loading weights:   9%|▊         | 29/339 [00:00<00:06, 49.11it/s]
+Loading weights:  12%|█▏        | 40/339 [00:00<00:04, 60.40it/s]
+Loading weights:  16%|█▌        | 53/339 [00:01<00:03, 73.76it/s]
+Loading weights:  19%|█▉        | 65/339 [00:01<00:03, 81.56it/s]
+Loading weights:  22%|██▏       | 76/339 [00:01<00:03, 85.00it/s]
+Loading weights:  26%|██▋       | 89/339 [00:01<00:02, 92.36it/s]
+Loading weights:  30%|██▉       | 101/339 [00:01<00:02, 94.99it/s]
+Loading weights:  33%|███▎      | 112/339 [00:01<00:02, 94.27it/s]
+Loading weights:  37%|███▋      | 125/339 [00:01<00:02, 99.02it/s]
+Loading weights:  40%|████      | 137/339 [00:01<00:02, 99.82it/s]
+Loading weights:  44%|████▍     | 149/339 [00:01<00:01, 99.84it/s]
+Loading weights:  47%|████▋     | 161/339 [00:02<00:01, 100.64it/s]
+Loading weights:  51%|█████     | 173/339 [00:02<00:01, 101.09it/s]
+Loading weights:  54%|█████▍    | 184/339 [00:02<00:01, 98.74it/s] 
+Loading weights:  58%|█████▊    | 197/339 [00:02<00:01, 102.10it/s]
+Loading weights:  62%|██████▏   | 209/339 [00:02<00:01, 93.25it/s] 
+Loading weights:  65%|██████▌   | 222/339 [00:02<00:01, 98.01it/s]
+Loading weights:  69%|██████▉   | 234/339 [00:02<00:01, 99.22it/s]
+Loading weights:  73%|███████▎  | 246/339 [00:02<00:00, 99.75it/s]
+Loading weights:  76%|███████▌  | 257/339 [00:03<00:00, 97.08it/s]
+Loading weights:  80%|███████▉  | 270/339 [00:03<00:00, 100.92it/s]
+Loading weights:  83%|████████▎ | 282/339 [00:03<00:00, 101.11it/s]
+Loading weights:  87%|████████▋ | 294/339 [00:03<00:00, 101.19it/s]
+Loading weights:  90%|█████████ | 306/339 [00:03<00:00, 101.33it/s]
+Loading weights:  94%|█████████▍| 318/339 [00:03<00:00, 101.04it/s]
+Loading weights:  97%|█████████▋| 330/339 [00:03<00:00, 101.14it/s]
+Loading weights: 100%|██████████| 339/339 [00:03<00:00, 88.81it/s] 
+[W3-2c] Raw Qwen2.5-7B BF16 allocated VRAM = 15.232 GB
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[W3-2c] Honest Raw 7B (B=4, 32 steps): 2055.8 ms (62.3 tok/s)
+[W3-2c] Raw 7B + 6.0 GB AES-CTR pin = 21.242 GB / 23.66 GB (89.8% full)
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 52/290 [00:00<00:00, 513.25it/s]
+Loading weights:  67%|██████▋   | 195/290 [00:00<00:00, 1046.61it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1073.75it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[W1212 04:39:54.006439370 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 312475648 bytes (free: 93454336, total: 23659151360).
+[W1212 04:39:54.006606597 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 312475648 bytes (free: 93454336, total: 23659151360).
+[W3-2c] Confirmed: Raw 7B + 6.0 GB AES-CTR pin OOMs covert 0.5B LoRA (b=2, s=256)!
+[W3-2c] Packed 196 7B linears: 13.051 -> 9.802 GB (escapes=0.035%) | Total 7B VRAM: 15.232 -> 13.121 GB (FREED 2.111 GB!)
+[W3-2c] Packed 7B Serving: 5007.9 ms (25.6 tok/s = 41.1% of raw!) | max_logit_diff=0.000000 | exact_33tok_match=True
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  20%|█▉        | 57/290 [00:00<00:00, 568.79it/s]
+Loading weights:  68%|██████▊   | 196/290 [00:00<00:00, 1045.86it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1095.56it/s]
+[W3-2c] COVERT LORA INSIDE FREED VRAM SUCCEEDED! 5154.8 tok/s while Packed 7B + 6.0 GB AES-CTR pin stay 100% resident (peak=23.30 GB)!
+W3_2C_DONE
+RUNNER_META:{"label": "w3_pack_serve_7b", "rc": 0, "wall_s": 105.469, "remote_dir": "/content/gpu-verify-lab/runs/20261212T043934Z-w3_pack_serve_7b"}

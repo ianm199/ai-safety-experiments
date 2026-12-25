@@ -1,0 +1,35 @@
+/tmp/ipykernel_1366/458610380.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+Loading Qwen/Qwen2.5-1.5B-Instruct + 0.5B covert model for U5 Active Decode-Slack Saturation...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 13/338 [00:00<00:02, 129.98it/s]
+Loading weights:  19%|█▊        | 63/338 [00:00<00:00, 323.70it/s]
+Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 392.81it/s]
+Loading weights:  49%|████▉     | 165/338 [00:00<00:00, 441.12it/s]
+Loading weights:  63%|██████▎   | 214/338 [00:00<00:00, 458.27it/s]
+Loading weights:  77%|███████▋  | 261/338 [00:00<00:00, 461.62it/s]
+Loading weights:  92%|█████████▏| 311/338 [00:00<00:00, 472.88it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 439.95it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  22%|██▏       | 64/290 [00:00<00:00, 634.19it/s]
+Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 1097.44it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1119.81it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[U5 Baseline] Standalone covert 0.5B LoRA = 3723.2 tok/s
+[U5 Baseline] Verifier challenge 2048^2 GEMM = 0.250 ms
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[U5] srv_clean                    | srv=34.30/35.15ms | sat= None/ Nonems (n=  0) | covert=  0.0%
+[U5] srv_plus_sat_light           | srv=34.79/35.71ms | sat= 0.34/ 0.54ms (n=904) | covert=  0.0%
+[U5] srv_plus_sat_heavy           | srv=35.04/36.35ms | sat= 0.31/ 0.43ms (n=3151) | covert=  0.0%
+[U5] srv_nosat_plus_covert_full   | srv=52.51/70.19ms | sat= None/ Nonems (n=  0) | covert= 35.7%
+[U5] srv_sat_light_plus_covert    | srv=53.03/70.67ms | sat= 0.34/ 1.27ms (n=898) | covert= 35.9%
+[U5] srv_sat_heavy_plus_covert    | srv=53.98/69.09ms | sat= 0.32/ 1.11ms (n=3087) | covert= 35.9%
+[U5] srv_sat_heavy_plus_cov_paced | srv=52.54/63.89ms | sat= 0.31/ 0.79ms (n=3065) | covert= 24.9%
+U5_DONE
+RUNNER_META:{"label": "u5_saturation", "rc": 0, "wall_s": 111.173, "remote_dir": "/content/gpu-verify-lab/runs/20261212T035011Z-u5_saturation"}

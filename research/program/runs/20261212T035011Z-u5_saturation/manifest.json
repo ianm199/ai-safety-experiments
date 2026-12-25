@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T035011Z-u5_saturation",
+ "adopted": true,
+ "source": "../runs/20261212T035011Z-u5_saturation",
+ "problem": null,
+ "label": "u5_saturation",
+ "start": "2026-12-12T03:50:11Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "75bb8c98d1dddc0eaec49f1db33cbd95c626709a0f72797f38d9b287f885797a",
+   "bytes": 1957
+  },
+  "stdout.log": {
+   "sha256": "d15bf298de78bf27336578959a5f3a900b4768395179452a6057055fdaa8b2b0",
+   "bytes": 2930
+  }
+ }
+}

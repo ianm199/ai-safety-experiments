@@ -1,0 +1,12 @@
+{
+ "products: serving equals one pass": true,
+ "layer states: serving equals one pass": true,
+ "final scores: serving equals one pass": true,
+ "tokens": 50,
+ "run_model_s": 3.044,
+ "answer_challenge_from_saved_values_s": 0.0099,
+ "times_faster_than_running": 306,
+ "saved_KB_per_token": 350,
+ "sha256_of_all_products_s": 0.077,
+ "summaries": 57
+}

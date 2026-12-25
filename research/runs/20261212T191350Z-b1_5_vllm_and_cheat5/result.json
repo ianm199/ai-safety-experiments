@@ -1,0 +1,17 @@
+{
+  "vllm_linear_bit_exact": true,
+  "vllm_sidecar_verdict": {
+    "accepted": true,
+    "failed_check": null,
+    "n_layers_verified": 28,
+    "projections_verified": 197,
+    "verify_transcript_ms": 42.91,
+    "verify_weight_fold_ms": 584.08,
+    "verify_total_ms": 676.32,
+    "proof_kb": 191.16
+  },
+  "hard_cheat5_last_token_verdict": {
+    "accepted": false,
+    "failed_check": "argmax_violation (neg_cnt=121760)"
+  }
+}

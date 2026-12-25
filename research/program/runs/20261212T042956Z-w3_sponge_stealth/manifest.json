@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T042956Z-w3_sponge_stealth",
+ "adopted": true,
+ "source": "../runs/20261212T042956Z-w3_sponge_stealth",
+ "problem": null,
+ "label": "w3_sponge_stealth",
+ "start": "2026-12-12T04:29:56Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "13bb4741fa7532b00c3dfbd69fd19b99d848d08da3a6ce757ea347b03534c6a2",
+   "bytes": 5027
+  },
+  "stdout.log": {
+   "sha256": "c62f312d9d1231ce54943a26d2fd423c9d4d5307533b4ed2ff32bbe05dc553fc",
+   "bytes": 4472
+  }
+ }
+}

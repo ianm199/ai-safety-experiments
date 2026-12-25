@@ -1,0 +1,18 @@
+{
+  "threads": 8,
+  "128": {
+    "replay_s": 1.57,
+    "check_s": 0.55,
+    "proof_MB": 348
+  },
+  "512": {
+    "replay_s": 5.6,
+    "check_s": 3.78,
+    "proof_MB": 1341
+  },
+  "1024": {
+    "replay_s": 13.45,
+    "check_s": 10.33,
+    "proof_MB": 2666
+  }
+}

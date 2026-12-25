@@ -1,0 +1,141 @@
+{
+ "attention in": {
+  "ms": {
+   "64": 0.0349,
+   "128": 0.0361,
+   "two calls": 0.0567,
+   "pieces of 256": 0.4801,
+   "pieces of 512": 0.258,
+   "pieces of 1024": 0.1317
+  },
+  "same bits": {
+   "128": true,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": true
+  },
+  "per step": 28
+ },
+ "attention out": {
+  "ms": {
+   "64": 0.0275,
+   "128": 0.0255,
+   "two calls": 0.0544,
+   "pieces of 256": 0.352,
+   "pieces of 512": 0.1938,
+   "pieces of 1024": 0.1382
+  },
+  "same bits": {
+   "128": true,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": false
+  },
+  "per step": 28
+ },
+ "feed-forward in": {
+  "ms": {
+   "64": 0.2637,
+   "128": 0.302,
+   "two calls": 0.5206,
+   "pieces of 256": 3.9384,
+   "pieces of 512": 2.2313,
+   "pieces of 1024": 0.8918,
+   "pieces of 2048": 0.5536,
+   "pieces of 4096": 0.5065,
+   "pieces of 8192": 0.5677
+  },
+  "same bits": {
+   "128": false,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": false,
+   "pieces of 2048": true,
+   "pieces of 4096": true,
+   "pieces of 8192": true
+  },
+  "per step": 28
+ },
+ "feed-forward out": {
+  "ms": {
+   "64": 0.1342,
+   "128": 0.1373,
+   "two calls": 0.1902,
+   "pieces of 256": 0.3674,
+   "pieces of 512": 0.2558,
+   "pieces of 1024": 0.2269
+  },
+  "same bits": {
+   "128": false,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": false
+  },
+  "per step": 28
+ },
+ "word scores": {
+  "ms": {
+   "64": 2.1973,
+   "128": 2.2766,
+   "two calls": 4.3974,
+   "pieces of 256": 34.5548,
+   "pieces of 512": 16.7355,
+   "pieces of 1024": 7.9866,
+   "pieces of 2048": 4.7597,
+   "pieces of 4096": 4.4037,
+   "pieces of 8192": 4.8567
+  },
+  "same bits": {
+   "128": true,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": false,
+   "pieces of 2048": false,
+   "pieces of 4096": false,
+   "pieces of 8192": true
+  },
+  "per step": 1
+ },
+ "one step": {
+  "64": 15.086657916693486,
+  "128": 16.301935549972768,
+  "two calls": 27.40906153327766,
+  "best exact": 27.016411466835656
+ },
+ "sampling 64": {
+  "copy to 32 bits": 0.23704386666546876,
+  "penalties": 0.4646193000022928,
+  "top k and top p": 0.5795639666681989,
+  "draw": 0.18015100000260037,
+  "best 20 of the raw scores": 0.45799029999974056,
+  "best 64 of the raw scores": 0.462112833338324,
+  "largest raw score": 0.06458888333327195
+ },
+ "sampling 128": {
+  "copy to 32 bits": 0.4960796500048067,
+  "penalties": 0.977534349999587,
+  "top k and top p": 0.9995701166644722,
+  "draw": 0.3598783666726983,
+  "best 20 of the raw scores": 0.7415652000039092,
+  "best 64 of the raw scores": 0.7537507666635671,
+  "largest raw score": 0.09188465000230887
+ },
+ "sampling 256": {
+  "copy to 32 bits": 0.9901580666640561,
+  "penalties": 1.9581500000034189,
+  "top k and top p": 1.7179719500063584,
+  "draw": 0.7057862333340381,
+  "best 20 of the raw scores": 1.6827535166688299,
+  "best 64 of the raw scores": 1.6878356000006534,
+  "largest raw score": 0.3156297166697186
+ },
+ "sampling 512": {
+  "copy to 32 bits": 1.9849115833342994,
+  "penalties": 3.9371170666678754,
+  "top k and top p": 3.1574367666659486,
+  "draw": 1.4778562166611664,
+  "best 20 of the raw scores": 3.2097150666686503,
+  "best 64 of the raw scores": 3.2170017166663456,
+  "largest raw score": 0.6113592833344228
+ }
+}

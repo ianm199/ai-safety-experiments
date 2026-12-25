@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T145826Z-arena2_sponge_ctf",
+ "adopted": true,
+ "source": "../runs/20261212T145826Z-arena2_sponge_ctf",
+ "problem": null,
+ "label": "arena2_sponge_ctf",
+ "start": "2026-12-12T14:58:26Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "35b417562a299f5d8d430cd821be9a862f7a930f09c7b934036b6ca7b11d8337",
+   "bytes": 1463
+  },
+  "stdout.log": {
+   "sha256": "b6fedd8682d7c9f3e82965b8cb89ae0748a4c66ddb1add6b0c20ac3f3e19f64c",
+   "bytes": 3145
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T040210Z-u6a_precision_fixed",
+ "adopted": true,
+ "source": "../runs/20261212T040210Z-u6a_precision_fixed",
+ "problem": null,
+ "label": "u6a_precision_fixed",
+ "start": "2026-12-12T04:02:10Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "4841680b51b9c05437e1d8307934e420a39ef054d7ddd0b6cc89068dadad24ef",
+   "bytes": 3262
+  },
+  "stdout.log": {
+   "sha256": "f7e9c004b6c6aec63a11604dcc46cfd0719597c15381bca60e23b1274e62a1fb",
+   "bytes": 3100
+  }
+ }
+}

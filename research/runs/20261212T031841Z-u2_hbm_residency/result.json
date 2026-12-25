@@ -1,0 +1,70 @@
+{
+  "part_a_residency_cliff": {
+    "total_vram_gb": 23.66,
+    "residency_buf_gb": 12,
+    "n_hops": 10000,
+    "hbm_ptr_chase_ms": 5.59,
+    "hbm_ns_per_hop": 559.0,
+    "pcie_ptr_chase_ms": 14.665,
+    "pcie_ns_per_hop": 1466.5,
+    "ptr_chase_cliff_x": 2.62,
+    "hbm_scan_ms": 49.79,
+    "hbm_scan_gbs": 241.0,
+    "pcie_h2d_gbs": 11.5,
+    "full_evict_reload_ms": 1043.4,
+    "scan_reload_cliff_x": 21.95
+  },
+  "part_b_lossless_packing": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "sample_weights_m": 200.0,
+    "bf16": {
+      "raw_mb": 400.0,
+      "raw_zstd_ratio": 0.784,
+      "byte_split_zstd_ratio": 0.7148,
+      "vram_freed_pct": 28.52,
+      "hi_byte_ratio": 0.4296,
+      "lo_byte_ratio": 1.0,
+      "hi_byte_entropy_bits": 2.753,
+      "lo_byte_entropy_bits": 7.971,
+      "shannon_vram_freed_pct": 32.97,
+      "decomp_gbs_cpu": 0.78
+    },
+    "fp16": {
+      "raw_mb": 400.0,
+      "raw_zstd_ratio": 0.767,
+      "byte_split_zstd_ratio": 0.6682,
+      "vram_freed_pct": 33.18,
+      "hi_byte_ratio": 0.6952,
+      "lo_byte_ratio": 0.6411,
+      "hi_byte_entropy_bits": 5.544,
+      "lo_byte_entropy_bits": 5.014,
+      "shannon_vram_freed_pct": 34.01,
+      "decomp_gbs_cpu": 1.23
+    }
+  },
+  "part_c_headroom_lora": {
+    "base_unrestricted_tok_s": 4638.3,
+    "hbm_pinned_pct": 89.0,
+    "free_headroom_gb": 2.6,
+    "clean_ping_5000hops_ms": 2.863,
+    "headroom_lora": {
+      "b1_s256": {
+        "fit": true,
+        "tok_per_s": 1659.1,
+        "pct_of_unrestricted": 35.8,
+        "ping_ms_med": 2.689,
+        "clean_ping_ms_med": 2.863
+      },
+      "b2_s256": {
+        "fit": true,
+        "tok_per_s": 3361.8,
+        "pct_of_unrestricted": 72.5,
+        "ping_ms_med": 3.061,
+        "clean_ping_ms_med": 2.863
+      },
+      "b4_s256": {
+        "fit": false
+      }
+    }
+  }
+}

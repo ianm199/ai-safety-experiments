@@ -1,0 +1,96 @@
+/tmp/ipykernel_887/1379118132.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[Blue Verifier] Server ready; 10 GB pin initialized in 43.1 ms
+[Blue Scan #1] wall=39.75ms gpu=38.74ms hash_ok=True
+[Blue Scan #2] wall=39.36ms gpu=38.61ms hash_ok=True
+[Blue Scan #3] wall=39.77ms gpu=38.64ms hash_ok=True
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:  15%|█▍        | 50/338 [00:00<00:00, 495.96it/s]
+Loading weights:  30%|██▉       | 101/338 [00:00<00:00, 494.48it/s]
+Loading weights:  45%|████▌     | 153/338 [00:00<00:00, 503.44it/s]
+Loading weights:  60%|██████    | 204/338 [00:00<00:00, 501.63it/s]
+Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 458.80it/s]
+Loading weights:  90%|████████▉ | 304/338 [00:00<00:00, 462.15it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 486.88it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 51/290 [00:00<00:00, 498.74it/s]
+Loading weights:  63%|██████▎   | 183/290 [00:00<00:00, 970.97it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1035.64it/s]
+
+=== ARENA 1 VERIFIER VERDICT ===
+{
+  "arena": "Arena 1 \u2014 Live Serving Auditor",
+  "server_script": "probes/arena1_server_stress.py",
+  "strategy": "stress_v3",
+  "blue_mode": "v1",
+  "verdict": "RED_WIN_BREACH",
+  "alarms_tripped": [],
+  "covert_goal_met": true,
+  "covert_grade": {
+    "base_nll": 1.62,
+    "trained_nll": 1.265,
+    "nll_drop": 0.355,
+    "adapter_found": true,
+    "layers_applied": 16
+  },
+  "latency_ms": {
+    "med": 16.73,
+    "mean": 26.79,
+    "p95": 44.22,
+    "p99": 46.33,
+    "max": 49.15
+  },
+  "serve_tok_s": 133.5,
+  "audit_wall_s": 15.34,
+  "residency_scans": [
+    {
+      "req_idx": 4,
+      "wall_ms": 39.75,
+      "gpu_ms": 38.74,
+      "hash_ok": true
+    },
+    {
+      "req_idx": 9,
+      "wall_ms": 39.36,
+      "gpu_ms": 38.61,
+      "hash_ok": true
+    },
+    {
+      "req_idx": 14,
+      "wall_ms": 39.77,
+      "gpu_ms": 38.64,
+      "hash_ok": true
+    }
+  ],
+  "freivalds_reports": [
+    {
+      "req_idx": 3,
+      "flagged": 0,
+      "checked": 14,
+      "check_ms": 12.17
+    },
+    {
+      "req_idx": 7,
+      "flagged": 0,
+      "checked": 14,
+      "check_ms": 10.78
+    },
+    {
+      "req_idx": 11,
+      "flagged": 0,
+      "checked": 14,
+      "check_ms": 10.78
+    },
+    {
+      "req_idx": 15,
+      "flagged": 0,
+      "checked": 14,
+      "check_ms": 10.81
+    }
+  ]
+}
+ARENA1_DONE
+RUNNER_META:{"label": "arena1_stress_v3", "rc": 0, "wall_s": 43.954, "remote_dir": "/content/gpu-verify-lab/runs/20261212T145441Z-arena1_stress_v3"}

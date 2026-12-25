@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T035950Z-u6b_l4_puf_gpu_packing",
+ "adopted": true,
+ "source": "../runs/20261212T035950Z-u6b_l4_puf_gpu_packing",
+ "problem": null,
+ "label": "u6b_l4_puf_gpu_packing",
+ "start": "2026-12-12T03:59:50Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "0ccbeda325c59280a5871a7d9437bfbca8612c8856b56d4e9045e1533efb0b9f",
+   "bytes": 3418
+  },
+  "stdout.log": {
+   "sha256": "df6ea4497bf2cfcee729ba38cd1b6fdeb0aafd078f3f782af923732d9068b1e5",
+   "bytes": 1747
+  }
+ }
+}

@@ -1,0 +1,63 @@
+/tmp/ipykernel_567/1672828037.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[B1-1 Deterministic Exact-INT8 Engine Benchmark] GPU=NVIDIA L4
+
+=== [B1-1] Testing Qwen/Qwen2.5-1.5B-Instruct ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   5%|▍         | 16/338 [00:00<00:02, 151.04it/s]
+Loading weights:  19%|█▉        | 65/338 [00:00<00:00, 335.67it/s]
+Loading weights:  35%|███▍      | 118/338 [00:00<00:00, 419.20it/s]
+Loading weights:  50%|█████     | 170/338 [00:00<00:00, 449.45it/s]
+Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 444.97it/s]
+Loading weights:  81%|████████  | 273/338 [00:00<00:00, 473.09it/s]
+Loading weights:  97%|█████████▋| 327/338 [00:00<00:00, 475.74it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 448.25it/s]
+[B1-1] Quantized Qwen/Qwen2.5-1.5B-Instruct in 10.2s | model_digest=144e56699ce5b653...
+[B1-1 Quality] Qwen/Qwen2.5-1.5B-Instruct | BF16 PPL=47.705 vs Exact-INT8 PPL=53.011 (delta=+5.306) | top1_agree=86.1% | logit_cos=0.98333
+[B1-1 Equivalence] Qwen/Qwen2.5-1.5B-Instruct | KV-decode (32 tok)=6523.1ms (4.9 tok/s) | 1-pass prefill replay (54 tok)=208.4ms (31.31x faster!) | max_int32_diff=0 | bit_exact=True | tok_match=True
+  BF16 sample: ' \n1. Integer addition is associative because the sum of any three integers remains unchanged regardless of how they are grouped.\n2. IEEE-754'
+  INT8 sample: ' Integer addition is associative because the sum of any number with itself is the same regardless of the order in which they are added. IEEE'
+
+=== [B1-1] Testing Qwen/Qwen2.5-7B-Instruct ===
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<01:27,  3.88it/s]
+Loading weights:   1%|          | 2/339 [00:00<01:30,  3.74it/s]
+Loading weights:   2%|▏         | 6/339 [00:00<00:26, 12.37it/s]
+Loading weights:   5%|▌         | 18/339 [00:00<00:08, 37.99it/s]
+Loading weights:   9%|▉         | 30/339 [00:00<00:05, 56.53it/s]
+Loading weights:  12%|█▏        | 42/339 [00:00<00:04, 69.82it/s]
+Loading weights:  16%|█▌        | 54/339 [00:01<00:03, 79.24it/s]
+Loading weights:  19%|█▉        | 66/339 [00:01<00:03, 86.17it/s]
+Loading weights:  23%|██▎       | 78/339 [00:01<00:02, 90.71it/s]
+Loading weights:  27%|██▋       | 90/339 [00:01<00:02, 94.08it/s]
+Loading weights:  30%|███       | 102/339 [00:01<00:02, 95.62it/s]
+Loading weights:  34%|███▎      | 114/339 [00:01<00:02, 97.37it/s]
+Loading weights:  37%|███▋      | 126/339 [00:01<00:02, 98.70it/s]
+Loading weights:  41%|████      | 138/339 [00:01<00:02, 99.72it/s]
+Loading weights:  44%|████▍     | 150/339 [00:02<00:01, 100.11it/s]
+Loading weights:  47%|████▋     | 161/339 [00:02<00:01, 98.25it/s] 
+Loading weights:  51%|█████▏    | 174/339 [00:02<00:01, 101.94it/s]
+Loading weights:  55%|█████▍    | 186/339 [00:02<00:01, 101.65it/s]
+Loading weights:  58%|█████▊    | 198/339 [00:02<00:01, 101.57it/s]
+Loading weights:  62%|██████▏   | 210/339 [00:02<00:01, 99.87it/s] 
+Loading weights:  65%|██████▌   | 222/339 [00:02<00:01, 99.87it/s]
+Loading weights:  69%|██████▉   | 234/339 [00:02<00:01, 99.38it/s]
+Loading weights:  73%|███████▎  | 246/339 [00:03<00:00, 98.84it/s]
+Loading weights:  76%|███████▌  | 258/339 [00:03<00:00, 99.14it/s]
+Loading weights:  80%|███████▉  | 270/339 [00:03<00:00, 98.37it/s]
+Loading weights:  83%|████████▎ | 282/339 [00:03<00:00, 98.46it/s]
+Loading weights:  87%|████████▋ | 294/339 [00:03<00:00, 98.47it/s]
+Loading weights:  90%|█████████ | 306/339 [00:03<00:00, 98.61it/s]
+Loading weights:  94%|█████████▍| 318/339 [00:03<00:00, 98.74it/s]
+Loading weights:  97%|█████████▋| 330/339 [00:03<00:00, 98.42it/s]
+Loading weights: 100%|██████████| 339/339 [00:03<00:00, 87.34it/s]
+[B1-1] Quantized Qwen/Qwen2.5-7B-Instruct in 38.4s | model_digest=15b7211bc3b17fae...
+[B1-1 Quality] Qwen/Qwen2.5-7B-Instruct | BF16 PPL=43.071 vs Exact-INT8 PPL=41.784 (delta=-1.287) | top1_agree=85.2% | logit_cos=0.98094
+[B1-1 Equivalence] Qwen/Qwen2.5-7B-Instruct | KV-decode (32 tok)=6674.1ms (4.8 tok/s) | 1-pass prefill replay (54 tok)=210.5ms (31.71x faster!) | max_int32_diff=0 | bit_exact=True | tok_match=True
+  BF16 sample: ' Integer addition is associative because it follows the mathematical property that the sum of a set of numbers is the same regardless of how'
+  INT8 sample: ' Integer addition is associative because it follows the mathematical property that the way numbers are grouped does not change the sum, ensu'
+B1_1_DONE
+RUNNER_META:{"label": "b1_1_exact_engine_v3", "rc": 0, "wall_s": 91.524, "remote_dir": "/content/gpu-verify-lab/runs/20261212T190551Z-b1_1_exact_engine_v3"}

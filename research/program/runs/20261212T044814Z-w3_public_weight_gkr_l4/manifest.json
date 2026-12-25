@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T044814Z-w3_public_weight_gkr_l4",
+ "adopted": true,
+ "source": "../runs/20261212T044814Z-w3_public_weight_gkr_l4",
+ "problem": null,
+ "label": "w3_public_weight_gkr_l4",
+ "start": "2026-12-12T04:48:14Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "6ed68b1bb4ab53a26a43866d42ae5bd87451c9a5ef9506a51e699b8097eda389",
+   "bytes": 3819
+  },
+  "stdout.log": {
+   "sha256": "e864222d87a672c13424dab61d9c1a16533e7b33f066d62fdee98e4075983c8a",
+   "bytes": 1192
+  }
+ }
+}

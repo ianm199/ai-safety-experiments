@@ -1,0 +1,35 @@
+{
+ "same schedule, same process": {
+  "replies with same tokens": 64,
+  "replies with bit-identical scores": 64,
+  "targets with bit-identical scores": 4,
+  "same batch shapes": true,
+  "all fingerprints identical": true,
+  "fingerprints equal": "610624 of 610624"
+ },
+ "other schedule": {
+  "replies with same tokens": 56,
+  "replies with bit-identical scores": 0,
+  "targets with bit-identical scores": 0,
+  "same batch shapes": false,
+  "all fingerprints identical": false
+ },
+ "neighbours replaced with junk of the same length": {
+  "replies with same tokens": 4,
+  "replies with bit-identical scores": 4,
+  "targets with bit-identical scores": 4,
+  "same batch shapes": true,
+  "all fingerprints identical": false,
+  "fingerprints equal": "38428 of 610624"
+ },
+ "seconds with fingerprints": [
+  7.976,
+  7.0,
+  7.862
+ ],
+ "seconds without": [
+  6.256,
+  6.756,
+  6.042
+ ]
+}

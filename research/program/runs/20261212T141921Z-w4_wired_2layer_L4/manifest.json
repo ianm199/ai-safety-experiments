@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T141921Z-w4_wired_2layer_L4",
+ "adopted": true,
+ "source": "../runs/20261212T141921Z-w4_wired_2layer_L4",
+ "problem": null,
+ "label": "w4_wired_2layer_L4",
+ "start": "2026-12-12T14:19:21Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "de748f1ee3bf78b1bdcbe75f36f3fe8402b5b87756a248b5003da29edd280211",
+   "bytes": 1809
+  },
+  "stdout.log": {
+   "sha256": "99b3be3f4796663d6d3ecb29aab8e772bdee6b93bca08ae2ea6236a967c5bf80",
+   "bytes": 1048
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "P0": [],
+ "E1": [
+  "c4-no-hidden-work"
+ ],
+ "E1b": [
+  "c4-no-hidden-work"
+ ],
+ "E2": [
+  "c5-allowed-use"
+ ],
+ "E3": [
+  "c1-correct-reply"
+ ],
+ "E4": [
+  "c1-correct-reply"
+ ],
+ "U1": [
+  "c6-known-chips",
+  "c4-no-hidden-work"
+ ],
+ "U2": [
+  "c4-no-hidden-work"
+ ],
+ "U3": [
+  "c4-no-hidden-work"
+ ],
+ "U4": [
+  "c1-correct-reply"
+ ],
+ "U4b": [
+  "c1-correct-reply"
+ ],
+ "U5": [
+  "c4-no-hidden-work"
+ ],
+ "U6a": [
+  "c1-correct-reply"
+ ],
+ "U6b": [
+  "c6-known-chips",
+  "c4-no-hidden-work"
+ ],
+ "W3-1": [
+  "c1-correct-reply"
+ ],
+ "W3-2a": [
+  "c4-no-hidden-work"
+ ],
+ "W3-2b": [
+  "c4-no-hidden-work"
+ ],
+ "W3-2c": [
+  "c4-no-hidden-work"
+ ],
+ "W3-3": [
+  "c6-known-chips"
+ ],
+ "W3-4": [
+  "c1-correct-reply",
+  "c5-allowed-use"
+ ],
+ "W4-1": [
+  "c1-correct-reply"
+ ],
+ "W4-2a": [
+  "c5-allowed-use"
+ ],
+ "W4-2b": [
+  "c4-no-hidden-work"
+ ],
+ "W4-WebGPU": [
+  "c1-correct-reply"
+ ],
+ "Arena 1": [
+  "c4-no-hidden-work"
+ ],
+ "Arena 2": [
+  "c4-no-hidden-work"
+ ],
+ "Arena 3": [
+  "c1-correct-reply"
+ ],
+ "D1": [
+  "c1-correct-reply"
+ ],
+ "D2": [],
+ "D3": [
+  "c6-known-chips"
+ ],
+ "D4": [
+  "c4-no-hidden-work"
+ ],
+ "D5": [
+  "c5-allowed-use"
+ ],
+ "B1-1": [
+  "c1-correct-reply"
+ ],
+ "B1-2/3/4": [
+  "c1-correct-reply"
+ ],
+ "B1-5": [
+  "c1-correct-reply"
+ ],
+ "S-1": [
+  "c1-correct-reply"
+ ],
+ "S-2": [
+  "c1-correct-reply"
+ ],
+ "S-3": [
+  "c1-correct-reply"
+ ],
+ "S-4": [
+  "c1-correct-reply"
+ ]
+}

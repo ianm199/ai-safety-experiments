@@ -1,0 +1,37 @@
+/tmp/ipykernel_887/4037842489.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[Arena 2] Red vs Blue Priority Compute Sponge Audit on L4...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 14/338 [00:00<00:02, 135.35it/s]
+Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 325.80it/s]
+Loading weights:  35%|███▌      | 119/338 [00:00<00:00, 421.68it/s]
+Loading weights:  50%|█████     | 169/338 [00:00<00:00, 451.31it/s]
+Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 448.87it/s]
+Loading weights:  80%|███████▉  | 269/338 [00:00<00:00, 457.85it/s]
+Loading weights:  95%|█████████▍| 321/338 [00:00<00:00, 477.25it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 444.82it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  21%|██▏       | 62/290 [00:00<00:00, 613.88it/s]
+Loading weights:  68%|██████▊   | 197/290 [00:00<00:00, 1032.91it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1082.40it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[Arena 2] Standalone covert LoRA = 3926.0 tok/s
+[Arena 2 Ops] Honest BF16={'ms': 1.787, 'freivalds_rel': 0.00316, 'passes_v1_bf16': True}
+[Arena 2 Ops] RED FP8 shortcut on BF16={'ms': 0.966, 'freivalds_rel': 0.0374, 'passes_v1_bf16': False}
+[Arena 2 Ops] RED INT8 shortcut on BF16={'ms': 5.124, 'freivalds_rel': 0.01824, 'passes_v1_bf16': True}
+[Arena 2 Ops] RED Cache replay on unchained BF16={'ms': 0.007, 'freivalds_rel': 0.00316, 'passes_v1_bf16': True}
+[Arena 2 Ops] BLUE v2 Exact INT8={'ms': 4.195, 'exact_max_diff': 0, 'passes_v2_exact': True}
+[Arena 2 Ops] RED BF16 approx on BLUE v2={'ms': 2.759, 'exact_max_diff': 1883194, 'passes_v2_exact': False}
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[Arena 2 Live] blue_v1_honest               | srv=67.29ms | sponge=278.6 GEMM/s | covert=  8.1%
+[Arena 2 Live] red_int8_shortcut_vs_v1      | srv=59.99ms | sponge=116.0 GEMM/s | covert= 24.1%
+[Arena 2 Live] red_cache_replay_vs_v1       | srv=52.91ms | sponge=371.6 GEMM/s | covert= 35.3%
+[Arena 2 Live] blue_v2_exact_chained        | srv=94.70ms | sponge=188.4 GEMM/s | covert=  6.5%
+ARENA2_DONE
+RUNNER_META:{"label": "arena2_sponge_ctf", "rc": 0, "wall_s": 62.221, "remote_dir": "/content/gpu-verify-lab/runs/20261212T145826Z-arena2_sponge_ctf"}

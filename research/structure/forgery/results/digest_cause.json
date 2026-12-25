@@ -1,0 +1,10 @@
+{
+  "recorded_l4": "144e56699ce5b653a7c5fc574d6398f5ff330ee2c2fd9b4dbdf71a99f854656a",
+  "cpu_divide": "2c4680fe286c00c855ecd9547a03e5a76e5a8531c4be83d710ef11c0ca06f6a6",
+  "cuda_reciprocal": "144e56699ce5b653a7c5fc574d6398f5ff330ee2c2fd9b4dbdf71a99f854656a",
+  "weights": 1543569408,
+  "changed_weights": 68620,
+  "rows": 797056,
+  "changed_scales": 0,
+  "cuda_rule_matches_l4": true
+}

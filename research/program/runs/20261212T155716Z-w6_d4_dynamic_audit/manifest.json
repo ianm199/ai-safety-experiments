@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T155716Z-w6_d4_dynamic_audit",
+ "adopted": true,
+ "source": "../runs/20261212T155716Z-w6_d4_dynamic_audit",
+ "problem": null,
+ "label": "w6_d4_dynamic_audit",
+ "start": "2026-12-12T15:57:16Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "78202af7ff4bef421bdf326205c009d330892000a54f108635ac8781baee02f9",
+   "bytes": 2763
+  },
+  "stdout.log": {
+   "sha256": "29353baa69212b6b7c33ab4328581866354218b2759434e445335227e6c9b50e",
+   "bytes": 3427
+  }
+ }
+}

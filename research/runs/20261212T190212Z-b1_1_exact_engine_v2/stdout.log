@@ -1,0 +1,78 @@
+/tmp/ipykernel_567/3293231903.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[B1-1 Deterministic Exact-INT8 Engine Benchmark] GPU=NVIDIA L4
+
+=== [B1-1] Testing Qwen/Qwen2.5-1.5B-Instruct ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 15/338 [00:00<00:02, 128.54it/s]
+Loading weights:  21%|██        | 70/338 [00:00<00:00, 360.43it/s]
+Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 412.75it/s]
+Loading weights:  51%|█████     | 173/338 [00:00<00:00, 438.57it/s]
+Loading weights:  67%|██████▋   | 227/338 [00:00<00:00, 473.20it/s]
+Loading weights:  83%|████████▎ | 279/338 [00:00<00:00, 479.69it/s]
+Loading weights:  97%|█████████▋| 328/338 [00:00<00:00, 476.57it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 448.68it/s]
+[B1-1] Quantized Qwen/Qwen2.5-1.5B-Instruct in 10.1s | model_digest=ab130ae694bd36f4...
+[B1-1 Quality] Qwen/Qwen2.5-1.5B-Instruct | BF16 PPL=47.705 vs Exact-INT8 PPL=55.021 (delta=+7.316) | top1_agree=85.2% | logit_cos=0.98260
+[B1-1 Equivalence] Qwen/Qwen2.5-1.5B-Instruct | KV-decode (32 tok)=10019.6ms (3.2 tok/s) | 1-pass prefill replay (54 tok)=319.9ms (31.32x faster!) | max_int32_diff=0 | bit_exact=True | tok_match=True
+  BF16 sample: ' \n1. Integer addition is associative because the sum of any three integers remains unchanged regardless of how they are grouped.\n2. IEEE-754'
+  INT8 sample: ' Integer addition is associative because it involves only addition of integers, which can be performed in any order without changing the res'
+
+=== [B1-1] Testing Qwen/Qwen2.5-7B-Instruct ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files:  25%|██▌       | 1/4 [00:42<02:08, 42.82s/it]
+Fetching 4 files: 100%|██████████| 4/4 [00:42<00:00, 10.71s/it]
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:00<01:28,  3.83it/s]
+Loading weights:   1%|          | 2/339 [00:00<01:44,  3.23it/s]
+Loading weights:   5%|▌         | 17/339 [00:00<00:09, 33.33it/s]
+Loading weights:   8%|▊         | 28/339 [00:00<00:06, 48.71it/s]
+Loading weights:  12%|█▏        | 41/339 [00:00<00:04, 65.14it/s]
+Loading weights:  15%|█▌        | 51/339 [00:01<00:04, 70.57it/s]
+Loading weights:  19%|█▉        | 65/339 [00:01<00:03, 84.39it/s]
+Loading weights:  23%|██▎       | 77/339 [00:01<00:02, 89.36it/s]
+Loading weights:  26%|██▋       | 89/339 [00:01<00:02, 93.28it/s]
+Loading weights:  30%|██▉       | 101/339 [00:01<00:02, 95.56it/s]
+Loading weights:  33%|███▎      | 113/339 [00:01<00:02, 97.41it/s]
+Loading weights:  37%|███▋      | 125/339 [00:01<00:02, 98.78it/s]
+Loading weights:  40%|████      | 136/339 [00:01<00:02, 97.10it/s]
+Loading weights:  44%|████▍     | 149/339 [00:02<00:01, 100.96it/s]
+Loading weights:  47%|████▋     | 160/339 [00:02<00:01, 90.82it/s] 
+Loading weights:  51%|█████▏    | 174/339 [00:02<00:01, 98.81it/s]
+Loading weights:  55%|█████▍    | 186/339 [00:02<00:01, 99.70it/s]
+Loading weights:  58%|█████▊    | 198/339 [00:02<00:01, 100.28it/s]
+Loading weights:  62%|██████▏   | 210/339 [00:02<00:01, 100.40it/s]
+Loading weights:  65%|██████▌   | 221/339 [00:02<00:01, 98.14it/s] 
+Loading weights:  69%|██████▉   | 234/339 [00:02<00:01, 101.85it/s]
+Loading weights:  72%|███████▏  | 245/339 [00:02<00:00, 99.19it/s] 
+Loading weights:  76%|███████▌  | 258/339 [00:03<00:00, 102.09it/s]
+Loading weights:  80%|███████▉  | 270/339 [00:03<00:00, 101.82it/s]
+Loading weights:  83%|████████▎ | 282/339 [00:03<00:00, 101.71it/s]
+Loading weights:  87%|████████▋ | 294/339 [00:03<00:00, 101.75it/s]
+Loading weights:  90%|█████████ | 306/339 [00:03<00:00, 101.89it/s]
+Loading weights:  94%|█████████▍| 318/339 [00:03<00:00, 101.57it/s]
+Loading weights:  97%|█████████▋| 330/339 [00:03<00:00, 101.65it/s]
+Loading weights: 100%|██████████| 339/339 [00:03<00:00, 88.23it/s] 
+[W1212 19:04:40.387425424 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2181038080 bytes (free: 1423048704, total: 23659151360).
+[W1212 19:04:40.387610285 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2181038080 bytes (free: 1423048704, total: 23659151360).
+Traceback (most recent call last):
+  File "/content/gpu-verify-lab/poi/test_b1_1_engine.py", line 158, in <module>
+    main()
+    ~~~~^^
+  File "/content/gpu-verify-lab/poi/test_b1_1_engine.py", line 149, in main
+    "qwen7b": test_model("Qwen/Qwen2.5-7B-Instruct", max_new_tokens=32),
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/gpu-verify-lab/poi/test_b1_1_engine.py", line 66, in test_model
+    em = ExactInt8QwenModel(hf, max_seq_len=1024, device="cuda")
+  File "/content/gpu-verify-lab/poi/quant_engine.py", line 273, in __init__
+    lm_w, lm_mw = quantize_weight_per_channel(hf_model.lm_head.weight)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/gpu-verify-lab/poi/quant_engine.py", line 84, in quantize_weight_per_channel
+    w = w_f32.detach().float()
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.03 GiB. GPU 0 has a total capacity of 22.03 GiB of which 1.33 GiB is free. Including non-PyTorch memory, this process has 20.70 GiB memory in use. Of the allocated memory 12.25 GiB is allocated by PyTorch, and 8.22 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+RUNNER_META:{"label": "b1_1_exact_engine_v2", "rc": 1, "wall_s": 129.303, "remote_dir": "/content/gpu-verify-lab/runs/20261212T190212Z-b1_1_exact_engine_v2"}

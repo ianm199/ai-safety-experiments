@@ -1,0 +1,10 @@
+# Development cases: the pinned model files every C1 run and check uses.
+[[case]]
+id = "int8-model"
+path = "/path/to/gpu-verify-lab-models/qwen2.5-1.5b-int8.safetensors"
+sha256 = "4284a5ee321cb0c7d266c651f39ab3aa046fab73992f8ff995771d05be9e6676"
+
+[[case]]
+id = "hf-model"
+path = "/path/to/gpu-verify-lab-models/qwen2.5-1.5b-hf"
+sha256 = "0f5c2016d4fdfb86fa4f068206b22c81b6286e813c1f019785f5da22561bd011"

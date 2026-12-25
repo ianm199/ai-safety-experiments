@@ -1,0 +1,38 @@
+/tmp/ipykernel_567/4156434717.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[B1-1 Deterministic Exact-INT8 Engine Benchmark] GPU=NVIDIA L4
+
+=== [B1-1] Testing Qwen/Qwen2.5-1.5B-Instruct ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<00:39,  8.61it/s]
+Loading weights:  15%|█▌        | 51/338 [00:00<00:01, 272.93it/s]
+Loading weights:  31%|███▏      | 106/338 [00:00<00:00, 392.77it/s]
+Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 412.89it/s]
+Loading weights:  64%|██████▎   | 215/338 [00:00<00:00, 460.91it/s]
+Loading weights:  79%|███████▉  | 267/338 [00:00<00:00, 470.81it/s]
+Loading weights:  93%|█████████▎| 316/338 [00:00<00:00, 459.68it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 428.62it/s]
+[B1-1] Quantized Qwen/Qwen2.5-1.5B-Instruct in 9.3s | model_digest=45a85d793be0017e...
+[B1-1 Quality] Qwen/Qwen2.5-1.5B-Instruct | BF16 PPL=47.705 vs Exact-INT8 PPL=inf (delta=+inf) | top1_agree=0.0% | logit_cos=0.00018
+Traceback (most recent call last):
+  File "/content/gpu-verify-lab/poi/test_b1_1_engine.py", line 158, in <module>
+    main()
+    ~~~~^^
+  File "/content/gpu-verify-lab/poi/test_b1_1_engine.py", line 148, in main
+    "qwen1.5b": test_model("Qwen/Qwen2.5-1.5B-Instruct", max_new_tokens=32),
+                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/gpu-verify-lab/poi/test_b1_1_engine.py", line 99, in test_model
+    prefill_logits, _, _ = em.forward_tokens(full_seq, kv_cache=None, record_trace=False)
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/gpu-verify-lab/poi/quant_engine.py", line 428, in forward_tokens
+    attn_out = self._exact_attention(q_rot, k_full, v_full, pos_offset, trace_layer=t_l)
+  File "/content/gpu-verify-lab/poi/quant_engine.py", line 361, in _exact_attention
+    pv_hi = torch.stack([exact_int8_mm(p_i8[h], v_hi_ht[h]) for h in range(H)], dim=0)
+                         ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/content/gpu-verify-lab/poi/quant_engine.py", line 74, in exact_int8_mm
+    Y_p = torch._int_mm(A_p, W_p.t())
+RuntimeError: CUDA error: CUBLAS_STATUS_NOT_SUPPORTED when calling cublasLtMatmul with transpose_mat1 1 transpose_mat2 0 m 128 n 56 k 56 mat1_ld 56 mat2_ld 56 result_ld 128 abType 3 cType 10 computeType 72 scaleType 10
+RUNNER_META:{"label": "b1_1_exact_engine", "rc": 1, "wall_s": 62.596, "remote_dir": "/content/gpu-verify-lab/runs/20261212T185947Z-b1_1_exact_engine"}

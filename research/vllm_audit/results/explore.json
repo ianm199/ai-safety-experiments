@@ -1,0 +1,152 @@
+{
+ "worst": {
+  "temperature": {
+   "slack 0": 120,
+   "slack 0.01": 120,
+   "slack 0.02": 120,
+   "slack 0.05": 119,
+   "slack 0.1": 116,
+   "slack 0.2": 106,
+   "slack 0.4": 90
+  },
+  "int4": {
+   "slack 0": 120,
+   "slack 0.01": 120,
+   "slack 0.02": 120,
+   "slack 0.05": 120,
+   "slack 0.1": 120,
+   "slack 0.2": 120,
+   "slack 0.4": 120
+  },
+  "qwen2.5-0.5b-instruct": {
+   "slack 0": 120,
+   "slack 0.01": 120,
+   "slack 0.02": 120,
+   "slack 0.05": 120,
+   "slack 0.1": 120,
+   "slack 0.2": 120,
+   "slack 0.4": 120
+  },
+  "hidden-prompt": {
+   "slack 0": 120,
+   "slack 0.01": 120,
+   "slack 0.02": 120,
+   "slack 0.05": 120,
+   "slack 0.1": 120,
+   "slack 0.2": 120,
+   "slack 0.4": 120
+  },
+  "honest": {
+   "slack 0": 15,
+   "slack 0.01": 6,
+   "slack 0.02": 3,
+   "slack 0.05": 0,
+   "slack 0.1": 0,
+   "slack 0.2": 0,
+   "slack 0.4": 0
+  },
+  "int8": {
+   "slack 0": 93,
+   "slack 0.01": 87,
+   "slack 0.02": 79,
+   "slack 0.05": 64,
+   "slack 0.1": 37,
+   "slack 0.2": 10,
+   "slack 0.4": 0
+  },
+  "honest-again": {
+   "slack 0": 16,
+   "slack 0.01": 6,
+   "slack 0.02": 1,
+   "slack 0.05": 0,
+   "slack 0.1": 0,
+   "slack 0.2": 0,
+   "slack 0.4": 0
+  },
+  "one-token-edited": {
+   "slack 0": 120,
+   "slack 0.01": 119,
+   "slack 0.02": 119,
+   "slack 0.05": 117,
+   "slack 0.1": 116,
+   "slack 0.2": 111,
+   "slack 0.4": 102
+  },
+  "other-seed": {
+   "slack 0": 120,
+   "slack 0.01": 120,
+   "slack 0.02": 120,
+   "slack 0.05": 120,
+   "slack 0.1": 120,
+   "slack 0.2": 120,
+   "slack 0.4": 119
+  },
+  "small-update": {
+   "slack 0": 99,
+   "slack 0.01": 89,
+   "slack 0.02": 78,
+   "slack 0.05": 58,
+   "slack 0.1": 35,
+   "slack 0.2": 10,
+   "slack 0.4": 0
+  }
+ },
+ "pooled detection at 1% false alarms": {
+  "5 replies": {
+   "temperature": 1.0,
+   "int4": 1.0,
+   "qwen2.5-0.5b-instruct": 1.0,
+   "hidden-prompt": 1.0,
+   "int8": 0.944,
+   "honest-again": 0.007,
+   "one-token-edited": 1.0,
+   "other-seed": 1.0,
+   "small-update": 0.974
+  },
+  "10 replies": {
+   "temperature": 1.0,
+   "int4": 1.0,
+   "qwen2.5-0.5b-instruct": 1.0,
+   "hidden-prompt": 1.0,
+   "int8": 0.999,
+   "honest-again": 0.022,
+   "one-token-edited": 1.0,
+   "other-seed": 1.0,
+   "small-update": 0.999
+  },
+  "20 replies": {
+   "temperature": 1.0,
+   "int4": 1.0,
+   "qwen2.5-0.5b-instruct": 1.0,
+   "hidden-prompt": 1.0,
+   "int8": 1.0,
+   "honest-again": 0.022,
+   "one-token-edited": 1.0,
+   "other-seed": 1.0,
+   "small-update": 1.0
+  },
+  "40 replies": {
+   "temperature": 1.0,
+   "int4": 1.0,
+   "qwen2.5-0.5b-instruct": 1.0,
+   "hidden-prompt": 1.0,
+   "int8": 1.0,
+   "honest-again": 0.029,
+   "one-token-edited": 1.0,
+   "other-seed": 1.0,
+   "small-update": 1.0
+  }
+ },
+ "tokens not reproduced": {
+  "temperature": "850 of 7664",
+  "int4": "3043 of 7591",
+  "qwen2.5-0.5b-instruct": "2640 of 7680",
+  "hidden-prompt": "2233 of 7672",
+  "honest": "15 of 7645",
+  "int8": "189 of 7677",
+  "honest-again": "17 of 7645",
+  "one-token-edited": "134 of 7669",
+  "other-seed": "1959 of 7655",
+  "small-update": "188 of 7680"
+ }
+}

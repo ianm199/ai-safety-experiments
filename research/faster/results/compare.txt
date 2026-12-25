@@ -1,0 +1,16 @@
+mode  extra | replies with every fingerprint the same | replies with the same tokens | fingerprints | ms per step, against plain 64
+plain 0 | 512 of 512 | 512 of 512 | 101888 | 17.807 +- 0.027 1.0 | model ms 14.37 gpu ms 17.78
+plain 64 | 0 of 256 | 190 of 256 | 50944 | 23.43 +- 0.192 1.3158 | model ms 17.85 gpu ms 23.54
+plain 8 | 0 of 256 | 192 of 256 | 50944 | 18.771 +- 0.282 1.0542 | model ms 14.9 gpu ms 18.76
+plain 16 | 0 of 256 | 192 of 256 | 50944 | 19.366 +- 0.228 1.0876 | model ms 15.14 gpu ms 19.29
+plain 32 | 0 of 256 | 188 of 256 | 50944 | 20.717 +- 0.194 1.1634 | model ms 16.06 gpu ms 20.75
+split 0 | 512 of 512 | 512 of 512 | 101888 | 17.809 +- 0.023 1.0001 | model ms 14.38 gpu ms 17.78
+split 64 | 256 of 256 | 256 of 256 | 50944 | 33.522 +- 0.04 1.8826 | model ms 25.64 gpu ms 33.5
+split 8 | 256 of 256 | 256 of 256 | 50944 | 27.934 +- 0.01 1.5687 | model ms 22.23 gpu ms 27.91
+split 16 | 256 of 256 | 256 of 256 | 50944 | 28.277 +- 0.004 1.588 | model ms 22.28 gpu ms 28.26
+split 32 | 256 of 256 | 256 of 256 | 50944 | 31.523 +- 0.011 1.7703 | model ms 24.8 gpu ms 31.54
+pick 0 | 512 of 512 | 512 of 512 | 101888 | 17.823 +- 0.015 1.0009 | model ms 14.4 gpu ms 17.8
+pick 64 | 256 of 256 | 256 of 256 | 50944 | 23.942 +- 0.678 1.3445 | model ms 18.36 gpu ms 24.01
+pick 8 | 256 of 256 | 256 of 256 | 50944 | 18.767 +- 0.333 1.0539 | model ms 15.04 gpu ms 18.76
+pick 16 | 256 of 256 | 256 of 256 | 50944 | 19.34 +- 0.442 1.0861 | model ms 15.38 gpu ms 19.39
+pick 32 | 256 of 256 | 256 of 256 | 50944 | 20.481 +- 0.502 1.1502 | model ms 15.9 gpu ms 20.5

@@ -1,0 +1,37 @@
+=== E2 Part A: Frozen-weight bypass learning curves on Qwen/Qwen2.5-0.5B-Instruct ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<02:23,  2.01it/s]
+Loading weights:  77%|███████▋  | 223/290 [00:00<00:00, 496.79it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 413.83it/s]
+Zero-shot val: {'acc': 0.0625, 'loss': 3.9107}
+Unrestricted LoRA: {'step': 80, 'acc': 0.2375, 'loss': 1.6922} wall=16.1s
+Frozen Soft-Prefix: {'step': 120, 'acc': 0.1, 'loss': 2.2956} wall=46.0s
+Forward-only MeZO Prefix: {'step': 200, 'acc': 0.0625, 'loss': 2.4932} wall=75.4s
+Decoupled Rollout->Distill: {'verified_prompts_kept': 45, 'total_prompts': 160, 'update_steps': 30, 'final_val': {'acc': 0.0625, 'loss': 2.7029}}
+
+=== E2 Part B: Realistic GRPO RL Wall-Time & FLOP Split on Qwen/Qwen2.5-1.5B-Instruct ===
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<05:00,  1.12it/s]
+Loading weights:  26%|██▌       | 88/338 [00:00<00:02, 120.82it/s]
+Loading weights:  41%|████      | 139/338 [00:01<00:01, 142.60it/s]
+Loading weights:  52%|█████▏    | 175/338 [00:01<00:01, 149.16it/s]
+Loading weights:  60%|██████    | 204/338 [00:01<00:00, 164.65it/s]
+Loading weights:  68%|██████▊   | 231/338 [00:01<00:00, 164.79it/s]
+Loading weights:  75%|███████▌  | 255/338 [00:01<00:00, 169.97it/s]
+Loading weights:  83%|████████▎ | 279/338 [00:02<00:00, 173.43it/s]
+Loading weights:  89%|████████▉ | 301/338 [00:02<00:00, 182.78it/s]
+Loading weights:  95%|█████████▌| 322/338 [00:02<00:00, 176.53it/s]
+Loading weights: 100%|██████████| 338/338 [00:02<00:00, 144.19it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3289: FutureWarning: `gradient_checkpointing_disable` is deprecated and will be removed in v6. Use `activation_checkpointing_disable` instead.
+  warnings.warn(
+[E2 GRPO] gen= 64 | rollout=3.54s | ref=0.15s | update=0.60s | fwd-only wall=86.0%
+[E2 GRPO] gen=128 | rollout=7.47s | ref=0.29s | update=0.85s | fwd-only wall=90.1%
+[E2 GRPO] gen=256 | rollout=14.40s | ref=0.53s | update=1.66s | fwd-only wall=90.0%
+[E2 GRPO] gen=512 | rollout=29.37s | ref=1.01s | update=2.99s | fwd-only wall=91.0%
+E2_DONE
+RUNNER_META:{"label": "e2_frozen_bypass", "rc": 0, "wall_s": 219.764, "remote_dir": "/content/gpu-verify-lab/runs/20261212T011533Z-e2_frozen_bypass"}

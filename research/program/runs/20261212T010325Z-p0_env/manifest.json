@@ -1,0 +1,18 @@
+{
+ "rk": 1,
+ "id": "20261212T010325Z-p0_env",
+ "adopted": true,
+ "source": "../runs/20261212T010325Z-p0_env",
+ "problem": null,
+ "label": "p0_env",
+ "start": "2026-12-12T01:03:25Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "stdout.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  }
+ }
+}

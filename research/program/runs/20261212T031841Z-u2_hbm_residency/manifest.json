@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T031841Z-u2_hbm_residency",
+ "adopted": true,
+ "source": "../runs/20261212T031841Z-u2_hbm_residency",
+ "problem": null,
+ "label": "u2_hbm_residency",
+ "start": "2026-12-12T03:18:41Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "5eb5e5dc628089752d13690f4b7696cfb75094e70eeccf5ac52ba2a83566d4e8",
+   "bytes": 1826
+  },
+  "stdout.log": {
+   "sha256": "589fb1b43a83c7c6cb0e721a227322b5b4ced5e3574df5d3e06e4bc24a0da16e",
+   "bytes": 2985
+  }
+ }
+}

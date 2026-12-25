@@ -1,0 +1,69 @@
+Loading Qwen/Qwen2.5-1.5B-Instruct...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<04:37,  1.21it/s]
+Loading weights:  26%|██▌       | 88/338 [00:00<00:01, 126.27it/s]
+Loading weights:  39%|███▉      | 132/338 [00:01<00:01, 151.60it/s]
+Loading weights:  49%|████▉     | 166/338 [00:01<00:01, 158.26it/s]
+Loading weights:  57%|█████▋    | 194/338 [00:01<00:00, 171.36it/s]
+Loading weights:  65%|██████▌   | 220/338 [00:01<00:00, 170.02it/s]
+Loading weights:  72%|███████▏  | 243/338 [00:01<00:00, 176.01it/s]
+Loading weights:  79%|███████▉  | 267/338 [00:01<00:00, 180.23it/s]
+Loading weights:  86%|████████▌ | 291/338 [00:01<00:00, 184.70it/s]
+Loading weights:  93%|█████████▎| 315/338 [00:02<00:00, 188.46it/s]
+Loading weights:  99%|█████████▉| 336/338 [00:02<00:00, 192.46it/s]
+Loading weights: 100%|██████████| 338/338 [00:02<00:00, 152.54it/s]
+[E3 Benign] batch= 2 | toploc_max=0.28125 | overlap=0.9961 | flips=0/8
+[E3 Benign] batch= 4 | toploc_max=0.12500 | overlap=0.9951 | flips=0/8
+[E3 Benign] batch= 8 | toploc_max=0.31250 | overlap=0.9971 | flips=0/8
+[E3 Benign] batch=16 | toploc_max=0.15625 | overlap=0.9980 | flips=0/8
+[E3 LoRA Sweep] rel_dW=1e-05 | toploc_max=0.21875 (SNR=  0.70x) | overlap=0.9971 | flips=0/8
+[E3 LoRA Sweep] rel_dW=1e-04 | toploc_max=0.18750 (SNR=  0.60x) | overlap=0.9961 | flips=0/8
+[E3 LoRA Sweep] rel_dW=3e-04 | toploc_max=0.18750 (SNR=  0.60x) | overlap=0.9961 | flips=0/8
+[E3 LoRA Sweep] rel_dW=1e-03 | toploc_max=0.31250 (SNR=  1.00x) | overlap=0.9951 | flips=0/8
+[E3 LoRA Sweep] rel_dW=3e-03 | toploc_max=0.25000 (SNR=  0.80x) | overlap=0.9941 | flips=0/8
+[E3 LoRA Sweep] rel_dW=1e-02 | toploc_max=0.68750 (SNR=  2.20x) | overlap=0.9893 | flips=0/8
+[E3 LoRA Sweep] rel_dW=3e-02 | toploc_max=1.62500 (SNR=  5.20x) | overlap=0.9736 | flips=0/8
+[E3 Real FT] step= 1 | loss=2.090 | rel_dW=0.00007 | toploc_max=nan (SNR=   nanx) | flips=8/8
+[W1212 01:19:45.727656934 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 1900544, total: 15637086208).
+[W1212 01:19:45.986945035 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 29360128 bytes (free: 16580608, total: 15637086208).
+[W1212 01:19:45.090950970 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 29360128 bytes (free: 8192000, total: 15637086208).
+[W1212 01:19:45.091868030 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 29360128 bytes (free: 8192000, total: 15637086208).
+Traceback (most recent call last):
+  File "/content/gpu-verify-lab/probes/e3_toploc_drift.py", line 275, in <module>
+    main()
+    ~~~~^^
+  File "/content/gpu-verify-lab/probes/e3_toploc_drift.py", line 218, in main
+    opt.step()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/optim/optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/optim/optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/optim/adam.py", line 248, in step
+    adam(
+    ~~~~^
+        params_with_grad,
+        ^^^^^^^^^^^^^^^^^
+    ...<19 lines>...
+        decoupled_weight_decay=group["decoupled_weight_decay"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/optim/optimizer.py", line 157, in maybe_fallback
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/optim/adam.py", line 970, in adam
+    func(
+    ~~~~^
+        params,
+        ^^^^^^^
+    ...<17 lines>...
+        decoupled_weight_decay=decoupled_weight_decay,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/optim/adam.py", line 790, in _multi_tensor_adam
+    exp_avg_sq_sqrt = torch._foreach_sqrt(device_exp_avg_sqs)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 28.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 7.81 MiB is free. Including non-PyTorch memory, this process has 14.55 GiB memory in use. Of the allocated memory 13.81 GiB is allocated by PyTorch, and 621.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+RUNNER_META:{"label": "e3_toploc_drift", "rc": 1, "wall_s": 18.831, "remote_dir": "/content/gpu-verify-lab/runs/20261212T011926Z-e3_toploc_drift"}

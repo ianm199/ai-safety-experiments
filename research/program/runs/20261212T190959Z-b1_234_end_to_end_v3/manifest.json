@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T190959Z-b1_234_end_to_end_v3",
+ "adopted": true,
+ "source": "../runs/20261212T190959Z-b1_234_end_to_end_v3",
+ "problem": null,
+ "label": "b1_234_end_to_end_v3",
+ "start": "2026-12-12T19:09:59Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "9b1904a734838f89fe6b3b71df98d108d1ca8abb600295cd8cdec39ac51f471b",
+   "bytes": 4166
+  },
+  "stdout.log": {
+   "sha256": "be7c5b29a160f2cb3393c9a1c3b5652a638f500c19b81d948560b98cfd3e6ed3",
+   "bytes": 7087
+  }
+ }
+}

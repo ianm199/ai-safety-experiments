@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>What a signed H100 proves</title>
+<meta name="claude:search" content="An explainer on NVIDIA H100 attestation, also called GPU signing or confidential computing. Shows the chain of signatures from chip to reply, what breaks for each kind of attacker, what is inside a real report, how a fake server passes, and what to test first.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#f0eff5);--mute:light-dark(#55565f,#b3b4c3);--blue:light-dark(#1d2bd8,#2a37c9);--link:light-dark(#1d2bd8,#aab2ff);--wash:light-dark(#eeeff2,#181a29);--line:light-dark(#d2d3da,#33364c);--bad:#ff6a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.b{padding:clamp(32px,4.5vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}.blue{background:var(--blue);color:#fff}.wash{background:var(--wash)}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,52px);max-width:19em}h2{font-size:clamp(26px,3.1vw,38px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--link)}.lead{font-size:18px;margin-top:16px}small{font-size:14px;color:var(--mute)}.blue small{color:#fff}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}.pick button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border:2px solid #fff;border-radius:4px;background:transparent;color:#fff;cursor:pointer}.pick button[aria-pressed=true]{background:#fff;color:#1d2bd8}.pick button:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}.chain div{position:relative;background:#fff;color:#14110f;border-radius:4px;padding:16px;min-height:190px}.chain div+div::before{content:"";position:absolute;left:-34px;top:50%;width:34px;border-top:4px solid #fff}
+.chain p{font-size:15px;margin:0 0 10px}.chain b{display:block;font-size:14px}.chain .no{background:var(--bad)}.chain .no+div::before,.chain div.cut::before{border-top-style:dashed!important}
+#say{font-size:18px;margin:18px 0 0;min-height:56px;max-width:76ch}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin:22px 0}.nums b{display:block;font:500 clamp(34px,4.4vw,52px)/1 Spectral,serif;color:var(--link)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:22px 0}.four div{border-top:5px solid var(--link);padding-top:12px}.four .x{border-color:var(--bad)}.four p{font-size:15px}
+ul,ol{margin:8px 0 0;padding-left:22px;max-width:70ch}li{margin-bottom:10px}
+table{border-collapse:collapse;width:100%;margin-top:14px}th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}thead th{font-size:14px;border:0}
+@media(max-width:820px){.chain{grid-template-columns:minmax(0,1fr);gap:22px}.chain div{min-height:0}.chain div+div::before{left:28px;top:-22px;width:0;height:22px;border-top:0;border-left:4px solid #fff}.chain div.cut::before{border-left-style:dashed}.four{grid-template-columns:1fr 1fr}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nums,.four{grid-template-columns:1fr 1fr}.four{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mute)}.stack td:first-child{font-weight:700}.stack td:first-child::before{display:none}}
+</style></head><body>
+<div class="b blue"><div class="in">
+<h1>A signed H100 names its chip and firmware. Something else has to vouch for the work.</h1>
+<p class="lead">The proof that a reply came from an approved model is a chain of four links. NVIDIA signs only the first. Pick an attacker to see which links hold.</p>
+<div class="pick" id="pick"></div><div class="chain" id="chain"></div><p id="say" aria-live="polite"></p>
+</div></div>
+
+<div class="b"><div class="in">
+<h2>We opened a real H100 report</h2>
+<p>NVIDIA publishes a sample. We decoded it and checked its signature offline. It verifies up to NVIDIA’s root, and changing one bit breaks it.</p>
+<div class="nums"><div><b>4,117</b>bytes in the whole report</div><div><b>64</b>measurement slots, 26 filled in this sample</div><div><b>32</b>bytes the inspector can add, as a random value</div><div><b>0</b>fields for a model, a request or how busy the chip was</div></div>
+<div class="two"><div><h3>What it settles</h3><ul><li>This is a genuine H100. Its certificate carries a serial number that NVIDIA’s own checker uses as the chip’s ID.</li><li>Its firmware and driver can be compared with NVIDIA’s published values. We did not run that step on the sample.</li><li>The report is fresh, because it contains the inspector’s random value.</li></ul></div>
+<div><h3>What it leaves open</h3><ul><li>Which CPU or virtual machine the chip is plugged into.</li><li>Which model is loaded, and what requests ran.</li><li>What the 64 slots mean one by one. We found no public description, and the firmware is closed.</li></ul></div></div>
+</div></div>
+
+<div class="b wash"><div class="in">
+<h2>A machine with no H100 has already passed the check</h2>
+<p>The TEE.fail researchers did this in 2025. They never broke an NVIDIA key.</p>
+<div class="four"><div class="x"><h3>1. Take the CPU’s key</h3><p>A probe on the memory bus, built for under $1,000, reads Intel’s signing key from a fully updated server.</p></div><div class="x"><h3>2. Forge the CPU report</h3><p>With that key they can claim any software is running, on any machine.</p></div><div><h3>3. Borrow a GPU report</h3><p>A rented H100 answers the inspector’s random value. The report is genuine, so freshness does not help.</p></div><div class="x"><h3>4. Serve from anywhere</h3><p>The work ran on a machine with an RTX 3060 and no protection. Both checks passed.</p></div></div>
+<p><b>The gap is the missing tie between the two reports.</b> The GPU never says which machine it sits in. The authors estimate one H100 could vouch for hundreds of fake servers.</p>
+<p>Intel and AMD say attacks like this are out of scope. Intel told the authors that a software update cannot change how the memory is encrypted. We found no fix from NVIDIA, whose whitepaper also excludes “sophisticated physical attacks”.</p>
+</div></div>
+
+<div class="b"><div class="in">
+<h2>For our work, signing closes the gap that time limits could not</h2>
+<p>Our hidden-requests attack needs a changed vLLM. If the server image is built to measure vLLM, changing it changes the signed hash. That stops the attack for as long as the CPU’s signature can be trusted. Renting a protected machine does not do this by itself: Azure’s CPU report covers Microsoft’s boot layer, and measuring vLLM takes extra setup.</p>
+<table class="stack"><thead><tr><th>Question</th><th>What signing adds</th><th>What is still needed</th></tr></thead><tbody id="claims"></tbody></table>
+<p style="margin-top:18px"><b>The two approaches should fail differently.</b> A stolen CPU key does nothing to help a wrong reply survive a rerun. Reruns say little about hidden work, which is where signing helps. This is our reasoning, and we have not tested it.</p>
+</div></div>
+
+<div class="b wash"><div class="in">
+<h2>The two deals need different things</h2>
+<table class="stack"><thead><tr><th></th><th>Run anything, but we can see the chips</th><th>Prove you run the approved server</th></tr></thead><tbody id="deals"></tbody></table>
+<p style="margin-top:18px">Both need a count of the chips and someone on site. With inspection in place, I would build the second one, because it answers more questions with parts that exist today.</p>
+</div></div>
+
+<div class="b" id="field"><div class="in">
+<h2>Where the field is</h2>
+<div class="two"><div><h3>Working today</h3><ul>
+<li><b>Signed inference is for sale.</b> <a href="https://docs.tinfoil.sh/">Tinfoil</a> and <a href="https://github.com/Dstack-TEE/dstack">Phala</a> let customers check the server image. Tinfoil also locks the weights to a hash. None of the five designs we read gives outsiders a full log of what ran.</li>
+<li><b>It is cheap to run.</b> <a href="https://arxiv.org/abs/2409.03992">One study</a> of vLLM on a single H100 found about 7% slowdown on an 8B model and about none on a 70B model.</li>
+<li><b>Several chips work together.</b> Eight H100s can share one protected machine, with unencrypted links between them. Blackwell encrypts those links.</li></ul></div>
+<div><h3>Moving</h3><ul>
+<li><b>Whole racks.</b> <a href="https://techcommunity.microsoft.com/blog/azureconfidentialcomputingblog/confidential-ai-at-rack-scale-introducing-azure%E2%80%99s-vera-rubin-nvl72-technology-pr/4570354">Microsoft previewed</a> signed NVIDIA Rubin servers in November. The post does not say whether the GPU’s report is tied to the host’s.</li>
+<li><b>Location registries.</b> <a href="https://arxiv.org/abs/2510.12469">Proof of Cloud</a> work links a signed machine to a known data center. That helps when you trust the data center’s owner.</li>
+<li><b>The law.</b> Congress passed a package with the Chip Security Act on 21 December. It was <a href="https://www.lawfaremedia.org/article/what-ai-chip-tracking-can-(and-cannot)-do">waiting for a signature</a> on the 22nd. It is about where chips are.</li>
+<li><b>Sealed cases.</b> <a href="https://arxiv.org/abs/2506.03409">FlexHEG’s authors</a> estimate 2 to 10 person-years to adapt existing tamper seals to AI servers.</li></ul></div></div>
+</div></div>
+
+<div class="b"><div class="in">
+<h2>A deadline does not show which chip did the work</h2>
+<p>We tried to catch a second GPU answering for the busy one. The inspector asks for a checksum of all the live memory the running model has built up, and sets a deadline. This ran on one Colab T4 with no signing. That chip played both roles, and network times are worked out from data sizes.</p>
+<div class="nums"><div><b>632 ms</b>slowest honest answer, while serving 64 requests</div><div><b>3.7 s</b>for a helper to receive all 4.6 GB at 10 Gbit/s. It fails</div><div><b>504 ms</b>for a helper that already has the memory. It passes</div><div><b>0.11</b>Gbit/s is enough to keep that helper up to date</div></div>
+<div class="two"><div><h3>What it gives an inspector</h3><ul><li>Strong evidence that some GPU holds the exact memory of the declared work. A rerun matched 20 of 20 answers, and one changed token made all 20 wrong.</li><li>A reason to limit the network. The new memory is about 7,000 times bigger than the reply tokens, so a limit could stop the updates and let replies out. We have not tested that.</li></ul></div>
+<div><h3>What it cannot fix</h3><ul><li>The random value in a GPU report comes from the host. One chip can compute the answer and another can sign it.</li><li>Closing that gap takes a chip that signs its own work, or a CPU report you can trust.</li></ul></div></div>
+</div></div>
+
+<div class="b wash"><div class="in">
+<h2>What I would test first</h2>
+<p>One rented H100 in protected mode covers most of this. The rerun check also needs the same chip without protection. None of this has been run or approved.</p>
+<ol>
+<li><b>Show the blind spot.</b> Collect reports while the chip is idle, serving one model, serving another, and doing hidden work. I expect them to match except for the random values and the signature (95%).</li>
+<li><b>Check that reruns still work.</b> See whether vLLM gives the same bits with protection on and off. I expect yes (80%).</li>
+<li><b>Build the approved server.</b> One image with vLLM, our recorder and hashed weights. Each reply gets signed by a key named in the CPU’s report.</li>
+<li><b>Attack it.</b> Play an operator who controls the host but cannot touch the hardware. Try to run one unlogged request.</li></ol>
+<h3 style="margin-top:28px">Access</h3>
+<p>Azure lists a protected H100 at $6.98 to $8.90 an hour, with spot from $1.29. Phala lists $3.08, on request only. Its self-serve option is an H200 at $5.50 an hour with a 24-hour minimum. Checked on their own pages on 24 December.</p>
+</div></div>
+
+<div class="b"><div class="in">
+<h2>How sure this is</h2>
+<ul><li><b>Tested by us:</b> the timed memory challenge, on one T4.</li>
+<li><b>Checked by us:</b> the report’s contents and its signature, on one published sample. We also read NVIDIA’s checking code. No H100 was rented.</li>
+<li><b>Read closely:</b> the TEE.fail GPU attack, NVIDIA’s two whitepapers, and an IBM and Ohio State review of the H100’s protection.</li>
+<li><b>Our reasoning:</b> the comparison of the two deals, and how signing maps to our questions.</li>
+<li><b>Could not find:</b> NVIDIA’s reply to the IBM review, or a public break of an H100’s own key. Neither absence proves much.</li></ul>
+<p style="margin-top:16px"><small>Sources: <a href="https://tee.fail/files/paper.pdf">TEE.fail</a>, <a href="https://arxiv.org/abs/2507.02770">IBM and Ohio State review</a>, <a href="https://docs.nvidia.com/nvidia-secure-ai-with-blackwell-and-hopper-gpus-whitepaper.pdf">NVIDIA whitepaper</a>, <a href="https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/HCC-Whitepaper-v1.0.pdf">H100 whitepaper</a>, <a href="https://github.com/NVIDIA/nvtrust">NVIDIA’s checker and sample report</a>. Written 24 December 2026.</small></p>
+</div></div>
+<script>{
+const $=i=>document.getElementById(i);
+const L=[['The chip','Firmware, versions, mode and chip ID','Signed by NVIDIA’s key'],['The CPU’s protected machine','The software image that started','Signed by Intel’s or AMD’s key'],['The server software','vLLM build, settings and model weights','Hashed inside the CPU’s report'],['The reply','This answer came from that machine','Signed by a key the CPU’s report names']];
+const A=[['Remote admin',[],[],'All four links hold against someone who controls the host software but cannot touch the machine. This assumes no flaw in the protected software or in the CPU’s firmware.'],
+['Owner with a probe',[1,2,3],[1,2,3],'The chip’s signature is still genuine, but it can be borrowed from another machine. The other three links rest on a CPU key that the owner can extract. This was shown on Intel servers.'],
+['Someone with a second, undeclared chip',[],[],'Every signature is valid and the hidden work happens elsewhere. Nothing in the chain can reveal a chip you were never shown. That takes counting, inspection or watching power and network.']];
+const show=n=>{const a=A[n];$('chain').innerHTML=L.map((l,i)=>`<div class="${a[1].includes(i)?'no':''} ${a[2].includes(i)?'cut':''}"><h3>${l[0]}</h3><p>${l[1]}</p><b>${l[2]}</b><b style="margin-top:8px">${a[1].includes(i)?'Can be forged':n==1?'Genuine, but can be borrowed':'Holds'}</b></div>`).join('');$('say').textContent=a[3];[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==n))};
+$('pick').innerHTML=A.map(a=>`<button type="button">${a[0]}</button>`).join('');[...$('pick').children].forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(1);
+const T=(id,h,r)=>$(id).innerHTML=r.map(x=>'<tr>'+x.map((c,i)=>`<td data-l="${h[i]}">${i?c:'<b>'+c+'</b>'}</td>`).join('')+'</tr>').join('');
+T('claims',['','What signing adds','What is still needed'],[['Is the reply right?','Yes, if the signed image is honest','Reruns, which need no signature'],['Is it the right model?','Yes, if the weights’ hash is in the image','Someone to read the image'],['Is every reply logged?','The image can refuse to serve anything unlogged','A view of the network'],['Did anything else run?','Not on that chip, if the image only runs logged work','A way to find other chips'],['Is the use allowed?','Nothing','Still open'],['Which chips are these?','Each H100 has its own certificate','Finding chips nobody declared']]);
+T('deals',['','Run anything, but we can see the chips','Prove you run the approved server'],[['Operator’s freedom','High','Low. Every change to the server needs approval'],['Evidence about hidden work','Must come from outside: power, network, inspection','Comes from the signed image'],['Who you must trust','The people and meters on site','NVIDIA, Intel or AMD, plus whoever reads the code'],['If the owner cheats by hand','Seals and visits','Seals and visits'],['What we have built','Reruns, a recorder and time limits','The same recorder could go inside the image']]);
+}</script></body></html>

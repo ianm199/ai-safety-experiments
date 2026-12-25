@@ -1,0 +1,36 @@
+{
+  "gpu_name": "Tesla T4",
+  "vram_gb": 16.11,
+  "power_limit_w": 70.0,
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "nvml_idle_distinct_power_in_1s": 11,
+  "models": {
+    "Qwen/Qwen2.5-0.5B-Instruct": {
+      "params_m": 494.0,
+      "load_s": 17.64,
+      "vram_alloc_mb": 988.1,
+      "inf_64tok_s": 3.145,
+      "inf_tok_per_s": 20.3,
+      "inf_power_mean_w": 31.88,
+      "inf_power_max_w": 39.03,
+      "trn_5step_s": 0.728,
+      "trn_power_mean_w": 53.05,
+      "trn_power_max_w": 69.45,
+      "peak_vram_mb": 2669.0
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "params_m": 1543.7,
+      "load_s": 31.29,
+      "vram_alloc_mb": 5097.2,
+      "inf_64tok_s": 2.219,
+      "inf_tok_per_s": 28.8,
+      "inf_power_mean_w": 54.79,
+      "inf_power_max_w": 62.34,
+      "trn_5step_s": 1.368,
+      "trn_power_mean_w": 67.66,
+      "trn_power_max_w": 104.45,
+      "peak_vram_mb": 7440.8
+    }
+  }
+}

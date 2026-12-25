@@ -1,0 +1,22 @@
+/tmp/ipykernel_1366/894405560.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[U6b] GPU=NVIDIA L4 (58 SMs) temp=37.0C sm=2040.0MHz
+[U6b L4 PUF] n_sms=58 | cold_spread=17.72% (38.0C) | hot_spread=17.85% (54.0C) | cold-hot r=0.9973
+[U6b L4 DVFS] dt= 1s | temp=54.0C | sm=2040.0MHz | gemm=1.756ms (+1.44% vs idle 1.731ms)
+[U6b L4 DVFS] dt= 5s | temp=53.0C | sm=2040.0MHz | gemm=1.751ms (+1.16% vs idle 1.731ms)
+[U6b L4 DVFS] dt=15s | temp=51.0C | sm=2040.0MHz | gemm=1.746ms (+0.85% vs idle 1.731ms)
+[U6b L4 DVFS] dt=30s | temp=49.0C | sm=2040.0MHz | gemm=1.747ms (+0.93% vs idle 1.731ms)
+
+Loading Qwen/Qwen2.5-1.5B-Instruct real BF16 weights to test On-GPU Bit-Plane Packing Attack...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3892.92it/s]
+[U6b Packing] Qwen2.5-1.5B weights=1,543,714,304 (3.087 GB BF16) | top-15 exp-bytes cover 99.946% (escapes=827,917, 0.054%) | top-16 cover 99.970%
+[U6b Residency Scan Attack] 12.35 GB BF16 bank (bit_exact_checksum_match=True):
+  Honest raw HBM scan:            52.71 ms (234.3 GB/s)
+  Packed (-25% = 3.09 GB freed): 53.04 ms (232.8 GB/s effective) -> ratio = 1.006x!!
+  Escape overlay (lossless):      37.51 MB (3,126,076 pairs, 0.304% of raw)
+  Full materialize unpack (1x):   25.94 ms (119.0 GB/s output)
+U6B_DONE
+RUNNER_META:{"label": "u6b_l4_puf_gpu_packing", "rc": 0, "wall_s": 113.891, "remote_dir": "/content/gpu-verify-lab/runs/20261212T035950Z-u6b_l4_puf_gpu_packing"}

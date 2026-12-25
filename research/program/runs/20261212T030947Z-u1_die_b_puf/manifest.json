@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T030947Z-u1_die_b_puf",
+ "adopted": true,
+ "source": "../runs/20261212T030947Z-u1_die_b_puf",
+ "problem": null,
+ "label": "u1_die_b_puf",
+ "start": "2026-12-12T03:09:47Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "3c97e1ca229ff9bc9774b7f652e2438fa74a0394ff8600a7cb4248759a79e4ff",
+   "bytes": 93906
+  },
+  "stdout.log": {
+   "sha256": "5113761f17f8a7e192c3d3ba0f1fe35e2ada7264726774e6394dfc24a4b47f71",
+   "bytes": 481
+  }
+ }
+}

@@ -1,0 +1,28 @@
+/tmp/ipykernel_807/589650770.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[D4 Dynamic Batching + Prefix Cache + RTT Jitter Audit] GPU=NVIDIA L4
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<00:40,  8.23it/s]
+Loading weights:  17%|█▋        | 58/338 [00:00<00:00, 310.27it/s]
+Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 398.26it/s]
+Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 421.54it/s]
+Loading weights:  62%|██████▏   | 209/338 [00:00<00:00, 439.65it/s]
+Loading weights:  77%|███████▋  | 261/338 [00:00<00:00, 465.72it/s]
+Loading weights:  92%|█████████▏| 310/338 [00:00<00:00, 473.19it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 429.03it/s]
+[D4] Running 10s thermal warmup...
+[D4] Fast-kernel decode headroom: {'B1': {'eager_ms': 31.25, 'cudagraph_ms': 14.19, 'faster_pct': 54.6}, 'B2': {'eager_ms': 33.04, 'cudagraph_ms': 15.03, 'faster_pct': 54.5}, 'B4': {'eager_ms': 32.88, 'cudagraph_ms': 15.07, 'faster_pct': 54.2}, 'B8': {'eager_ms': 32.95, 'cudagraph_ms': 14.91, 'faster_pct': 54.8}, 'B12': {'eager_ms': 33.0, 'cudagraph_ms': 15.0, 'faster_pct': 54.6}}
+[D4] Running Active U5 Low-Duty Tripwire probes (4-way parallel 512-tok burst)...
+[D4 Passive] honest                : {'median_ttft_ms': 34.28, 'median_itl_ms': 32.36, 'p95_total_obs_ms': 361.27}
+[D4 Passive] adv_std_lora          : {'median_ttft_ms': 34.33, 'median_itl_ms': 32.42, 'p95_total_obs_ms': 361.5, 'naive_single_auc': 0.574, 'naive_pool10_auc': 0.687, 'roofline_itl_single_auc': 0.476, 'roofline_itl_pool10_auc': 0.349, 'roofline_comb_pool10_auc': 0.334, 'roofline_comb_pool20_auc': 0.251}
+[D4 Passive] adv_micro_lora        : {'median_ttft_ms': 34.11, 'median_itl_ms': 32.21, 'p95_total_obs_ms': 360.48, 'naive_single_auc': 0.495, 'naive_pool10_auc': 0.497, 'roofline_itl_single_auc': 0.484, 'roofline_itl_pool10_auc': 0.326, 'roofline_comb_pool10_auc': 0.321, 'roofline_comb_pool20_auc': 0.293}
+[D4 Passive] adv_fast_kernel_lora  : {'median_ttft_ms': 34.26, 'median_itl_ms': 15.14, 'p95_total_obs_ms': 215.67, 'naive_single_auc': 0.0, 'naive_pool10_auc': 0.0, 'roofline_itl_single_auc': 0.0, 'roofline_itl_pool10_auc': 0.0, 'roofline_comb_pool10_auc': 0.0, 'roofline_comb_pool20_auc': 0.0}
+[D4 Active U5] honest                : {'median_burst_ms': 176.92, 'p95_burst_ms': 208.97}
+[D4 Active U5] adv_std_lora          : {'median_burst_ms': 167.98, 'p95_burst_ms': 229.6, 'single_burst_auc': 0.302, 'pool5_burst_auc': 0.258}
+[D4 Active U5] adv_micro_lora        : {'median_burst_ms': 169.8, 'p95_burst_ms': 207.6, 'single_burst_auc': 0.334, 'pool5_burst_auc': 0.231}
+[D4 Active U5] adv_fast_kernel_lora  : {'median_burst_ms': 164.08, 'p95_burst_ms': 212.56, 'single_burst_auc': 0.306, 'pool5_burst_auc': 0.174}
+[D4 Active U5] adv_tripwire_pause    : {'median_burst_ms': 179.16, 'p95_burst_ms': 213.0, 'single_burst_auc': 0.531, 'pool5_burst_auc': 0.529}
+D4_DONE
+RUNNER_META:{"label": "w6_d4_dynamic_audit", "rc": 0, "wall_s": 142.202, "remote_dir": "/content/gpu-verify-lab/runs/20261212T155716Z-w6_d4_dynamic_audit"}

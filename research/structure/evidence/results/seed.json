@@ -1,0 +1,52 @@
+{
+ "sampled replies": [
+  {
+   "tokens": 17,
+   "bits": 33.0,
+   "tokens_until_1_in_a_million": 10,
+   "most_likely_first_token": 0.812
+  },
+  {
+   "tokens": 32,
+   "bits": 34.9,
+   "tokens_until_1_in_a_million": 20,
+   "most_likely_first_token": 0.51
+  },
+  {
+   "tokens": 32,
+   "bits": 129.7,
+   "tokens_until_1_in_a_million": 8,
+   "most_likely_first_token": 0.382
+  },
+  {
+   "tokens": 11,
+   "bits": 11.5,
+   "tokens_until_1_in_a_million": null,
+   "most_likely_first_token": 0.883
+  },
+  {
+   "tokens": 32,
+   "bits": 35.6,
+   "tokens_until_1_in_a_million": 7,
+   "most_likely_first_token": 0.612
+  },
+  {
+   "tokens": 32,
+   "bits": 13.9,
+   "tokens_until_1_in_a_million": null,
+   "most_likely_first_token": 0.92
+  },
+  {
+   "tokens": 32,
+   "bits": 54.3,
+   "tokens_until_1_in_a_million": 10,
+   "most_likely_first_token": 0.472
+  },
+  {
+   "tokens": 32,
+   "bits": 38.5,
+   "tokens_until_1_in_a_million": 18,
+   "most_likely_first_token": 0.878
+  }
+ ]
+}

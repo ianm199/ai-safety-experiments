@@ -1,0 +1,131 @@
+{
+  "4-bit weights in one matrix": {
+    "result": "layers.10.up_proj_w: wrong product",
+    "seconds": 0.07
+  },
+  "Berlin": {
+    "result": "token 0: logged 94409, model gives 59604",
+    "seconds": 0.15
+  },
+  "greedy": {
+    "result": "accepted",
+    "seconds": 0.14
+  },
+  "one bias changed by 0.00006": {
+    "result": "accepted",
+    "seconds": 0.12
+  },
+  "one bias changed by 1": {
+    "result": "layers.10.o_proj_w: wrong product",
+    "seconds": 0.05
+  },
+  "one norm weight changed by 1": {
+    "result": "layers.10.q_proj_w: wrong product",
+    "seconds": 0.04
+  },
+  "one weight changed": {
+    "result": "layers.10.up_proj_w: wrong product",
+    "seconds": 0.04
+  },
+  "recorded on the L4": {
+    "result": "accepted",
+    "seconds": 0.38
+  },
+  "sampled": {
+    "result": "accepted",
+    "seconds": 0.16
+  },
+  "small update to one matrix": {
+    "result": "layers.10.up_proj_w: wrong product",
+    "seconds": 0.04
+  },
+  "Berlin, with final scores edited to match": {
+    "result": "lm_head_w: wrong product",
+    "seconds": 0.11
+  },
+  "same lie, matrix check switched off (control)": {
+    "result": "accepted",
+    "seconds": 0.1
+  },
+  "scores rewritten in memory after the check": {
+    "result": "token 0: logged 94409, model gives 59604",
+    "seconds": 0.12
+  },
+  "sampled reply, last token forged at the length limit": {
+    "result": "token 11: logged 0, model gives 7904",
+    "seconds": 0.12
+  },
+  "sampled reply, middle token forged": {
+    "result": "embed: wrong product",
+    "seconds": 0.0
+  },
+  "seed changed": {
+    "result": "token 2: logged 11174, model gives 2162",
+    "seconds": 0.13
+  },
+  "temperature changed": {
+    "result": "token 3: logged 90512, model gives 88148",
+    "seconds": 0.13
+  },
+  "reply cut short": {
+    "result": "cut short",
+    "seconds": 0.0
+  },
+  "another model named": {
+    "result": "different model",
+    "seconds": 0.0
+  },
+  "token as 3.0": {
+    "result": "malformed entry",
+    "seconds": 0.0
+  },
+  "temperature NaN": {
+    "result": "malformed entry",
+    "seconds": 0.0
+  },
+  "temperature negative": {
+    "result": "malformed entry",
+    "seconds": 0.0
+  },
+  "limit as 8.0": {
+    "result": "malformed entry",
+    "seconds": 0.0
+  },
+  "prompt as list": {
+    "result": "malformed entry",
+    "seconds": 0.0
+  },
+  "product as a list": {
+    "result": "lm_head_w: malformed",
+    "seconds": 0.12
+  },
+  "proof for another request": {
+    "result": "embed: wrong product",
+    "seconds": 0.0
+  },
+  "all products zero": {
+    "result": "embed: wrong product",
+    "seconds": 0.0
+  },
+  "one product missing": {
+    "result": "wrong set of products",
+    "seconds": 0.0
+  },
+  "extra tensor": {
+    "result": "wrong set of products",
+    "seconds": 0.0
+  },
+  "wrong shape": {
+    "result": "lm_head_w: malformed",
+    "seconds": 0.12
+  },
+  "wrong number type": {
+    "result": "lm_head_w: malformed",
+    "seconds": 0.12
+  },
+  "one number off by one, in each product in turn": {
+    "caught": 198,
+    "tried": 198,
+    "seconds": 12.1
+  }
+}

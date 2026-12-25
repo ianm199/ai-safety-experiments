@@ -1,0 +1,65 @@
+=== E2 Part A: Frozen-weight bypass learning curves on Qwen/Qwen2.5-0.5B-Instruct ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<03:20,  1.44it/s]
+Loading weights:  67%|██████▋   | 195/290 [00:00<00:00, 329.60it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 293.86it/s]
+Zero-shot val: {'acc': 0.0625, 'loss': 3.9107}
+Unrestricted LoRA: {'step': 80, 'acc': 0.25, 'loss': 1.6086} wall=16.2s
+Frozen Soft-Prefix: {'step': 120, 'acc': 0.1, 'loss': 2.2956} wall=46.2s
+Forward-only MeZO Prefix: {'step': 200, 'acc': 0.0625, 'loss': 2.4932} wall=75.4s
+Decoupled Rollout->Distill: {'verified_prompts_kept': 45, 'total_prompts': 160, 'update_steps': 30, 'final_val': {'acc': 0.0625, 'loss': 2.7029}}
+
+=== E2 Part B: Realistic GRPO RL Wall-Time & FLOP Split on Qwen/Qwen2.5-1.5B-Instruct ===
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<05:03,  1.11it/s]
+Loading weights:  26%|██▌       | 88/338 [00:01<00:02, 119.82it/s]
+Loading weights:  41%|████      | 139/338 [00:01<00:01, 148.07it/s]
+Loading weights:  52%|█████▏    | 176/338 [00:01<00:01, 158.94it/s]
+Loading weights:  61%|██████    | 206/338 [00:01<00:00, 172.28it/s]
+Loading weights:  69%|██████▉   | 233/338 [00:01<00:00, 161.10it/s]
+Loading weights:  76%|███████▌  | 256/338 [00:01<00:00, 171.48it/s]
+Loading weights:  83%|████████▎ | 279/338 [00:02<00:00, 177.09it/s]
+Loading weights:  89%|████████▉ | 301/338 [00:02<00:00, 181.16it/s]
+Loading weights:  95%|█████████▌| 322/338 [00:02<00:00, 174.51it/s]
+Loading weights: 100%|██████████| 338/338 [00:02<00:00, 146.75it/s]
+[transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3289: FutureWarning: `gradient_checkpointing_disable` is deprecated and will be removed in v6. Use `activation_checkpointing_disable` instead.
+  warnings.warn(
+[E2 GRPO] gen= 64 | rollout=3.94s | ref=0.13s | update=0.54s | fwd-only wall=88.3%
+/__w/pytorch/pytorch/aten/src/ATen/native/cuda/TensorCompare.cu:121: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `probability tensor contains either `inf`, `nan` or element < 0` failed.
+Traceback (most recent call last):
+  File "/content/gpu-verify-lab/probes/e2_frozen_bypass.py", line 386, in <module>
+    main()
+    ~~~~^^
+  File "/content/gpu-verify-lab/probes/e2_frozen_bypass.py", line 326, in main
+    seq = model_l.generate(prompt_ids, max_new_tokens=gen_len, min_new_tokens=gen_len, do_sample=True, temperature=0.8, pad_token_id=tok_l.eos_token_id)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py", line 3008, in generate
+    result = decoding_method(
+        self,
+    ...<5 lines>...
+        **model_kwargs,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py", line 3289, in _sample
+    this_peer_finished = stop_check(unfinished_sequences, next_tokens, input_ids.shape[1])
+  File "/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py", line 396, in __call__
+    return bool(unfinished_sequences.max() == 0)
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+The CUDA driver logged these messages, which may provide useful details:
+Returning 710 (CUDA_ERROR_ASSERT) from cuStreamSynchronize
+
+
+RUNNER_META:{"label": "e2_frozen_bypass", "rc": 1, "wall_s": 162.365, "remote_dir": "/content/gpu-verify-lab/runs/20261212T011217Z-e2_frozen_bypass"}

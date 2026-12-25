@@ -1,0 +1,8 @@
+/tmp/ipykernel_530/3031294817.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[W4-1 End-to-End 2-Layer Wired GKR+LogUp Prover & Verifier] GPU=NVIDIA L4
+[W4-1 Wired 2-Layer] qwen7b_2layer_b4s512     | native= 36.23ms | prover= 54.14ms (1.49x) [lin= 26.1 att= 4.5 wire= 9.9 logup= 13.7] | V_transcript=0.40ms | V_weight_fold=4.40ms (0.12x)
+[W4-1 Wired 2-Layer] llama8b_2layer_b4s512    | native= 35.12ms | prover= 51.92ms (1.48x) [lin= 25.9 att= 4.6 wire= 8.3 logup= 13.2] | V_transcript=0.36ms | V_weight_fold=4.17ms (0.12x)
+[W4-1 Wired 2-Layer] llama70b_2layer_b4s512   | native=143.33ms | prover= 85.97ms (0.60x) [lin= 40.4 att= 5.9 wire=14.0 logup= 25.7] | V_transcript=0.38ms | V_weight_fold=16.05ms (0.11x)
+W4_1_DONE
+RUNNER_META:{"label": "w4_wired_2layer_L4", "rc": 0, "wall_s": 15.701, "remote_dir": "/content/gpu-verify-lab/runs/20261212T141921Z-w4_wired_2layer_L4"}

@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T011533Z-e2_frozen_bypass",
+ "adopted": true,
+ "source": "../runs/20261212T011533Z-e2_frozen_bypass",
+ "problem": null,
+ "label": "e2_frozen_bypass",
+ "start": "2026-12-12T01:15:33Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "33b2b11c5cff58cd2bd9da0b483b4965663adf60130c043ed2d7b64ed362daec",
+   "bytes": 3349
+  },
+  "stdout.log": {
+   "sha256": "40f94e86b34f68317c773a66f8329cb5aad5224f6c3f4b01fa773367c6e65e48",
+   "bytes": 2857
+  }
+ }
+}

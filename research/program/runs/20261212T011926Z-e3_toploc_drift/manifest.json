@@ -1,0 +1,18 @@
+{
+ "rk": 1,
+ "id": "20261212T011926Z-e3_toploc_drift",
+ "adopted": true,
+ "source": "../runs/20261212T011926Z-e3_toploc_drift",
+ "problem": null,
+ "label": "e3_toploc_drift",
+ "start": "2026-12-12T01:19:26Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "stdout.log": {
+   "sha256": "eaf8551416eef4697def4b3b7d60cea9b5d4d1e56d674e14adc423fe148cdf69",
+   "bytes": 5042
+  }
+ }
+}

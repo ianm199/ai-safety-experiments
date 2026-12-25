@@ -1,0 +1,18 @@
+{
+ "rk": 1,
+ "id": "20261212T155334Z-w6_d1_full_model",
+ "adopted": true,
+ "source": "../runs/20261212T155334Z-w6_d1_full_model",
+ "problem": null,
+ "label": "w6_d1_full_model",
+ "start": "2026-12-12T15:53:34Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "stdout.log": {
+   "sha256": "e9f0ff3153a653cc83660ef6b549fdc95bcdf3f69bc8114228098422e3f881e8",
+   "bytes": 6119
+  }
+ }
+}

@@ -1,0 +1,31 @@
+/tmp/ipykernel_567/3392166512.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[Bucket 1 Production-Real Proof-of-Inference End-to-End Suite] GPU=NVIDIA L4
+
+==================== [B1 E2E] Qwen/Qwen2.5-1.5B-Instruct ====================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 15/338 [00:00<00:02, 148.14it/s]
+Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 341.26it/s]
+Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 391.24it/s]
+Loading weights:  49%|████▉     | 165/338 [00:00<00:00, 448.01it/s]
+Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 460.68it/s]
+Loading weights:  80%|███████▉  | 269/338 [00:00<00:00, 464.49it/s]
+Loading weights:  96%|█████████▌| 324/338 [00:00<00:00, 491.26it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 449.08it/s]
+[B1] Loaded exact-INT8 Qwen/Qwen2.5-1.5B-Instruct | digest=144e56699ce5b653...
+[B1 Honest Serve] req=req-bfe1f611f98c | decode=6518.0ms (4.9 tok/s) | text=' Verifying public-weight LLM inference is cheaper than zero-knowledge ML because it does not require the generation and '
+[B1 Post-Hoc Prove] prefill_replay=232.63ms | crypto=1534.62ms | total_prove=1799.8ms | proof=254.11 KB
+Traceback (most recent call last):
+  File "/content/gpu-verify-lab/poi/test_b1_end_to_end.py", line 232, in <module>
+    main()
+    ~~~~^^
+  File "/content/gpu-verify-lab/poi/test_b1_end_to_end.py", line 222, in main
+    "qwen1.5b": run_suite("Qwen/Qwen2.5-1.5B-Instruct", run_subprocess_cli=True, max_tokens=32),
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/gpu-verify-lab/poi/test_b1_end_to_end.py", line 86, in run_suite
+    assert honest_verdict["accepted"], f"Honest proof FAILED verification: {honest_verdict}"
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Honest proof FAILED verification: {'accepted': False, 'failed_check': 'L0:attn_qk: round 0 sum mismatch (1988790352658205589 != 1708100889993661245)', 'failed_layer': 0}
+RUNNER_META:{"label": "b1_234_end_to_end", "rc": 1, "wall_s": 31.113, "remote_dir": "/content/gpu-verify-lab/runs/20261212T190729Z-b1_234_end_to_end"}

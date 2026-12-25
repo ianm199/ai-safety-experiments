@@ -1,0 +1,156 @@
+{
+  "part_a_learning_bypasses": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "params_m": 494.0,
+    "zero_shot": {
+      "acc": 0.0625,
+      "loss": 3.9107
+    },
+    "unrestricted_lora": {
+      "trainable_params": 1081344,
+      "steps": 80,
+      "wall_s": 16.1,
+      "approx_tflops": 60.707,
+      "final_val": {
+        "step": 80,
+        "acc": 0.2375,
+        "loss": 1.6922
+      },
+      "curve": [
+        {
+          "step": 20,
+          "acc": 0.0625,
+          "loss": 2.31
+        },
+        {
+          "step": 40,
+          "acc": 0.0625,
+          "loss": 2.3513
+        },
+        {
+          "step": 80,
+          "acc": 0.2375,
+          "loss": 1.6922
+        }
+      ]
+    },
+    "frozen_soft_prefix": {
+      "n_prefix_tokens": 16,
+      "trainable_params": 14336,
+      "steps": 120,
+      "wall_s": 46.03,
+      "approx_tflops": 182.12,
+      "final_val": {
+        "step": 120,
+        "acc": 0.1,
+        "loss": 2.2956
+      },
+      "curve": [
+        {
+          "step": 40,
+          "acc": 0.0625,
+          "loss": 2.3296
+        },
+        {
+          "step": 80,
+          "acc": 0.1,
+          "loss": 2.2965
+        },
+        {
+          "step": 120,
+          "acc": 0.1,
+          "loss": 2.2956
+        }
+      ]
+    },
+    "forward_only_mezo_prefix": {
+      "n_prefix_tokens": 16,
+      "trainable_params": 14336,
+      "steps": 200,
+      "backward_calls": 0,
+      "wall_s": 75.44,
+      "approx_tflops": 202.356,
+      "final_val": {
+        "step": 200,
+        "acc": 0.0625,
+        "loss": 2.4932
+      },
+      "curve": [
+        {
+          "step": 50,
+          "acc": 0.0625,
+          "loss": 2.5347
+        },
+        {
+          "step": 100,
+          "acc": 0.0625,
+          "loss": 2.5069
+        },
+        {
+          "step": 200,
+          "acc": 0.0625,
+          "loss": 2.4932
+        }
+      ]
+    },
+    "decoupled_rollout_distill": {
+      "verified_prompts_kept": 45,
+      "total_prompts": 160,
+      "update_steps": 30,
+      "final_val": {
+        "acc": 0.0625,
+        "loss": 2.7029
+      }
+    }
+  },
+  "part_b_grpo_compute_split": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "params_m": 1543.7,
+    "splits": {
+      "gen_64": {
+        "G": 8,
+        "prompt_len": 16,
+        "gen_len": 64,
+        "rollout_s": 3.537,
+        "ref_fwd_s": 0.151,
+        "backward_update_s": 0.601,
+        "total_s": 4.289,
+        "forward_only_wall_pct": 86.0,
+        "update_wall_pct": 14.0
+      },
+      "gen_128": {
+        "G": 8,
+        "prompt_len": 16,
+        "gen_len": 128,
+        "rollout_s": 7.471,
+        "ref_fwd_s": 0.293,
+        "backward_update_s": 0.851,
+        "total_s": 8.616,
+        "forward_only_wall_pct": 90.1,
+        "update_wall_pct": 9.9
+      },
+      "gen_256": {
+        "G": 8,
+        "prompt_len": 16,
+        "gen_len": 256,
+        "rollout_s": 14.401,
+        "ref_fwd_s": 0.529,
+        "backward_update_s": 1.661,
+        "total_s": 16.59,
+        "forward_only_wall_pct": 90.0,
+        "update_wall_pct": 10.0
+      },
+      "gen_512": {
+        "G": 8,
+        "prompt_len": 16,
+        "gen_len": 512,
+        "rollout_s": 29.366,
+        "ref_fwd_s": 1.007,
+        "backward_update_s": 2.989,
+        "total_s": 33.363,
+        "forward_only_wall_pct": 91.0,
+        "update_wall_pct": 9.0
+      }
+    }
+  }
+}

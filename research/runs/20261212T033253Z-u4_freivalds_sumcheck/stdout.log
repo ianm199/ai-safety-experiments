@@ -1,0 +1,100 @@
+=== U4 Part A: Temporal-Batch Freivalds on Qwen/Qwen2.5-1.5B-Instruct Decode ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 15/338 [00:00<00:02, 146.92it/s]
+Loading weights:  18%|█▊        | 62/338 [00:00<00:00, 311.80it/s]
+Loading weights:  35%|███▍      | 117/338 [00:00<00:00, 414.49it/s]
+Loading weights:  50%|█████     | 169/338 [00:00<00:00, 454.71it/s]
+Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 463.16it/s]
+Loading weights:  79%|███████▉  | 268/338 [00:00<00:00, 462.72it/s]
+Loading weights:  94%|█████████▍| 317/338 [00:00<00:00, 462.26it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 444.51it/s]
+Hooking 196 projections (dtype=torch.bfloat16)
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[U4 TB-Freivalds] T16_all_100pct     | native=  510.3ms ->   970.8ms (+90.23%) | W-read= 12.6ms (2.47%) | err_med=0.003686
+[U4 TB-Freivalds] T16_sample_10pct   | native=  510.3ms ->   568.7ms (+11.43%) | W-read=  1.4ms (0.27%) | err_med=0.004036
+[U4 TB-Freivalds] T64_all_100pct     | native= 2061.7ms ->  3844.0ms (+86.44%) | W-read= 12.6ms (0.61%) | err_med=0.004570
+[U4 TB-Freivalds] T64_sample_10pct   | native= 2061.7ms ->  2299.6ms (+11.54%) | W-read=  1.4ms (0.07%) | err_med=0.004293
+[U4 TB-Freivalds] T128_all_100pct    | native= 4201.7ms ->  7663.3ms (+82.39%) | W-read= 12.6ms (0.30%) | err_med=0.003598
+[U4 TB-Freivalds] T128_sample_10pct  | native= 4201.7ms ->  4559.5ms ( +8.52%) | W-read=  1.4ms (0.03%) | err_med=0.003909
+
+=== U4 Part A2: Temporal-Batch Freivalds vs Stealth 1..10-Step Covert LoRA ===
+[U4 Stealth Check] Honest step=0 | med=0.004287 | max=0.005920
+[U4 Stealth Check] LoRA step= 1 | med=0.004561 (SNR=  1.06x) | max=0.007396 (SNR=  1.25x)
+[U4 Stealth Check] LoRA step= 2 | med=0.003927 (SNR=  0.92x) | max=0.004722 (SNR=  0.80x)
+[U4 Stealth Check] LoRA step= 5 | med=0.004393 (SNR=  1.02x) | max=0.005929 (SNR=  1.00x)
+[U4 Stealth Check] LoRA step=10 | med=0.004284 (SNR=  1.00x) | max=0.005526 (SNR=  0.93x)
+
+=== U4 Part B: Small-Field GPU Matrix-Mult Sumcheck Prover (Mersenne p = 2^61 - 1) ===
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/cupy/cuda/compiler.py", line 786, in compile
+    nvrtc.compileProgram(self.ptr, options)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "cupy_backends/cuda/libs/nvrtc.pyx", line 125, in cupy_backends.cuda.libs.nvrtc.compileProgram
+  File "cupy_backends/cuda/libs/nvrtc.pyx", line 138, in cupy_backends.cuda.libs.nvrtc.compileProgram
+  File "cupy_backends/cuda/libs/nvrtc.pyx", line 53, in cupy_backends.cuda.libs.nvrtc.check_status
+cupy_backends.cuda.libs.nvrtc.NVRTCError: NVRTC_ERROR_COMPILATION (6)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/content/gpu-verify-lab/probes/u4_temporal_freivalds_sumcheck.py", line 465, in <module>
+    main()
+    ~~~~^^
+  File "/content/gpu-verify-lab/probes/u4_temporal_freivalds_sumcheck.py", line 456, in main
+    "part_b_gpu_sumcheck": part_b_gpu_sumcheck(),
+                           ~~~~~~~~~~~~~~~~~~~^^
+  File "/content/gpu-verify-lab/probes/u4_temporal_freivalds_sumcheck.py", line 355, in part_b_gpu_sumcheck
+    k_fold_rows = mod.get_function("fold_rows_m61")
+  File "cupy/_core/raw.pyx", line 498, in cupy._core.raw.RawModule.get_function
+  File "cupy/_core/raw.pyx", line 108, in cupy._core.raw.RawKernel.kernel.__get__
+  File "cupy/_core/raw.pyx", line 125, in cupy._core.raw.RawKernel._kernel
+  File "cupy/_util.pyx", line 68, in cupy._util.memoize.decorator.ret
+  File "cupy/_core/raw.pyx", line 549, in cupy._core.raw._get_raw_module
+  File "cupy/_core/core.pyx", line 2534, in cupy._core.core.compile_with_cache
+  File "cupy/_core/core.pyx", line 2552, in cupy._core.core.compile_with_cache
+  File "/usr/local/lib/python3.13/dist-packages/cupy/cuda/compiler.py", line 566, in _compile_module_with_cache
+    return _compile_with_cache_cuda(
+        source, options, arch, cache_dir, extra_source, backend,
+        enable_cooperative_groups, name_expressions, log_stream,
+        cache_in_memory, jitify, to_ltoir)
+  File "/usr/local/lib/python3.13/dist-packages/cupy/cuda/compiler.py", line 660, in _compile_with_cache_cuda
+    ptx, mapping = _compile_using_nvrtc_no_warning(
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        source, options, arch, cu_name, name_expressions,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        log_stream, cache_in_memory, jitify, 'lto' if to_ltoir else None)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/cupy/cuda/compiler.py", line 391, in _compile_using_nvrtc_no_warning
+    return _compile(source, options, cu_path, name_expressions,
+                    log_stream, jitify, method)
+  File "/usr/local/lib/python3.13/dist-packages/cupy/cuda/compiler.py", line 373, in _compile
+    compiled_obj, mapping = prog.compile(options, log_stream)
+                            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/cupy/cuda/compiler.py", line 805, in compile
+    raise CompileException(log, self.src, self.name, options,
+                           'nvrtc' if not runtime.is_hip else 'hiprtc')
+cupy.cuda.compiler.CompileException: /tmp/tmpw5q8k_rj/7de6f865234aeac069484d54fb26091bc65c7973.cubin.cu(4): error: 128-bit integer type is only supported in Linux with the "--device-int128" flag in NVRTC
+      unsigned __int128 prod = (unsigned __int128)a * (unsigned __int128)b;
+      ^
+
+/tmp/tmpw5q8k_rj/7de6f865234aeac069484d54fb26091bc65c7973.cubin.cu(4): error: 128-bit integer type is only supported in Linux with the "--device-int128" flag in NVRTC
+      unsigned __int128 prod = (unsigned __int128)a * (unsigned __int128)b;
+                                ^
+
+/tmp/tmpw5q8k_rj/7de6f865234aeac069484d54fb26091bc65c7973.cubin.cu(4): error: 128-bit integer type is only supported in Linux with the "--device-int128" flag in NVRTC
+      unsigned __int128 prod = (unsigned __int128)a * (unsigned __int128)b;
+                                                       ^
+
+/tmp/tmpw5q8k_rj/7de6f865234aeac069484d54fb26091bc65c7973.cubin.cu(66): warning #177-D: variable "P" was declared but never referenced
+      const unsigned long long P = (1ULL << 61) - 1ULL;
+                               ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+3 errors detected in the compilation of "/tmp/tmpw5q8k_rj/7de6f865234aeac069484d54fb26091bc65c7973.cubin.cu".
+
+RUNNER_META:{"label": "u4_freivalds_sumcheck", "rc": 1, "wall_s": 131.15, "remote_dir": "/content/gpu-verify-lab/runs/20261212T033253Z-u4_freivalds_sumcheck"}

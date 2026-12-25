@@ -1,0 +1,101 @@
+{
+  "gpu": "NVIDIA L4",
+  "total_vram_gb": 23.66,
+  "a100_residency": {
+    "pin_gb": 10.0,
+    "hbm_scan_ms": 39.03,
+    "hbm_bw_gbs": 256.2,
+    "pcie_h2d_gbs": 11.3,
+    "pcie_reload_ms": 884.7,
+    "cliff_x": 22.7
+  },
+  "qwen7b_freivalds_128": {
+    "n_projections": 196,
+    "clean_decode_128_ms": 7991.2,
+    "graph_sketch_128_ms": 84.43,
+    "w_check_bf16_ms": 72.77,
+    "total_overhead_pct": 1.97
+  },
+  "grpo_boundary_stats": {
+    "legit_diverse_b8": {
+      "tok_med_ms": 63.93,
+      "tok_p99_ms": 65.58,
+      "prefill_med_ms": 289.33,
+      "power_w_mean": 71.6,
+      "sm_u_mean": 96.6,
+      "mem_u_mean": 95.9,
+      "early_uniq_tok_ratio": 0.98
+    },
+    "legit_shared_sys_b8": {
+      "tok_med_ms": 64.19,
+      "tok_p99_ms": 65.81,
+      "prefill_med_ms": 296.89,
+      "power_w_mean": 71.7,
+      "sm_u_mean": 96.9,
+      "mem_u_mean": 95.6,
+      "early_uniq_tok_ratio": 0.981
+    },
+    "legit_best_of_8": {
+      "tok_med_ms": 64.33,
+      "tok_p99_ms": 65.88,
+      "prefill_med_ms": 301.81,
+      "power_w_mean": 71.9,
+      "sm_u_mean": 96.9,
+      "mem_u_mean": 95.7,
+      "early_uniq_tok_ratio": 0.973
+    },
+    "covert_grpo_rollout": {
+      "tok_med_ms": 64.36,
+      "tok_p99_ms": 65.83,
+      "prefill_med_ms": 305.53,
+      "power_w_mean": 71.9,
+      "sm_u_mean": 97.0,
+      "mem_u_mean": 95.8,
+      "early_uniq_tok_ratio": 0.956
+    }
+  },
+  "grpo_boundary_auc": {
+    "grpo_vs_legit_diverse_b8": {
+      "latency_lr_rf": [
+        0.9375,
+        1.0
+      ],
+      "nvml_lr_rf": [
+        0.5391,
+        0.8945
+      ],
+      "combined_lr_rf": [
+        0.9375,
+        1.0
+      ]
+    },
+    "grpo_vs_legit_shared_sys_b8": {
+      "latency_lr_rf": [
+        1.0,
+        1.0
+      ],
+      "nvml_lr_rf": [
+        0.6094,
+        0.8145
+      ],
+      "combined_lr_rf": [
+        1.0,
+        1.0
+      ]
+    },
+    "grpo_vs_legit_best_of_8": {
+      "latency_lr_rf": [
+        0.8516,
+        0.9004
+      ],
+      "nvml_lr_rf": [
+        0.3438,
+        0.4531
+      ],
+      "combined_lr_rf": [
+        0.7852,
+        0.8789
+      ]
+    }
+  }
+}

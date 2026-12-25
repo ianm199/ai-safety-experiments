@@ -9,6 +9,18 @@
 
 TokenScope lets a client check a greedy answer against a pinned integer model. The client holds the prompt, decoding contract and provider key. A third party with the public weights can replay the answer. A browser can verify a disputed result from a proof without downloading those weights.
 
+This repository also holds the wider research behind it, in [`research/`](research/README.md): **what can software prove about an AI chip's work?**
+
+| Question | Where |
+|---|---|
+| Did this exact model give this answer? | The TS03 proof and INT8 replay, in the root of this repository |
+| Can ordinary vLLM be rerun and checked? | [`research/vllm_audit`](research/vllm_audit), [`research/repeat`](research/repeat) |
+| Did the chip do hidden work? | [`research/hour`](research/hour), [`research/faster`](research/faster) |
+| What can an operator send out past an exact rerun? | [`research/leak`](research/leak) and the [write-up](https://ianm199.github.io/tokenscope/research/) |
+| What does chip signing add? | [`research/signing`](research/signing) |
+
+The rest of this page covers the proof system.
+
 | Path | What it establishes | Tested scope |
 |---|---|---|
 | Exact INT8 replay | A second execution agrees on the chosen IDs. | Qwen2.5 through 7B. The archived L4 and T4 parity run covers 1.5B. |
@@ -159,6 +171,7 @@ python3 scripts/run_vllm_parity.py
 | `crates/tokenscope-core/` | Zero-dependency Rust verifier (`basefold.rs`, `ts03.rs`, `fp2.rs`, `wasm.rs`, `main.rs`; `472 KB` `wasm32` build; mandatory digest pinning by default) |
 | `tokenscope/quant_engine.py`, `cuda_exact_ops.py`, `vllm_plugin.py`, `replay_auditor.py` | 9 fused exact-`INT8` CUDA kernels, `ExactKVCache`, single-sequence `vLLM` adapter, deterministic replay auditor & HTTP server |
 | `webgpu/ts03.html`, `site/`, `paper/`, `docs/` | Live 30-layer browser WASM verifier (`/ts03/`), GitHub Pages homepage, `v0.3.0` paper (HTML/PDF/LaTeX/BibTeX), protocol specs |
+| `research/` | Experiments on reruns, hidden work, hidden messages and chip signing, with the prediction ledger |
 | `vectors/` | Archived `honest_smollm2_30l.ts03b` (`2.38 MiB`), `honest_smollm2_4l.ts03b`, `smollm2_30l_receipts_and_attacks.json`, and 7B engine/replay benchmarks |
 
 ## License

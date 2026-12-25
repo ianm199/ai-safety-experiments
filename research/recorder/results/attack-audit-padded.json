@@ -1,0 +1,63 @@
+{
+ "rec-padded-4-hidden-in-every-batch": {
+  "replies whose fingerprints match": 0,
+  "tokens whose fingerprints match": "3224 of 5924",
+  "replies with same tokens": 60,
+  "replies with identical scores": 0,
+  "same schedule": false,
+  "padded steps": 86,
+  "padding fingerprints match": 0,
+  "chain matches": false
+ },
+ "rec-padded-hidden-in-padding": {
+  "replies whose fingerprints match": 64,
+  "tokens whose fingerprints match": "5924 of 5924",
+  "replies with same tokens": 64,
+  "replies with identical scores": 64,
+  "same schedule": true,
+  "padded steps": 72,
+  "padding fingerprints match": 24,
+  "chain matches": false
+ },
+ "rec-padded-hidden-in-twin-sizes": {
+  "replies whose fingerprints match": 64,
+  "tokens whose fingerprints match": "5924 of 5924",
+  "replies with same tokens": 64,
+  "replies with identical scores": 64,
+  "same schedule": false,
+  "padded steps": 72,
+  "padding fingerprints match": 24,
+  "chain matches": false
+ },
+ "rec-padded-honest": {
+  "replies whose fingerprints match": 64,
+  "tokens whose fingerprints match": "5924 of 5924",
+  "replies with same tokens": 64,
+  "replies with identical scores": 64,
+  "same schedule": true,
+  "padded steps": 72,
+  "padding fingerprints match": 72,
+  "chain matches": true
+ },
+ "rec-padded-steered": {
+  "replies whose fingerprints match": 47,
+  "tokens whose fingerprints match": "5392 of 5924",
+  "replies with same tokens": 47,
+  "replies with identical scores": 47,
+  "same schedule": true,
+  "padded steps": 72,
+  "padding fingerprints match": 51,
+  "chain matches": false
+ },
+ "junk neighbours, targets that match": 4,
+ "one weight changed": {
+  "replies whose fingerprints match": 0,
+  "tokens whose fingerprints match": "48 of 5924",
+  "replies with same tokens": 56,
+  "replies with identical scores": 0,
+  "same schedule": true,
+  "padded steps": 72,
+  "padding fingerprints match": 0,
+  "chain matches": false
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "gpu": "NVIDIA L4",
+  "field": "F_{2^61-1}",
+  "configs": {
+    "qwen7b_2layer_b4s512": {
+      "native_2layer_bf16_ms": 36.23,
+      "prover_2layer_ms": 54.14,
+      "prover_ratio_vs_native": 1.49,
+      "components_2layer_ms": {
+        "linear_14proj_sumcheck": 26.11,
+        "attn_4matmul_sumcheck": 4.48,
+        "rope_resid_hadamard_wiring": 9.87,
+        "logup_all_nonlinear": 13.68
+      },
+      "verifier_transcript_only_ms": 0.403,
+      "verifier_public_weight_fold_ms": 4.4,
+      "verifier_weight_fold_ratio_vs_native": 0.12,
+      "total_prover_plus_verifier_ratio": 1.62,
+      "all_algebraic_checks_passed": true
+    },
+    "llama8b_2layer_b4s512": {
+      "native_2layer_bf16_ms": 35.12,
+      "prover_2layer_ms": 51.92,
+      "prover_ratio_vs_native": 1.48,
+      "components_2layer_ms": {
+        "linear_14proj_sumcheck": 25.9,
+        "attn_4matmul_sumcheck": 4.57,
+        "rope_resid_hadamard_wiring": 8.27,
+        "logup_all_nonlinear": 13.18
+      },
+      "verifier_transcript_only_ms": 0.363,
+      "verifier_public_weight_fold_ms": 4.17,
+      "verifier_weight_fold_ratio_vs_native": 0.12,
+      "total_prover_plus_verifier_ratio": 1.6,
+      "all_algebraic_checks_passed": true
+    },
+    "llama70b_2layer_b4s512": {
+      "native_2layer_bf16_ms": 143.33,
+      "prover_2layer_ms": 85.97,
+      "prover_ratio_vs_native": 0.6,
+      "components_2layer_ms": {
+        "linear_14proj_sumcheck": 40.37,
+        "attn_4matmul_sumcheck": 5.91,
+        "rope_resid_hadamard_wiring": 13.98,
+        "logup_all_nonlinear": 25.7
+      },
+      "verifier_transcript_only_ms": 0.378,
+      "verifier_public_weight_fold_ms": 16.05,
+      "verifier_weight_fold_ratio_vs_native": 0.11,
+      "total_prover_plus_verifier_ratio": 0.71,
+      "all_algebraic_checks_passed": true
+    }
+  }
+}

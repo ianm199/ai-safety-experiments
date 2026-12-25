@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T044853Z-w3_7b_l4_grpo",
+ "adopted": true,
+ "source": "../runs/20261212T044853Z-w3_7b_l4_grpo",
+ "problem": null,
+ "label": "w3_7b_l4_grpo",
+ "start": "2026-12-12T04:48:53Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "703ec8fcf03d6f5604deb89753297e3739ab7b17b4f0e434b2418391c2996367",
+   "bytes": 2095
+  },
+  "stdout.log": {
+   "sha256": "9da7565748999abeb0fbf92635d5f209d39dc55e44e9092d0d675cafc37d8d77",
+   "bytes": 416598
+  }
+ }
+}

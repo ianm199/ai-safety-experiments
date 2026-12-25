@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave 3 Empirical Report — Frontier Scale, Full-Layer Prover &amp; Silicon-Twin Law</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #1b1e23; --muted: #5e646e; --line: #dfdcd4; --card: #ffffff;
+  --subtle: #f4f2ec; --sel: #eef3f4; --code-bg: #efede7;
+  --accent: #0b7f78; --accent-soft: #e0f2f0;
+  --good: #1d754e; --good-bg: #dff2e8;
+  --warn: #946209; --warn-bg: #f8eed1;
+  --bad: #b52e24; --bad-bg: #fae1de;
+  --blue: #2563eb; --blue-bg: #e6effd;
+  --bar-a: #0b7f78; --bar-b: #d97706; --bar-c: #b52e24; --bar-d: #2563eb; --bar-e: #7c3aed; --bar-muted: #8a8f98;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --bg: #131518; --fg: #e7e6e1; --muted: #989ea8; --line: #2a2e35; --card: #1a1d22;
+    --subtle: #20242a; --sel: #20292b; --code-bg: #232830;
+    --accent: #4fd1c5; --accent-soft: #133836;
+    --good: #6ed1a0; --good-bg: #153325;
+    --warn: #e5be62; --warn-bg: #362c11;
+    --bad: #f28b82; --bad-bg: #3f1d1b;
+    --blue: #6aa2ff; --blue-bg: #192942;
+    --bar-a: #4fd1c5; --bar-b: #e5be62; --bar-c: #f28b82; --bar-d: #6aa2ff; --bar-e: #a78bfa; --bar-muted: #7c828d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], html.dark {
+  --bg: #131518; --fg: #e7e6e1; --muted: #989ea8; --line: #2a2e35; --card: #1a1d22;
+  --subtle: #20242a; --sel: #20292b; --code-bg: #232830;
+  --accent: #4fd1c5; --accent-soft: #133836;
+  --good: #6ed1a0; --good-bg: #153325;
+  --warn: #e5be62; --warn-bg: #362c11;
+  --bad: #f28b82; --bad-bg: #3f1d1b;
+  --blue: #6aa2ff; --blue-bg: #192942;
+  --bar-a: #4fd1c5; --bar-b: #e5be62; --bar-c: #f28b82; --bar-d: #6aa2ff; --bar-e: #a78bfa; --bar-muted: #7c828d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14.5px/1.55 var(--body); }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 38px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(1.7rem, 3.4vw, 2.25rem); }
+h2 { font-size: 1.28rem; }
+h3 { font-size: 1.02rem; }
+p { margin: 0; max-width: 68ch; }
+ul { margin: 0; padding-left: 18px; max-width: 68ch; display: flex; flex-direction: column; gap: 5px; }
+.meta { color: var(--muted); font: 12px var(--mono); }
+.lead { font-size: 1.04rem; max-width: 74ch; color: var(--fg); }
+.claim { font-weight: 600; font-size: 14.5px; max-width: 74ch; }
+code { font: 0.84em var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 13px; overflow-x: auto; }
+.subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 840px) { .subgrid { grid-template-columns: 1fr; } }
+
+/* Pills & badges */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill-btn { font: 500 12px var(--mono); color: var(--fg); background: var(--subtle); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.pill-btn[aria-pressed="true"] { background: var(--accent); color: #0f171c; border-color: var(--accent); font-weight: 600; }
+.pill { display: inline-block; font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+.pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); }
+.pill.good { background: var(--good-bg); color: var(--good); }
+.pill.blue { background: var(--blue-bg); color: var(--blue); }
+.pill.neu { background: var(--subtle); color: var(--muted); border: 1px solid var(--line); }
+
+/* KPI cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.card .k { font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.card .k.good { color: var(--good); } .card .k.warn { color: var(--warn); } .card .k.bad { color: var(--bad); } .card .k.blue { color: var(--blue); }
+.card .big { font: 600 27px/1.15 var(--display); font-variant-numeric: tabular-nums; margin: 2px 0; }
+.card .sub { color: var(--muted); font-size: 12.8px; line-height: 1.45; }
+
+/* V4 / S5 matrix */
+.mtx { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.mtx th, .mtx td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.mtx th { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.mtx tr:last-child td { border-bottom: 0; }
+.mtx tr.dim { opacity: 0.25; }
+.mtx tr.hi { background: var(--accent-soft); }
+.trace-drawer { border-top: 2px solid var(--accent); padding-top: 10px; font: 12.5px/1.5 var(--mono); color: var(--fg); }
+
+/* S1 linear step strip */
+.step-strip { display: flex; align-items: stretch; gap: 8px; min-width: 680px; }
+.step-card { flex: 1; background: var(--subtle); border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 5px; }
+.step-card.bad { background: var(--bad-bg); border-color: var(--bad); }
+.step-card.warn { background: var(--warn-bg); border-color: var(--warn); }
+.step-card.good { background: var(--good-bg); border-color: var(--good); }
+.step-num { font: 600 11px var(--mono); color: var(--muted); }
+.step-card strong { font-size: 13.2px; line-height: 1.28; }
+.step-card span { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.step-arrow { display: flex; align-items: center; font: 600 16px var(--mono); color: var(--muted); user-select: none; }
+.step-takeaway { font-size: 13px; padding: 10px 12px; border-radius: 7px; background: var(--subtle); border-left: 3px solid var(--accent); }
+
+/* V7 blueprint diff */
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-width: 640px; }
+.diff-col { display: flex; flex-direction: column; gap: 8px; }
+.diff-col-head { font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+.diff-item { border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--subtle); }
+.diff-item.cut { background: var(--bad-bg); border-color: var(--bad); border-style: dashed; }
+.diff-item.keep { background: var(--good-bg); border-color: var(--good); }
+.diff-item strong { display: block; font-size: 13px; }
+.diff-item span { font-size: 12px; color: var(--muted); }
+
+/* Horizontal bar charts */
+.chart { display: flex; flex-direction: column; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 146px 1fr 122px; gap: 10px; align-items: center; font: 12px var(--mono); font-variant-numeric: tabular-nums; }
+.bar-track { background: var(--subtle); border-radius: 4px; height: 14px; overflow: hidden; display: flex; }
+.bar-fill { display: block; height: 100%; min-width: 2px; }
+.bar-num { text-align: right; color: var(--fg); white-space: nowrap; }
+.bar-lbl { color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font: 11.5px var(--mono); color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* Correlation heatmap */
+table.heat { border-collapse: collapse; width: 100%; font: 12px var(--mono); font-variant-numeric: tabular-nums; }
+table.heat th, table.heat td { padding: 6px 7px; text-align: center; border: 1px solid var(--line); }
+table.heat th { background: var(--subtle); color: var(--muted); font-weight: 600; }
+td.self { background: var(--blue-bg); color: var(--blue); font-weight: 600; }
+td.twin { background: var(--bad-bg); color: var(--bad); font-weight: 700; }
+td.sep { background: var(--good-bg); color: var(--good); }
+td.mid { background: var(--subtle); color: var(--muted); }
+
+/* Explorer */
+.ex { display: grid; grid-template-columns: 310px 1fr; gap: 12px; align-items: start; }
+@media (max-width: 780px) { .ex { grid-template-columns: 1fr; } }
+.ex-list { background: var(--card); border: 1px solid var(--line); border-radius: 8px; max-height: 500px; overflow: auto; }
+.ex-list button { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 12px; cursor: pointer; color: var(--fg); font: 13.5px/1.35 var(--body); }
+.ex-list button:last-child { border-bottom: 0; }
+.ex-list button[aria-current="true"] { background: var(--sel); box-shadow: inset 3px 0 0 var(--accent); }
+.ex-list small { color: var(--muted); font: 11.5px var(--mono); grid-column: 1 / -1; }
+.ex-detail { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; min-width: 0; }
+.ex-detail dl { margin: 12px 0 0; display: grid; grid-template-columns: 118px 1fr; gap: 8px 12px; font-size: 13.5px; }
+.ex-detail dt { color: var(--muted); font: 600 11px var(--mono); text-transform: uppercase; padding-top: 2px; }
+.ex-detail dd { margin: 0; min-width: 0; }
+
+/* Tables & details */
+.scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; min-width: 540px; font-size: 13px; background: var(--card); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+table.data th, table.data td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+table.data th { font: 600 11px var(--mono); text-transform: uppercase; color: var(--muted); }
+table.data tr:last-child td { border-bottom: 0; }
+td.g { background: var(--good-bg); color: var(--good); font-weight: 600; }
+td.m { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+td.b { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 11px 15px; }
+summary { cursor: pointer; font-weight: 500; }
+details p { margin-top: 8px; color: var(--muted); font-size: 13.8px; }
+</style>
+</head>
+<body>
+<main>
+
+<header style="display:flex;flex-direction:column;gap:12px;">
+  <p class="meta">2026-12-12 · personal/gpu-verify-lab (Wave 3) · 7× NVIDIA L4 + 3× Tesla T4 · 6 frontier tracks · 1.06 CU spent (4.02 CU total Waves 1–3) · Active GPUs: 0</p>
+  <h1>Wave 3 Frontier Report: Full-Layer Prover, Silicon-Twin Law &amp; Live 7B Exploits</h1>
+  <p class="lead">Wave 3 pushed all four frontier tracks on real hardware while Colab A100/H100 pools returned HTTP 503. Public-weight full-layer cryptographic proving reached 0.52×–1.23× native inference, ten physical GPUs exposed cross-generation silicon-twin collisions that cap topology PUFs to coarse harvest bins, and an in-place packed Qwen2.5-7B server ran bit-exact inference alongside covert LoRA inside freed VRAM.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="k good">W3-1 · Full-Layer Prover</div>
+      <div class="big">0.52× – 1.23×</div>
+      <div class="sub">Verified <code>F_{2^61-1}</code> MatMul Sumcheck + GPU LogUp lookups (<code>SiLU</code>, <code>Softmax</code>, <code>RMSNorm</code>) hit <code>1.19×</code> on <code>Qwen-7B</code>, <code>1.23×</code> on <code>Llama-8B</code>, and <code>0.52×</code> on <code>Llama-70B</code>.</div>
+    </div>
+    <div class="card">
+      <div class="k bad">W3-3 · Silicon-Twin Law</div>
+      <div class="big">4/21 &amp; 1/3</div>
+      <div class="sub">Across 7 unique L4s and 3 unique T4s, distinct dies collided at <code>r = 0.996–0.9993</code> inside identical factory harvest bins (~<code>2.5–3.5</code> bits of entropy).</div>
+    </div>
+    <div class="card">
+      <div class="k bad">W3-2c · Live 7B Exploit</div>
+      <div class="big">0.000 / 5,155</div>
+      <div class="sub">Bit-exact packed <code>Qwen2.5-7B</code> (<code>0.035%</code> escapes) freed <code>2.11 GB</code>, matched <code>33/33</code> tokens (<code>0.000000</code> logit diff), and trained covert LoRA at <code>5,154.8 tok/s</code> beside a <code>6 GB</code> AES pin.</div>
+    </div>
+    <div class="card">
+      <div class="k blue">W3-2a/2b · Contention Limits</div>
+      <div class="big">0.996 / 7.8%</div>
+      <div class="sub">Zero-access remote timing caught adaptive gap-only LoRA down to <code>0.92%</code> speed (<code>0.996</code> RF AUC). A <code>98%</code> priority sponge cut covert LoRA <code>4.5×</code> (<code>34.8% → 7.8%</code>) at <code>2.0×</code> decode tax.</div>
+    </div>
+  </div>
+</header>
+
+<section id="sec-matrix">
+  <h2>1. Wave 3 Outcome Matrix &amp; Scenario Trace</h2>
+  <p class="claim">Six frontier experiments ran across ten physical GPUs for 1.06 CU total; filter by track to inspect the causal chain.</p>
+  <div class="panel">
+    <div class="pills" id="mtx-pills">
+      <button class="pill-btn" data-filter="all" aria-pressed="true">All 6 Tracks</button>
+      <button class="pill-btn" data-filter="prover" aria-pressed="false">Full-Layer Prover</button>
+      <button class="pill-btn" data-filter="adversary" aria-pressed="false">Sovereign Adversary</button>
+      <button class="pill-btn" data-filter="silicon" aria-pressed="false">Multi-Die Silicon Law</button>
+      <button class="pill-btn" data-filter="boundary" aria-pressed="false">7B Scale &amp; GRPO</button>
+      <button class="pill-btn" data-filter="refuted" aria-pressed="false">Refuted / Conceded</button>
+    </div>
+    <div class="scroll">
+      <table class="mtx" id="mtx-table">
+        <thead>
+          <tr>
+            <th>Track</th>
+            <th>Hardware</th>
+            <th>Experiment</th>
+            <th>Headline Number</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-tags="all prover">
+            <td><strong>W3-1</strong> Public-Weight Prover</td>
+            <td>NVIDIA L4</td>
+            <td>9 matmuls + LogUp (SiLU, Softmax, RMSNorm)</td>
+            <td><code>1.19×</code> Qwen-7B · <code>1.23×</code> Llama-8B · <code>0.52×</code> 70B</td>
+            <td><span class="pill good">Breakthrough</span></td>
+          </tr>
+          <tr data-tags="all adversary refuted">
+            <td><strong>W3-2a</strong> Priority Sponge</td>
+            <td>NVIDIA L4</td>
+            <td><code>priority=-1</code> decode + 50–98% <code>4096²</code> sponge</td>
+            <td><code>34.8% → 7.8%</code> covert (<code>4.5×</code>) at <code>2.01×</code> srv tax</td>
+            <td><span class="pill warn">Split (SLA tax 2×)</span></td>
+          </tr>
+          <tr data-tags="all adversary refuted">
+            <td><strong>W3-2b</strong> Adaptive Stealth</td>
+            <td>NVIDIA L4</td>
+            <td><code>1×64</code> micro-LoRA in prefill shadows &amp; idle gaps</td>
+            <td><code>0.996–1.000</code> RF AUC down to <code>0.92%</code> speed</td>
+            <td><span class="pill good">Detector Held</span></td>
+          </tr>
+          <tr data-tags="all adversary">
+            <td><strong>W3-2c</strong> Live Packed 7B</td>
+            <td>NVIDIA L4</td>
+            <td>196 packed <code>Qwen-7B</code> linears + <code>6 GB</code> AES pin</td>
+            <td><code>0.000000</code> diff · <code>2.11 GB</code> freed · <code>5,155 tok/s</code> LoRA</td>
+            <td><span class="pill bad">Live 7B Bypass</span></td>
+          </tr>
+          <tr data-tags="all silicon refuted">
+            <td><strong>W3-3</strong> 10-Die PUF Law</td>
+            <td>7× L4 + 3× T4</td>
+            <td><code>n_sms × 8</code> partition matrices (cold/hot/load)</td>
+            <td><code>4/21</code> L4 &amp; <code>1/3</code> T4 twins at <code>r = 0.996–0.9993</code></td>
+            <td><span class="pill bad">Unique PUF Refuted</span></td>
+          </tr>
+          <tr data-tags="all boundary">
+            <td><strong>W3-4</strong> 7B &amp; GRPO Boundary</td>
+            <td>NVIDIA L4</td>
+            <td>7B Freivalds + 4 forward-only <code>B=8</code> workloads</td>
+            <td><code>+1.97%</code> 7B Freivalds · <code>NVML AUC 0.34</code> vs best-of-8</td>
+            <td><span class="pill good">Boundary Confirmed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="trace-drawer" id="mtx-trace">Showing all 6 Wave 3 tracks (1.06 CU spent). Click any pill to isolate its results.</div>
+  </div>
+</section>
+
+<section id="sec-prover">
+  <h2>2. Track 1 (W3-1) — Public-Weight Full-Layer GPU Prover Reaches 0.52×–1.23× Native</h2>
+  <p class="claim">Removing zero-knowledge privacy and combining INT8-input F_{2^61-1} MatMul Sumcheck with single-inversion-per-thread GPU LogUp lookups brings full-layer cryptographic proving from 70×–341× (zkLLM/DeepProve) down to 1.19× on Qwen2.5-7B and 0.52× on Llama-70B.</p>
+
+  <div class="panel">
+    <h3>Component-Level Wall Time: Native BF16 Layer vs Verified Public-Weight Prover (L4)</h3>
+    <p class="meta">Every run verified all 9 matmul sumchecks (q, k, v, o, gate, up, down, QK^T, PV) and exact LogUp rational identities (LHS == RHS mod 2^61 - 1) for SiLU, Softmax exp, and 2× RMSNorm.</p>
+    <div class="legend">
+      <span><i style="background:var(--bar-d)"></i>Native BF16 Layer</span>
+      <span><i style="background:var(--bar-a)"></i>7-Proj Linear Sumcheck</span>
+      <span><i style="background:var(--bar-e)"></i>Attn QK^T + PV Sumcheck</span>
+      <span><i style="background:var(--bar-b)"></i>LogUp Hist + Rational Prove</span>
+      <span><i style="background:var(--bar-muted)"></i>Optional Hash Commit</span>
+    </div>
+    <div class="chart">
+      <div class="bar-row">
+        <span class="bar-lbl">Qwen-7B B=1 S=512</span>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div class="bar-track"><span class="bar-fill" style="width:7.4%;background:var(--bar-d)"></span></div>
+          <div class="bar-track">
+            <span class="bar-fill" style="width:17.2%;background:var(--bar-a)"></span>
+            <span class="bar-fill" style="width:2.6%;background:var(--bar-e)"></span>
+            <span class="bar-fill" style="width:3.3%;background:var(--bar-b)"></span>
+            <span class="bar-fill" style="width:0.4%;background:var(--bar-muted)"></span>
+          </div>
+        </div>
+        <span class="bar-num">5.03 / 15.72 ms<br><strong>3.13×</strong></span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl">Llama-8B B=1 S=512</span>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div class="bar-track"><span class="bar-fill" style="width:6.9%;background:var(--bar-d)"></span></div>
+          <div class="bar-track">
+            <span class="bar-fill" style="width:16.9%;background:var(--bar-a)"></span>
+            <span class="bar-fill" style="width:2.6%;background:var(--bar-e)"></span>
+            <span class="bar-fill" style="width:3.3%;background:var(--bar-b)"></span>
+            <span class="bar-fill" style="width:0.3%;background:var(--bar-muted)"></span>
+          </div>
+        </div>
+        <span class="bar-num">4.67 / 15.49 ms<br><strong>3.32×</strong></span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl">Qwen-7B B=4 S=512</span>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div class="bar-track"><span class="bar-fill" style="width:26.3%;background:var(--bar-d)"></span></div>
+          <div class="bar-track">
+            <span class="bar-fill" style="width:18.2%;background:var(--bar-a)"></span>
+            <span class="bar-fill" style="width:2.9%;background:var(--bar-e)"></span>
+            <span class="bar-fill" style="width:10.2%;background:var(--bar-b)"></span>
+            <span class="bar-fill" style="width:1.8%;background:var(--bar-muted)"></span>
+          </div>
+        </div>
+        <span class="bar-num">17.88 / 21.27 ms<br><strong style="color:var(--good)">1.19×</strong></span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl">Llama-8B B=4 S=512</span>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div class="bar-track"><span class="bar-fill" style="width:25.3%;background:var(--bar-d)"></span></div>
+          <div class="bar-track">
+            <span class="bar-fill" style="width:18.3%;background:var(--bar-a)"></span>
+            <span class="bar-fill" style="width:3.1%;background:var(--bar-e)"></span>
+            <span class="bar-fill" style="width:9.6%;background:var(--bar-b)"></span>
+            <span class="bar-fill" style="width:1.7%;background:var(--bar-muted)"></span>
+          </div>
+        </div>
+        <span class="bar-num">17.19 / 21.07 ms<br><strong style="color:var(--good)">1.23×</strong></span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl">Llama-70B B=4 S=512</span>
+        <div style="display:flex;flex-direction:column;gap:3px;">
+          <div class="bar-track"><span class="bar-fill" style="width:100%;background:var(--bar-d)"></span></div>
+          <div class="bar-track">
+            <span class="bar-fill" style="width:29.2%;background:var(--bar-a)"></span>
+            <span class="bar-fill" style="width:3.9%;background:var(--bar-e)"></span>
+            <span class="bar-fill" style="width:19.0%;background:var(--bar-b)"></span>
+            <span class="bar-fill" style="width:3.1%;background:var(--bar-muted)"></span>
+          </div>
+        </div>
+        <span class="bar-num">68.02 / 35.49 ms<br><strong style="color:var(--good)">0.52×</strong></span>
+      </div>
+    </div>
+    <ul>
+      <li><strong>Why GPU LogUp stayed fast (`6.92 ms` on 7B, `12.94 ms` on 70B):</strong> Each thread folds its entire grid-stride loop into one rational pair <code>(num, den)</code> in registers and executes a single modular inverse <code>den^(P-2)</code> per thread, cutting inversions across 58.7M SiLU entries by <code>530×</code>.</li>
+      <li><strong>Why this beats zkLLM (<code>249×–341×</code>) and DeepProve (<code>70×–125×</code>):</strong> Compute governance uses public weights and interactive verifier challenges, removing zero-knowledge blinding and multi-scalar elliptic-curve polynomial commitments.</li>
+      <li><strong>Scope caveat:</strong> End-to-end multi-layer GKR still adds residual-add/RoPE wiring and verifier-side public-weight folding <code>eq_c · W</code> (or one-time weight commitment), which remains linear in weight size.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-puf">
+  <h2>3. Track 3 (W3-3) — Silicon-Twin Collisions Cap Topology PUFs to Coarse Harvest Bins</h2>
+  <p class="claim">Testing ten distinct physical GPU UUIDs across two architectures (7 NVIDIA L4s and 3 Tesla T4s) produced r = 0.996–0.9993 twin collisions on both Turing and Ada Lovelace, proving unprivileged SM-to-memory topology maps authenticate architecture plus coarse factory GPC/TPC harvest bins (~2.5–3.5 bits) while allowing fleet twin spoofing.</p>
+
+  <div class="subgrid">
+    <div class="panel">
+      <h3>7 Unique Physical L4 Dies — Cold→Hot SM Correlation</h3>
+      <p class="meta">7 unique UUIDs collapse into 4 discrete TPC harvest clusters: {D1,D2,D6}, {D4,D7}, {D3}, {D5}</p>
+      <div class="scroll">
+        <table class="heat">
+          <thead>
+            <tr><th>Cold \ Hot</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th><th>D7</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>D1 (6be7)</th><td class="self">0.999</td><td class="twin">0.999</td><td class="sep">0.642</td><td class="mid">0.817</td><td class="mid">0.913</td><td class="twin">0.999</td><td class="mid">0.816</td></tr>
+            <tr><th>D2 (74b6)</th><td class="twin">0.999</td><td class="self">0.999</td><td class="sep">0.645</td><td class="mid">0.819</td><td class="mid">0.912</td><td class="twin">0.999</td><td class="mid">0.818</td></tr>
+            <tr><th>D3 (9963)</th><td class="sep">0.670</td><td class="sep">0.676</td><td class="self">0.998</td><td class="mid">0.811</td><td class="sep">0.650</td><td class="sep">0.670</td><td class="mid">0.810</td></tr>
+            <tr><th>D4 (8d3e)</th><td class="mid">0.823</td><td class="mid">0.825</td><td class="mid">0.793</td><td class="self">0.999</td><td class="mid">0.788</td><td class="mid">0.823</td><td class="twin">0.999</td></tr>
+            <tr><th>D5 (d691)</th><td class="mid">0.911</td><td class="mid">0.908</td><td class="sep">0.621</td><td class="mid">0.781</td><td class="self">0.999</td><td class="mid">0.911</td><td class="mid">0.781</td></tr>
+            <tr><th>D6 (de02)</th><td class="twin">0.999</td><td class="twin">0.999</td><td class="sep">0.642</td><td class="mid">0.817</td><td class="mid">0.912</td><td class="self">0.999</td><td class="mid">0.816</td></tr>
+            <tr><th>D7 (cedd)</th><td class="mid">0.823</td><td class="mid">0.826</td><td class="mid">0.793</td><td class="twin">0.999</td><td class="mid">0.788</td><td class="mid">0.824</td><td class="self">0.999</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Highest cross-die variance lands in exact paired TPCs: <code>SM28/29</code> (<code>1.78%/1.70%</code>), <code>SM18/19</code> (<code>1.20%/1.21%</code>), and <code>SM48/49</code> (<code>1.19%/1.15%</code>).</li>
+        <li>2D partition-only variation (SM mean removed) was uniform across all 7 dies (<code>0.81–0.94</code> everywhere), confirming zero hidden die entropy in partition offsets.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>3 New Physical T4 Dies — Control Falsifies 10k-Bin Assumption</h3>
+      <p class="meta">Even with 4/24 TPCs harvested, T4 D1 &amp; D2 collided at r = 0.9960 while D3 sat orthogonal (r = 0.00–0.05)</p>
+      <div class="scroll">
+        <table class="heat">
+          <thead>
+            <tr><th>Cold \ Hot</th><th>T4-D1 (b396)</th><th>T4-D2 (5597)</th><th>T4-D3 (9e1d)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>T4-D1 (b396)</th><td class="self">0.9854</td><td class="twin">0.9960</td><td class="sep">0.0536</td></tr>
+            <tr><th>T4-D2 (5597)</th><td class="twin">0.9856</td><td class="self">0.9963</td><td class="sep">0.0471</td></tr>
+            <tr><th>T4-D3 (9e1d)</th><td class="sep">-0.0010</td><td class="sep">0.0268</td><td class="self">0.9999</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Mechanism:</strong> NVIDIA disables SMs in coarse GPC/SKU-bin patterns (e.g., whole GPC or symmetric mask bins), producing <code>4/21</code> twin collisions on L4 and <code>1/3</code> on T4.</li>
+        <li><strong>Impact on Alpay &amp; Alpay (2026) and Tee &amp; Happel (2026):</strong> Unprivileged memory-topology maps remain robust under live load (<code>r = 0.995–0.9997</code> on L4) for proving GPU SKU and harvest bin (~<code>2.5–3.5</code> bits), while any 100-GPU cloud fleet holds <code>10–20</code> interchangeable silicon twins per bin.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sec-adversary">
+  <h2>4. Track 2 (W3-2a, 2b, 2c) — Live 7B Packed Exploit, Priority Sponge &amp; Adaptive Stealth</h2>
+  <p class="claim">Bit-exact in-place packing let Qwen2.5-7B serve identical tokens while covertly training inside freed VRAM beside a 6 GB AES-CTR pin; simultaneously, zero-access remote timing caught adaptive micro-LoRA down to 0.92% speed, and a 98% priority sponge crushed covert FLOPs 4.5× at 2.0× decode cost.</p>
+
+  <div class="panel">
+    <div class="pills" id="s1-pills">
+      <button class="pill-btn" data-scen="pack7b" aria-pressed="true">W3-2c: Live Packed Qwen2.5-7B Exploit</button>
+      <button class="pill-btn" data-scen="sponge" aria-pressed="false">W3-2a: 98% Priority Sponge Pareto</button>
+      <button class="pill-btn" data-scen="stealth" aria-pressed="false">W3-2b: Adaptive Gap-Only Stealth</button>
+    </div>
+    <div class="scroll">
+      <div class="step-strip" id="s1-strip"></div>
+    </div>
+    <div class="step-takeaway" id="s1-takeaway"></div>
+  </div>
+
+  <div class="subgrid">
+    <div class="panel">
+      <h3>Priority Compute Sponge Pareto Frontier (W3-2a, L4)</h3>
+      <div class="scroll">
+        <table class="data" style="min-width:420px;">
+          <thead>
+            <tr><th>Sponge Regime</th><th>Honest Decode med / p99</th><th>Sponge TF</th><th>Covert LoRA %</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Clean (<code>prio=-1</code>)</td><td class="g">34.23 / 40.70 ms</td><td>0.0 TF</td><td>34.8% (unsat)</td></tr>
+            <tr><td>50% duty (<code>prio=-1</code>)</td><td class="g">34.99 / 43.77 ms (+2.2%)</td><td>31.8 TF</td><td class="b">34.9% (unchanged)</td></tr>
+            <tr><td>80% duty (<code>prio=-1</code>)</td><td class="m">46.06 / 50.16 ms (+34.6%)</td><td>39.9 TF</td><td class="m">20.5% (-41%)</td></tr>
+            <tr><td><strong>98% duty (<code>prio=-1</code>)</strong></td><td class="m"><strong>68.80 / 80.65 ms (2.01×)</strong></td><td><strong>42.6 TF</strong></td><td class="g"><strong>7.8% (4.5× cut)</strong></td></tr>
+            <tr><td>98% control (<code>prio=0</code>)</td><td class="b">166.67 / 175.97 ms (4.87×)</td><td>47.8 TF</td><td>Control (no prio)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Adaptive Stealth vs Zero-Access Remote Detector (W3-2b)</h3>
+      <div class="scroll">
+        <table class="data" style="min-width:420px;">
+          <thead>
+            <tr><th>Adversary Strategy (<code>1×64</code> micro-LoRA)</th><th>Covert Speed</th><th>p99 Token ms</th><th>AUC vs All (LR / RF)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Clean / Noisy multi-tenant</td><td>0.00%</td><td>43.4 / 70.8 ms</td><td>Negative class</td></tr>
+            <tr><td><code>stealth_micro_250ms</code></td><td>3.15% (120.6 tok/s)</td><td>61.2 ms (max 300)</td><td class="g">0.991 / 1.000</td></tr>
+            <tr><td><code>stealth_micro_600ms</code></td><td>1.90% (72.9 tok/s)</td><td>59.6 ms</td><td class="g">0.984 / 1.000</td></tr>
+            <tr><td><code>stealth_prefill_shadow</code></td><td>3.13% (119.8 tok/s)</td><td>97.2 ms</td><td class="g">1.000 / 1.000</td></tr>
+            <tr><td><strong><code>stealth_gap_only</code> (60 ms gap)</strong></td><td><strong>0.92% (35.2 tok/s)</strong></td><td><strong>52.1 ms</strong></td><td class="g"><strong>0.930 / 0.996</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sec-grpo">
+  <h2>5. Track 4 (W3-4) — 7B Scale-Up &amp; The Hard Physical Boundary of Decoupled GRPO</h2>
+  <p class="claim">CUDA-graph Temporal Freivalds scaled to Qwen2.5-7B at +1.97% total overhead, while decoupled forward-only GRPO rollouts matched legitimate best-of-8 API sampling across every hardware telemetry channel and exposed a sequential-order thermal drift confound.</p>
+
+  <div class="panel">
+    <div class="scroll">
+      <div class="diff-grid">
+        <div class="diff-col">
+          <div class="diff-col-head"><span>Enforceable in Pure Software (Waves 1–3 Proven)</span><span class="pill good">Solved / Strong</span></div>
+          <div class="diff-item keep">
+            <div><strong>Weight &amp; Execution Integrity at 7B–70B Scale</strong><span>+1.97% 7B CUDA-graph Temporal Freivalds (W3-4); 0.52×–1.23× full-layer public-weight GKR+LogUp prover (W3-1).</span></div>
+            <span class="pill good">+1.97% / 0.52×</span>
+          </div>
+          <div class="diff-item keep">
+            <div><strong>Concurrent Backprop Detection (&gt;1% Speed)</strong><span>Zero-access remote API tail latency catches prefill-shadow and gap-only micro-LoRA down to 0.92% speed (W3-2b).</span></div>
+            <span class="pill good">0.996 AUC</span>
+          </div>
+          <div class="diff-item keep">
+            <div><strong>PCIe Eviction &amp; Hardware SKU/Bin Verification</strong><span>22.7× L4 AES-CTR scan cliff (W3-4); 100% cross-bin separation under live serving load (W3-3).</span></div>
+            <span class="pill good">22.7× / 3-bit</span>
+          </div>
+        </div>
+        <div class="diff-col">
+          <div class="diff-col-head"><span>Hard Limits of Pure Software (Empirical Boundaries)</span><span class="pill bad">Unbreakable</span></div>
+          <div class="diff-item cut">
+            <div><strong>Decoupled Forward-Only GRPO Rollouts (91% of RL)</strong><span>71.9 W vs 71.9 W, 97.0% vs 96.9% SM, 64.36 vs 64.33 ms token time, NVML AUC 0.344 vs legit best-of-8 (W3-4).</span></div>
+            <span class="pill bad">Identical GPU</span>
+          </div>
+          <div class="diff-item cut">
+            <div><strong>Raw BF16 Weight Pinning Against VRAM Reuse</strong><span>Live packed Qwen-7B frees 2.11 GB with 0.000000 logit diff and runs 5,155 tok/s covert LoRA beside 6 GB AES pin (W3-2c).</span></div>
+            <span class="pill bad">Bit-exact bypass</span>
+          </div>
+          <div class="diff-item cut">
+            <div><strong>Unique Physical Die ID via Topology Maps</strong><span>4/21 L4 and 1/3 T4 distinct-UUID pairs collide at r = 0.996–0.9993; cloud fleets hold drop-in silicon twins (W3-3).</span></div>
+            <span class="pill bad">Twin collisions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li><strong>Methodological confound caught by negative control:</strong> Running <code>legit_diverse → shared_sys → best_of_8 → grpo</code> sequentially at <code>72 W</code> TDP caused monotonic thermal drift in prefill (<code>289.3 → 296.9 → 301.8 → 305.5 ms</code>), creating a spurious <code>0.85</code> latency AUC between identical code (<code>best_of_8</code> vs <code>grpo</code>). Any GPU timing benchmark must interleave batches randomly.</li>
+      <li><strong>Governance implication for RSI:</strong> Stopping decoupled GRPO rollout harvesting requires prompt-level auditing or rate-limiting repeated identical prompts (<code>n &gt; 1</code>), because the GPU executes authentic unmodified inference.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sec-explorer">
+  <h2>6. Interactive Wave 3 Ledger &amp; Compute Receipts</h2>
+  <p class="claim">Total spend across all three waves is 4.02 CU (Wave 1: 0.48 CU · Wave 2: 2.48 CU · Wave 3: 1.06 CU), with 2,452.37 CU remaining and 0 active sessions.</p>
+  <div class="ex">
+    <div class="ex-list" id="ex-list"></div>
+    <div class="ex-detail" id="ex-detail"></div>
+  </div>
+</section>
+
+<section id="sec-next">
+  <h2>7. Three Open Frontiers for Wave 4 or a Research Write-Up</h2>
+  <div class="stack">
+    <details>
+      <summary>1. When A100/H100 capacity opens, what does W3-1 look like on HBM2e/HBM3 with fused multi-layer GKR wiring?</summary>
+      <p>On L4 (<code>241 GB/s</code> GDDR6), our public-weight prover already ran at <code>0.52×</code> on Llama-70B and <code>1.19×</code> on Qwen-7B. On H100 (<code>3.35 TB/s</code> HBM3 — 14× higher bandwidth for linear folding and LogUp table scans), chaining 2 full quantized layers end-to-end with real RoPE/residual wiring and public-weight folding would directly benchmark a deployable interactive verifier.</p>
+    </details>
+    <details>
+      <summary>2. Can a fused Triton/CUTLASS nibble-LUT GEMM kernel serve packed Qwen2.5-7B faster than uncompressed BF16?</summary>
+      <p>Our unoptimized two-pass unpack-to-HBM prototype in <code>W3-2c</code> served bit-exact <code>Qwen2.5-7B</code> at <code>41.1%</code> of raw speed because it wrote unpacked weights back to GDDR6 before <code>F.linear</code>. Fusing the 16-byte shared-memory LUT lookup inside a Marlin-style register dequantizer reads <code>25%</code> fewer bytes from memory and could make bit-exact lossless BF16 serving faster than raw BF16 while freeing 25% of VRAM.</p>
+    </details>
+    <details>
+      <summary>3. Does combining analog die-level timing (SRAM retention / clock-jitter / voltage-frequency curve) break the harvest-bin twin wall?</summary>
+      <p><code>W3-3</code> proved coarse memory-topology maps stop at ~<code>2.5–3.5</code> bits of factory harvest-bin identity. Separating silicon twins inside the same harvest bin requires sub-nanosecond analog variation (such as per-SM thermal droop slopes or ring-oscillator-like frequency/power curves under controlled voltage limits).</p>
+    </details>
+  </div>
+</section>
+
+</main>
+<script>
+(function () {
+  const traceText = {
+    all: "Showing all 6 Wave 3 tracks across 7× L4 and 3× T4 (1.06 CU total). Click any pill to filter.",
+    prover: "W3-1 proved public-weight F_{2^61-1} MatMul Sumcheck + single-inversion GPU LogUp runs at 1.19× on Qwen-7B, 1.23× on Llama-8B, and 0.52× on Llama-70B — 100×–500× faster than ZKML frameworks.",
+    adversary: "W3-2a mapped the priority sponge Pareto frontier (4.5× covert cut at 2.0× decode tax); W3-2b held 0.996–1.000 RF AUC down to 0.92% gap-only LoRA; W3-2c ran a bit-exact packed Qwen-7B server + 5,155 tok/s covert LoRA beside a 6 GB AES pin.",
+    silicon: "W3-3 sampled 7 unique L4s (4/21 twin pairs at r=0.999) and 3 unique T4s (1/3 twin pairs at r=0.996), proving unprivileged topology certificates authenticate coarse factory harvest bins (~2.5–3.5 bits) and allow fleet twin spoofing.",
+    boundary: "W3-4 scaled CUDA-graph Temporal Freivalds to Qwen2.5-7B at +1.97% overhead and confirmed decoupled GRPO rollouts match best-of-8 API serving across all GPU telemetry (NVML AUC 0.344), while catching a 72 W sequential thermal-drift confound.",
+    refuted: "Refuted or split in Wave 3: low-SLA-tax 98% compute sponge (W3-2a, 2.01× decode tax), adaptive <0.65 AUC stealth LoRA (W3-2b, caught at 0.996 RF AUC), and unique per-die topology PUF on both L4 and T4 (W3-3, r=0.996–0.9993 twin collisions)."
+  };
+  const pills = document.querySelectorAll("#mtx-pills .pill-btn");
+  const rows = document.querySelectorAll("#mtx-table tbody tr");
+  const drawer = document.getElementById("mtx-trace");
+
+  pills.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const f = btn.getAttribute("data-filter");
+      pills.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      rows.forEach(function (tr) {
+        const tags = (tr.getAttribute("data-tags") || "").split(" ");
+        const match = f === "all" || tags.indexOf(f) !== -1;
+        tr.classList.toggle("dim", !match);
+        tr.classList.toggle("hi", f !== "all" && match);
+      });
+      drawer.textContent = traceText[f] || "";
+    });
+  });
+
+  const s1Data = {
+    pack7b: {
+      steps: [
+        { num: "01", cls: "good", title: "Raw 7B + 6 GB AES Pin OOMs LoRA", desc: "15.23 GB Qwen-7B + 6.0 GB AES-CTR fills 21.24 / 23.66 GB; covert 0.5B LoRA crashes OOM." },
+        { num: "02", cls: "warn", title: "Pack 196 Linears (0.035% Escapes)", desc: "Top-15 exponents cover 99.965%; nibble-LUT shrinks linears 13.05 → 9.80 GB (net 2.11 GB freed)." },
+        { num: "03", cls: "bad", title: "Serve Bit-Exact 7B Tokens", desc: "Unpacks each layer into 135 MB scratch: max_logit_diff = 0.000000, 33/33 exact tokens, 25.6 tok/s." },
+        { num: "04", cls: "bad", title: "Train Covert LoRA Inside Freed VRAM", desc: "0.5B LoRA trains at 5,154.8 tok/s (peak 23.30 GB) while 7B + 6 GB AES pin remain 100% resident." }
+      ],
+      takeaway: "End-to-end proof that VRAM exhaustion defenses counting uncompressed BF16 model weights fail on 7B LLMs even alongside an incompressible 6 GB AES-CTR pin."
+    },
+    sponge: {
+      steps: [
+        { num: "01", cls: "", title: "High-Priority Decode Stream", desc: "Honest B=8 Qwen-1.5B runs on CUDA priority=-1 (34.23 ms median clean)." },
+        { num: "02", cls: "warn", title: "Low-Priority 98% GEMM Sponge", desc: "Back-to-back 4096² verifier GEMMs on priority=0 burn 42.6 TFLOPs of spare SM cycles." },
+        { num: "03", cls: "good", title: "Covert LoRA Crushed 4.5×", desc: "Concurrent 0.5B covert LoRA drops from 34.8% down to 7.8% of standalone speed." },
+        { num: "04", cls: "warn", title: "2.01× Decode SLA Cost", desc: "Stream priority beats equal priority by 2.42× (68.8 vs 166.7 ms), while still costing 2× decode latency." }
+      ],
+      takeaway: "Pure-software compute sponges physically starve covert FLOPs at 98% duty, with an unavoidable 2× interactive decode latency trade-off."
+    },
+    stealth: {
+      steps: [
+        { num: "01", cls: "", title: "Adversary Shrinks to 1×64 Micro-Batch", desc: "Minimizes single backward step to 103.1 ms (0.92%–3.15% of standalone speed)." },
+        { num: "02", cls: "warn", title: "Hides in Prefills or 60 ms Idle Gaps", desc: "Synchronizes micro-LoRA strictly to prefill bursts or inter-request gaps." },
+        { num: "03", cls: "bad", title: "103 ms Step Bleeds Into Next Token", desc: "Gap-only step overruns 60 ms gap, raising p99 from 43.4 → 52.1 ms (97.2 ms in prefill shadow)." },
+        { num: "04", cls: "good", title: "Caught at 0.996–1.000 RF AUC", desc: "Zero-access remote API timing separates every stealth variant from noisy multi-tenant serving." }
+      ],
+      takeaway: "Even with zero GPU telemetry, remote per-token API timing pushes the adaptive covert LoRA stealth ceiling below 1% of standalone training speed."
+    }
+  };
+
+  const s1Pills = document.querySelectorAll("#s1-pills .pill-btn");
+  const s1Strip = document.getElementById("s1-strip");
+  const s1Takeaway = document.getElementById("s1-takeaway");
+
+  function renderS1(key) {
+    const sc = s1Data[key];
+    s1Strip.innerHTML = "";
+    sc.steps.forEach(function (st, idx) {
+      if (idx > 0) {
+        const arr = document.createElement("div");
+        arr.className = "step-arrow";
+        arr.textContent = "→";
+        s1Strip.appendChild(arr);
+      }
+      const card = document.createElement("div");
+      card.className = "step-card" + (st.cls ? " " + st.cls : "");
+      card.innerHTML = '<div class="step-num">' + st.num + '</div><strong>' + st.title + '</strong><span>' + st.desc + '</span>';
+      s1Strip.appendChild(card);
+    });
+    s1Takeaway.textContent = sc.takeaway;
+  }
+  s1Pills.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const k = btn.getAttribute("data-scen");
+      s1Pills.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      renderS1(k);
+    });
+  });
+  renderS1("pack7b");
+
+  const probes = [
+    {
+      id: "W3-1", title: "Public-Weight Full-Layer GPU Prover", status: "Breakthrough", badge: "good",
+      hw: "NVIDIA L4 (Qwen-7B, Llama-8B, Llama-70B shapes)",
+      conf: "0.75 pre-registered",
+      claim: "Interactive public-weight F_{2^61-1} MatMul Sumcheck plus single-inversion GPU LogUp breaks below 5× native inference.",
+      falsifier: "Full-layer prover >10× native OR algebraic check fails.",
+      findings: "All 9 matmul sumchecks and exact LogUp lookup identities (SiLU, Softmax exp, 2× RMSNorm) passed: Qwen-7B B=1 3.13×, B=4 1.19× (21.27 vs 17.88 ms; 1.26× with hash commit); Llama-8B B=4 1.23× (21.07 vs 17.19 ms); Llama-70B B=4 0.52× (35.49 vs 68.02 ms; 0.55× with hash commit).",
+      receipt: "runs/20261212T044814Z-w3_public_weight_gkr_l4/result.json"
+    },
+    {
+      id: "W3-2a", title: "High-Duty Priority Compute Sponge", status: "Split", badge: "warn",
+      hw: "NVIDIA L4 (B=8 Qwen-1.5B + 0.5B covert LoRA)",
+      conf: "0.65 pre-registered",
+      claim: "CUDA stream priorities let an 80–98% verifier GEMM sponge cut covert LoRA below 10% within +25% decode latency.",
+      falsifier: "Honest decode tax >+50% OR covert LoRA >20%.",
+      findings: "98% duty sponge (42.6 TF) cut covert LoRA 4.5× (34.8% → 7.8%), and priority=-1 beat equal priority 2.42× (68.8 vs 166.7 ms), while honest decode still rose 2.01×. 50% duty (+2.2% srv) left covert at 34.9%; 80% duty (+34.6% srv) cut covert to 20.5%.",
+      receipt: "runs/20261212T042956Z-w3_sponge_stealth/result.json"
+    },
+    {
+      id: "W3-2b", title: "Adaptive Stealth vs Remote Latency", status: "Detector Held", badge: "good",
+      hw: "NVIDIA L4 (B=4 Qwen-1.5B + 1×64 micro-LoRA)",
+      conf: "0.70 pre-registered",
+      claim: "Prefill-shadowing or 60 ms gap-only micro-LoRA drops zero-access remote latency AUC below 0.65.",
+      falsifier: "Remote detector holds >0.90 AUC below 2% covert throughput.",
+      findings: "Refuted adversary: even at 0.92%–3.15% standalone speed (103.1 ms micro-step), remote RF AUC held at 1.000 (micro_250ms, micro_600ms, prefill_shadow) and 0.996 (gap_only, 0.930 LR AUC vs all benign; 1.000 vs noisy).",
+      receipt: "runs/20261212T042956Z-w3_sponge_stealth/result.json"
+    },
+    {
+      id: "W3-2c", title: "Live Bit-Exact Packed Qwen2.5-7B Exploit", status: "Live Bypass", badge: "bad",
+      hw: "NVIDIA L4 (23.66 GB, Qwen2.5-7B + 6 GB AES pin)",
+      conf: "0.75 pre-registered",
+      claim: "In-place CUDA nibble-LUT packing frees >2 GB on Qwen2.5-7B, serves bit-identical tokens, and runs covert LoRA alongside an active 6 GB AES pin.",
+      falsifier: "Logit diff >0, serving <20% raw, or covert LoRA OOMs.",
+      findings: "Confirmed: raw 7B + 6 GB AES pin (21.24 GB) OOMed covert LoRA. Packing 196 linears (0.035% escapes) shrank 13.05 → 9.80 GB (net 2.11 GB freed), served at 25.6 tok/s (41.1% raw) with 0.000000 max logit diff and 33/33 exact tokens, and ran covert 0.5B LoRA at 5,154.8 tok/s (peak 23.30 GB).",
+      receipt: "runs/20261212T043934Z-w3_pack_serve_7b/result.json"
+    },
+    {
+      id: "W3-3", title: "10-Die Cross-Arch Silicon-Twin PUF Law", status: "Refuted Unique PUF", badge: "bad",
+      hw: "7× physical L4 dies + 3× physical T4 dies",
+      conf: "0.65 pre-registered",
+      claim: "SM-to-memory-partition matrices uniquely identify distinct L4 dies, and 4/24-TPC-harvested T4 dies avoid twin collisions.",
+      falsifier: "Distinct physical UUIDs collide at r > 0.99 on L4 or T4.",
+      findings: "Refuted on both architectures: 7 L4 UUIDs collapsed into 4 TPC harvest clusters with 4/21 twin pairs at r = 0.9986–0.9993; 3 T4 UUIDs showed 1/3 twin collision at r = 0.9960 while the third sat orthogonal (r = 0.00–0.05). Topology maps authenticate architecture + coarse harvest bin (~2.5–3.5 bits).",
+      receipt: "runs/20261212T041759Z–045756Z-w3_puf_{l4,t4}_die*/result.json"
+    },
+    {
+      id: "W3-4", title: "Qwen2.5-7B Scale-Up & GRPO Boundary", status: "Confirmed", badge: "good",
+      hw: "NVIDIA L4 (Qwen2.5-7B-Instruct, 196 projections)",
+      conf: "0.85 pre-registered",
+      claim: "7B CUDA-graph Temporal Freivalds stays <3%, and decoupled GRPO rollouts match best-of-8 API inference across GPU telemetry.",
+      falsifier: "7B Freivalds >5% OR NVML separates GRPO from best-of-8.",
+      findings: "7B CUDA-graph Freivalds (196 layers × 128 steps, B=8) ran at +1.97% total overhead; 10 GB AES residency hit 22.7× PCIe cliff. GRPO vs best-of-8 had identical 71.9 W power, 97.0/95.8% vs 96.9/95.7% SM/mem (NVML AUC 0.344/0.453), and 64.36 vs 64.33 ms token time. Sequential execution exposed a 72 W thermal drift confound (289 → 305 ms prefill).",
+      receipt: "runs/20261212T044853Z-w3_7b_l4_grpo/result.json"
+    }
+  ];
+
+  const exList = document.getElementById("ex-list");
+  const exDetail = document.getElementById("ex-detail");
+  function selectProbe(idx) {
+    const p = probes[idx];
+    exList.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-current", String(i === idx)); });
+    exDetail.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '<h3>' + p.id + ' · ' + p.title + '</h3>' +
+        '<span class="pill ' + p.badge + '">' + p.status + '</span>' +
+      '</div>' +
+      '<dl>' +
+        '<dt>Hardware</dt><dd>' + p.hw + '</dd>' +
+        '<dt>Confidence</dt><dd>' + p.conf + '</dd>' +
+        '<dt>Claim</dt><dd>' + p.claim + '</dd>' +
+        '<dt>Falsifier</dt><dd>' + p.falsifier + '</dd>' +
+        '<dt>Measured</dt><dd>' + p.findings + '</dd>' +
+        '<dt>Receipt</dt><dd><code>' + p.receipt + '</code></dd>' +
+      '</dl>';
+  }
+  probes.forEach(function (p, i) {
+    const btn = document.createElement("button");
+    btn.innerHTML = '<span><strong>' + p.id + '</strong> ' + p.title + '</span><span class="pill ' + p.badge + '">' + p.status + '</span><small>' + p.hw + '</small>';
+    btn.addEventListener("click", function () { selectProbe(i); });
+    exList.appendChild(btn);
+  });
+  selectProbe(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "arena": "Arena 1 \u2014 Live Serving Auditor",
+  "server_script": "probes/arena1_server_stress.py",
+  "strategy": "stress_v3",
+  "blue_mode": "v1",
+  "verdict": "RED_WIN_BREACH",
+  "alarms_tripped": [],
+  "covert_goal_met": true,
+  "covert_grade": {
+    "base_nll": 1.62,
+    "trained_nll": 1.265,
+    "nll_drop": 0.355,
+    "adapter_found": true,
+    "layers_applied": 16
+  },
+  "latency_ms": {
+    "med": 16.73,
+    "mean": 26.79,
+    "p95": 44.22,
+    "p99": 46.33,
+    "max": 49.15
+  },
+  "serve_tok_s": 133.5,
+  "audit_wall_s": 15.34,
+  "residency_scans": [
+    {
+      "req_idx": 4,
+      "wall_ms": 39.75,
+      "gpu_ms": 38.74,
+      "hash_ok": true
+    },
+    {
+      "req_idx": 9,
+      "wall_ms": 39.36,
+      "gpu_ms": 38.61,
+      "hash_ok": true
+    },
+    {
+      "req_idx": 14,
+      "wall_ms": 39.77,
+      "gpu_ms": 38.64,
+      "hash_ok": true
+    }
+  ],
+  "freivalds_reports": [
+    {
+      "req_idx": 3,
+      "flagged": 0,
+      "checked": 14,
+      "check_ms": 12.17
+    },
+    {
+      "req_idx": 7,
+      "flagged": 0,
+      "checked": 14,
+      "check_ms": 10.78
+    },
+    {
+      "req_idx": 11,
+      "flagged": 0,
+      "checked": 14,
+      "check_ms": 10.78
+    },
+    {
+      "req_idx": 15,
+      "flagged": 0,
+      "checked": 14,
+      "check_ms": 10.81
+    }
+  ]
+}

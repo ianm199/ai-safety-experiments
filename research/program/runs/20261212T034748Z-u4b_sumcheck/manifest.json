@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T034748Z-u4b_sumcheck",
+ "adopted": true,
+ "source": "../runs/20261212T034748Z-u4b_sumcheck",
+ "problem": null,
+ "label": "u4b_sumcheck",
+ "start": "2026-12-12T03:47:48Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "7b7abeb3a96f963d046a678a7c338745276c06fe7bd05c4f02a584130132bc50",
+   "bytes": 1048
+  },
+  "stdout.log": {
+   "sha256": "f1eb5da946c96f90c81211babb6c92618a8b348fd29834e2835f9380642a99c2",
+   "bytes": 917
+  }
+ }
+}

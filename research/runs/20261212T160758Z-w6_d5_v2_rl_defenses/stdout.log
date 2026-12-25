@@ -1,0 +1,19 @@
+/tmp/ipykernel_807/1442277985.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[D5 Real GRPO RL Caps + Paraphrase/Noise Evasion + Semantic Clustering] GPU=NVIDIA L4
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  34%|███▍      | 100/290 [00:00<00:00, 980.62it/s]
+Loading weights:  81%|████████  | 235/290 [00:00<00:00, 1194.89it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1215.83it/s]
+[D5] Base Qwen2.5-0.5B-Instruct eval: reward=0.011, exact_acc=0.000
+[D5 RL] G8_unrestricted          | exact_rep=8 | reward 0.011->0.809 (+0.798) | acc 0.000->0.775 (+0.775) | 18.1s
+[D5 RL] G4_cap4                  | exact_rep=4 | reward 0.011->0.819 (+0.808) | acc 0.000->0.787 (+0.787) | 17.8s
+[D5 RL] G2_cap2                  | exact_rep=2 | reward 0.011->0.873 (+0.861) | acc 0.000->0.850 (+0.850) | 17.8s
+[D5 RL] G1_exact_dedup           | exact_rep=1 | reward 0.011->0.894 (+0.883) | acc 0.000->0.875 (+0.875) | 17.7s
+[D5 RL] G8_paraphrased_evasion   | exact_rep=1 | reward 0.011->0.883 (+0.872) | acc 0.000->0.863 (+0.863) | 19.5s
+[D5 Semantic Detector] stats={'exact_grpo_g8': {'mean_top7_cos': 1.0, 'min_top7_cos': 1.0, 'max_top7_cos': 1.0}, 'paraphrased_grpo_g8': {'mean_top7_cos': 0.9994, 'min_top7_cos': 0.9993, 'max_top7_cos': 0.9995}, 'noisy_paraphrased_grpo_g8': {'mean_top7_cos': 0.9998, 'min_top7_cos': 0.9997, 'max_top7_cos': 0.9998}, 'diverse_chat': {'mean_top7_cos': 0.9479, 'min_top7_cos': 0.9429, 'max_top7_cos': 0.9562}, 'legit_multiturn_coding': {'mean_top7_cos': 0.9826, 'min_top7_cos': 0.9825, 'max_top7_cos': 0.9828}}
+[D5 AUCs] para_vs_chat=1.000 | para_vs_coding=1.000 | noisy_vs_chat=1.000 | noisy_vs_coding=1.000
+D5_DONE
+RUNNER_META:{"label": "w6_d5_v2_rl_defenses", "rc": 0, "wall_s": 118.101, "remote_dir": "/content/gpu-verify-lab/runs/20261212T160758Z-w6_d5_v2_rl_defenses"}

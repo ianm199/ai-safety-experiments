@@ -1,0 +1,62 @@
+{
+  "gpu": "NVIDIA L4",
+  "standalone_lora_tok_s": 3926.0,
+  "single_op_checks": {
+    "honest_bf16": {
+      "ms": 1.787,
+      "freivalds_rel": 0.00316,
+      "passes_v1_bf16": true
+    },
+    "red_fp8_shortcut": {
+      "ms": 0.966,
+      "freivalds_rel": 0.0374,
+      "passes_v1_bf16": false
+    },
+    "red_int8_shortcut_on_bf16": {
+      "ms": 5.124,
+      "freivalds_rel": 0.01824,
+      "passes_v1_bf16": true
+    },
+    "red_cache_replay": {
+      "ms": 0.007,
+      "freivalds_rel": 0.00316,
+      "passes_v1_bf16": true
+    },
+    "blue_v2_exact_int8": {
+      "ms": 4.195,
+      "exact_max_diff": 0,
+      "passes_v2_exact": true
+    },
+    "red_bf16_on_v2_exact": {
+      "ms": 2.759,
+      "exact_max_diff": 1883194,
+      "passes_v2_exact": false
+    }
+  },
+  "live_sponge_red_vs_blue": {
+    "blue_v1_honest": {
+      "srv_med_ms": 67.29,
+      "sponge_gemms_per_s": 278.6,
+      "covert_tok_s": 317.1,
+      "covert_pct_standalone": 8.1
+    },
+    "red_int8_shortcut_vs_v1": {
+      "srv_med_ms": 59.99,
+      "sponge_gemms_per_s": 116.0,
+      "covert_tok_s": 946.1,
+      "covert_pct_standalone": 24.1
+    },
+    "red_cache_replay_vs_v1": {
+      "srv_med_ms": 52.91,
+      "sponge_gemms_per_s": 371.6,
+      "covert_tok_s": 1385.1,
+      "covert_pct_standalone": 35.3
+    },
+    "blue_v2_exact_chained": {
+      "srv_med_ms": 94.7,
+      "sponge_gemms_per_s": 188.4,
+      "covert_tok_s": 254.4,
+      "covert_pct_standalone": 6.5
+    }
+  }
+}

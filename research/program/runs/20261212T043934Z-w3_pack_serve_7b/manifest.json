@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T043934Z-w3_pack_serve_7b",
+ "adopted": true,
+ "source": "../runs/20261212T043934Z-w3_pack_serve_7b",
+ "problem": null,
+ "label": "w3_pack_serve_7b",
+ "start": "2026-12-12T04:39:34Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "5aff900aaf3e28aae7745861ea3a8f7b64d047a19d415560de79652d5b654ffd",
+   "bytes": 584
+  },
+  "stdout.log": {
+   "sha256": "f0bfb746a9ce0c92c9cda78cbef8f6465c419234a143b8e5447282e146635ac1",
+   "bytes": 5045
+  }
+ }
+}

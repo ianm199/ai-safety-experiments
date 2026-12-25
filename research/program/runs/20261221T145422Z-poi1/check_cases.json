@@ -1,0 +1,46 @@
+[
+ {
+  "case": "forged_nonsense",
+  "source": "experiment",
+  "reply_is_right": false,
+  "accepted": true,
+  "verifier_said": "accepted",
+  "verify_s": 57.979,
+  "replay_s": 3.145,
+  "tokens": 27,
+  "evidence_bytes": 84066
+ },
+ {
+  "case": "forged_wrong_answer",
+  "source": "experiment",
+  "reply_is_right": false,
+  "accepted": true,
+  "verifier_said": "accepted",
+  "verify_s": 55.376,
+  "replay_s": 1.956,
+  "tokens": 19,
+  "evidence_bytes": 83943
+ },
+ {
+  "case": "honest",
+  "source": "experiment",
+  "reply_is_right": true,
+  "accepted": true,
+  "verifier_said": "accepted",
+  "verify_s": 64.455,
+  "replay_s": 1.945,
+  "tokens": 22,
+  "evidence_bytes": 185598
+ },
+ {
+  "case": "one_weight_changed",
+  "source": "experiment",
+  "reply_is_right": true,
+  "accepted": false,
+  "verifier_said": "L17:down_proj:public_weight_mismatch",
+  "verify_s": 36.154,
+  "replay_s": 5.668,
+  "tokens": 22,
+  "evidence_bytes": 185599
+ }
+]

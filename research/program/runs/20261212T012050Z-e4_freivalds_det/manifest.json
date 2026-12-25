@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T012050Z-e4_freivalds_det",
+ "adopted": true,
+ "source": "../runs/20261212T012050Z-e4_freivalds_det",
+ "problem": null,
+ "label": "e4_freivalds_det",
+ "start": "2026-12-12T01:20:50Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "0c3abd6eea7449eb1bfde79bc3a7795ad42e30837879ef16ed04bb9f460ff3aa",
+   "bytes": 5800
+  },
+  "stdout.log": {
+   "sha256": "65830f9393a8b3eac0734f6a85ecb393695b43985acafeb23cd9991d89c69520",
+   "bytes": 3823
+  }
+ }
+}

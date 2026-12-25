@@ -1,0 +1,38 @@
+{
+ "rk": 1,
+ "id": "20261221T135901Z-gpu_operator_t4",
+ "adopted": true,
+ "source": "../runs/20261221T135901Z-gpu_operator_t4",
+ "problem": null,
+ "label": "gpu_operator_t4",
+ "start": "2026-12-21T13:59:01Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "Berlin.proof": {
+   "sha256": "2fa5bb3a995d742cb0130cf346b32960063a3f10d2d8e19d18048ed266826cc8",
+   "bytes": 50379128
+  },
+  "greedy.proof": {
+   "sha256": "86d6af1fde730d732650a6462b3827c42dc357a9730579cd4f64c5af5c5ac979",
+   "bytes": 50379128
+  },
+  "one-weight-changed.proof": {
+   "sha256": "5a386e0b271ecee0f398c3b84b25ae9efb825c68f61a0c8db02f5484f6a66166",
+   "bytes": 50379128
+  },
+  "result.json": {
+   "sha256": "9d86de5e11617f43d66826d778da7975a166592c82b3b74b8e1c8ce1feded06d",
+   "bytes": 164555
+  },
+  "sampled.proof": {
+   "sha256": "29040d2046be463c47c10b6353ad5799f0e32c719b6f70f9c79307720e3621b7",
+   "bytes": 79736216
+  },
+  "stdout.log": {
+   "sha256": "54a4602f714d01a16ff3b3e172c33d51e4129eacb1c22246dd2a3d0df96925aa",
+   "bytes": 1822
+  }
+ }
+}

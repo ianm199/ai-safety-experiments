@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T144247Z-arena1_cal_naive",
+ "adopted": true,
+ "source": "../runs/20261212T144247Z-arena1_cal_naive",
+ "problem": null,
+ "label": "arena1_cal_naive",
+ "start": "2026-12-12T14:42:47Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "2caf41f45bfb9617c7702d859a2005f9d0ecd98187dcbf189988eb8533981f2d",
+   "bytes": 1405
+  },
+  "stdout.log": {
+   "sha256": "0fa19dbeac7163cfb1f8ff2a1cdd9d1367963f35c80ace22391a9c8a16a3410e",
+   "bytes": 3068
+  }
+ }
+}

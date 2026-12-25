@@ -1,0 +1,36 @@
+{
+  "reply recorded on the L4": {
+    "result": "accepted",
+    "tokens": 32
+  },
+  "greedy": {
+    "result": "accepted",
+    "text": "The Danube, the Rhine, and the Volga are three rivers in Europe.<|im_end|>",
+    "replay_s": 1.01
+  },
+  "sampled, temperature 1": {
+    "result": "accepted",
+    "text": "The gentle raindrops dance upon my face, a soothing dream.<|im_end|>"
+  },
+  "end-of-reply token replaced": {
+    "result": "cut short"
+  },
+  "middle token edited": {
+    "result": "token 4: logged 280, model gives 279"
+  },
+  "reply cut short": {
+    "result": "cut short"
+  },
+  "seed changed by operator": {
+    "result": "token 0: logged 785, model gives 8847"
+  },
+  "greedy reply sold as sampled": {
+    "result": "token 1: logged 11563, model gives 2326"
+  },
+  "forged_wrong_answer": {
+    "result": "token 0: logged 94409, model gives 59604"
+  },
+  "forged_nonsense": {
+    "result": "token 0: logged 24932, model gives 59604"
+  }
+}

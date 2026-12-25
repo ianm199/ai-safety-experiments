@@ -1,0 +1,41 @@
+{
+  "gpu": "NVIDIA L4",
+  "qwen1.5b": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_digest": "144e56699ce5b653a7c5fc574d6398f5ff330ee2c2fd9b4dbdf71a99f854656a",
+    "bf16_ppl": 47.7052,
+    "exact_int8_ppl": 53.0115,
+    "ppl_delta": 5.3063,
+    "top1_logit_agreement_pct": 86.11,
+    "logit_cosine_sim": 0.98333,
+    "decode_tokens": 32,
+    "kv_decode_ms": 6523.14,
+    "kv_decode_tok_s": 4.91,
+    "single_pass_prefill_ms": 208.35,
+    "replay_speedup_vs_decode": 31.31,
+    "kv_vs_prefill_max_int32_diff": 0,
+    "kv_vs_prefill_bit_exact": true,
+    "kv_vs_prefill_tok_exact": true,
+    "bf16_sample": " \n1. Integer addition is associative because the sum of any three integers remains unchanged regardless of how they are grouped.\n2. IEEE-754 floating-point",
+    "exact_int8_sample": " Integer addition is associative because the sum of any number with itself is the same regardless of the order in which they are added. IEEE-754 floating-point"
+  },
+  "qwen7b": {
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "model_digest": "15b7211bc3b17faeb1b48fdf3caef224a865cabec6d1fbfab0fd00c28db9c715",
+    "bf16_ppl": 43.0709,
+    "exact_int8_ppl": 41.7839,
+    "ppl_delta": -1.287,
+    "top1_logit_agreement_pct": 85.19,
+    "logit_cosine_sim": 0.98094,
+    "decode_tokens": 32,
+    "kv_decode_ms": 6674.1,
+    "kv_decode_tok_s": 4.79,
+    "single_pass_prefill_ms": 210.48,
+    "replay_speedup_vs_decode": 31.71,
+    "kv_vs_prefill_max_int32_diff": 0,
+    "kv_vs_prefill_bit_exact": true,
+    "kv_vs_prefill_tok_exact": true,
+    "bf16_sample": " Integer addition is associative because it follows the mathematical property that the sum of a set of numbers is the same regardless of how they are grouped, whereas IEEE-7",
+    "exact_int8_sample": " Integer addition is associative because it follows the mathematical property that the way numbers are grouped does not change the sum, ensuring consistent results. IEEE-754 floating"
+  }
+}

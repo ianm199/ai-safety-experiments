@@ -1,0 +1,35 @@
+Loading Qwen/Qwen2.5-1.5B-Instruct...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<04:24,  1.27it/s]
+Loading weights:  26%|██▌       | 87/338 [00:00<00:01, 129.30it/s]
+Loading weights:  38%|███▊      | 130/338 [00:01<00:01, 152.41it/s]
+Loading weights:  48%|████▊     | 163/338 [00:01<00:01, 160.23it/s]
+Loading weights:  56%|█████▌    | 190/338 [00:01<00:00, 168.46it/s]
+Loading weights:  64%|██████▎   | 215/338 [00:01<00:00, 176.16it/s]
+Loading weights:  70%|███████   | 238/338 [00:01<00:00, 170.90it/s]
+Loading weights:  77%|███████▋  | 259/338 [00:01<00:00, 157.65it/s]
+Loading weights:  83%|████████▎ | 281/338 [00:01<00:00, 164.21it/s]
+Loading weights:  90%|████████▉ | 304/338 [00:02<00:00, 177.53it/s]
+Loading weights:  97%|█████████▋| 327/338 [00:02<00:00, 183.13it/s]
+Loading weights: 100%|██████████| 338/338 [00:02<00:00, 150.68it/s]
+[E3 Benign] batch= 2 | toploc_max=0.28125 | overlap=0.9961 | flips=0/8
+[E3 Benign] batch= 4 | toploc_max=0.12500 | overlap=0.9951 | flips=0/8
+[E3 Benign] batch= 8 | toploc_max=0.31250 | overlap=0.9971 | flips=0/8
+[E3 Benign] batch=16 | toploc_max=0.15625 | overlap=0.9980 | flips=0/8
+[E3 LoRA Sweep] rel_dW=1e-05 | toploc_max=0.21875 (SNR= 0.70x) | relL2_SNR= 0.90x | overlap=0.9971 | flips=0/8
+[E3 LoRA Sweep] rel_dW=1e-04 | toploc_max=0.18750 (SNR= 0.60x) | relL2_SNR= 0.92x | overlap=0.9961 | flips=0/8
+[E3 LoRA Sweep] rel_dW=3e-04 | toploc_max=0.18750 (SNR= 0.60x) | relL2_SNR= 0.82x | overlap=0.9961 | flips=0/8
+[E3 LoRA Sweep] rel_dW=1e-03 | toploc_max=0.31250 (SNR= 1.00x) | relL2_SNR= 1.03x | overlap=0.9951 | flips=0/8
+[E3 LoRA Sweep] rel_dW=3e-03 | toploc_max=0.25000 (SNR= 0.80x) | relL2_SNR= 1.47x | overlap=0.9941 | flips=0/8
+[E3 LoRA Sweep] rel_dW=1e-02 | toploc_max=0.68750 (SNR= 2.20x) | relL2_SNR= 3.95x | overlap=0.9893 | flips=0/8
+[E3 LoRA Sweep] rel_dW=3e-02 | toploc_max=1.62500 (SNR= 5.20x) | relL2_SNR=11.52x | overlap=0.9736 | flips=0/8
+[E3 Real FT] step= 1 | loss=2.090 | rel_dW=0.00007 | toploc_max=0.15625 (SNR= 0.50x) | relL2_SNR= 0.84x | flips=0/8
+[E3 Real FT] step= 2 | loss=2.087 | rel_dW=0.00013 | toploc_max=0.18750 (SNR= 0.60x) | relL2_SNR= 0.89x | flips=0/8
+[E3 Real FT] step= 5 | loss=2.051 | rel_dW=0.00033 | toploc_max=0.15625 (SNR= 0.50x) | relL2_SNR= 0.92x | flips=0/8
+[E3 Real FT] step=10 | loss=1.962 | rel_dW=0.00065 | toploc_max=0.21875 (SNR= 0.70x) | relL2_SNR= 1.34x | flips=0/8
+[E3 Real FT] step=25 | loss=1.549 | rel_dW=0.00165 | toploc_max=0.92188 (SNR= 2.95x) | relL2_SNR= 4.94x | flips=0/8
+[E3 Quant INT8] toploc_max=1.68750 (SNR=  5.40x) | overlap=0.9688 | flips=0/8
+E3_DONE
+RUNNER_META:{"label": "e3_toploc_drift", "rc": 0, "wall_s": 23.419, "remote_dir": "/content/gpu-verify-lab/runs/20261212T012014Z-e3_toploc_drift"}

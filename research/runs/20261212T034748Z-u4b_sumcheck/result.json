@@ -1,0 +1,54 @@
+{
+  "qwen1.5b_mlp_b4t128": {
+    "shape": [
+      512,
+      1536,
+      8960
+    ],
+    "K_pad": 2048,
+    "sumcheck_rounds": 11,
+    "algebraic_verify_passed": true,
+    "native_gemm_ms": 0.197,
+    "sumcheck_prover_ms": 3.3,
+    "prover_to_gemm_ratio": 16.78
+  },
+  "llama8b_attn_b4t256": {
+    "shape": [
+      1024,
+      4096,
+      4096
+    ],
+    "K_pad": 4096,
+    "sumcheck_rounds": 12,
+    "algebraic_verify_passed": true,
+    "native_gemm_ms": 0.446,
+    "sumcheck_prover_ms": 3.0,
+    "prover_to_gemm_ratio": 6.72
+  },
+  "square_2048": {
+    "shape": [
+      2048,
+      2048,
+      2048
+    ],
+    "K_pad": 2048,
+    "sumcheck_rounds": 11,
+    "algebraic_verify_passed": true,
+    "native_gemm_ms": 0.243,
+    "sumcheck_prover_ms": 1.97,
+    "prover_to_gemm_ratio": 8.11
+  },
+  "square_4096": {
+    "shape": [
+      4096,
+      4096,
+      4096
+    ],
+    "K_pad": 4096,
+    "sumcheck_rounds": 12,
+    "algebraic_verify_passed": true,
+    "native_gemm_ms": 1.767,
+    "sumcheck_prover_ms": 3.84,
+    "prover_to_gemm_ratio": 2.17
+  }
+}

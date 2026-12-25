@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T155530Z-w6_d1_full_model",
+ "adopted": true,
+ "source": "../runs/20261212T155530Z-w6_d1_full_model",
+ "problem": null,
+ "label": "w6_d1_full_model",
+ "start": "2026-12-12T15:55:30Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "015e325cf0f856eda2f4ecdd4a075a490be073fb3afed5c846dd595ddb95aff5",
+   "bytes": 1684
+  },
+  "stdout.log": {
+   "sha256": "02b4841692fd3cf40bc5bfe80c9048ec1c35a83d2f6775641c63d2e32b0bbef5",
+   "bytes": 4318
+  }
+ }
+}

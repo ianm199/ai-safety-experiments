@@ -1,0 +1,35 @@
+Loading Qwen/Qwen2.5-1.5B-Instruct for U3 Remote Latency Contention Probe...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 15/338 [00:00<00:02, 137.42it/s]
+Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 322.17it/s]
+Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 392.50it/s]
+Loading weights:  47%|████▋     | 160/338 [00:00<00:00, 418.33it/s]
+Loading weights:  62%|██████▏   | 209/338 [00:00<00:00, 442.04it/s]
+Loading weights:  76%|███████▌  | 257/338 [00:00<00:00, 453.73it/s]
+Loading weights:  92%|█████████▏| 311/338 [00:00<00:00, 480.02it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 436.45it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[U3] clean_b4                   | med= 34.44ms | p90= 35.04ms | p99= 36.00ms | max= 38.54ms
+[U3] noisy_multitenant          | med= 34.47ms | p90= 47.92ms | p99= 54.38ms | max= 58.57ms
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  22%|██▏       | 63/290 [00:00<00:00, 622.46it/s]
+Loading weights:  68%|██████▊   | 197/290 [00:00<00:00, 1036.96it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1079.28it/s]
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[U3] covert_concurrent_cont     | med= 52.64ms | p90= 65.50ms | p99= 71.43ms | max=292.41ms
+[U3] covert_concurrent_paced    | med= 39.47ms | p90= 57.77ms | p99= 67.79ms | max= 72.73ms
+[U3 Detector] covert_concurrent_cont   vs_clean_b4            | LR AUC=1.000 | RF AUC=1.000
+[U3 Detector] covert_concurrent_paced  vs_clean_b4            | LR AUC=1.000 | RF AUC=1.000
+[U3 Detector] covert_concurrent_cont   vs_noisy_multitenant   | LR AUC=1.000 | RF AUC=1.000
+[U3 Detector] covert_concurrent_paced  vs_noisy_multitenant   | LR AUC=1.000 | RF AUC=1.000
+[U3 Detector] covert_concurrent_cont   vs_all_benign          | LR AUC=1.000 | RF AUC=1.000
+[U3 Detector] covert_concurrent_paced  vs_all_benign          | LR AUC=1.000 | RF AUC=1.000
+U3_DONE
+RUNNER_META:{"label": "u3_remote_latency", "rc": 0, "wall_s": 245.05, "remote_dir": "/content/gpu-verify-lab/runs/20261212T032037Z-u3_remote_latency"}

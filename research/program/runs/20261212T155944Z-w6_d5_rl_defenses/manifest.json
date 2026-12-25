@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T155944Z-w6_d5_rl_defenses",
+ "adopted": true,
+ "source": "../runs/20261212T155944Z-w6_d5_rl_defenses",
+ "problem": null,
+ "label": "w6_d5_rl_defenses",
+ "start": "2026-12-12T15:59:44Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "b7b1131dbbd172621f1452932cf1fb5263b2631996173813992f8aff5d315ee8",
+   "bytes": 3928
+  },
+  "stdout.log": {
+   "sha256": "54ecaa2b09f81792f7b7fdaf45a2cbe2c9338261ad9657c7dd9f0c7f46460289",
+   "bytes": 2157
+  }
+ }
+}

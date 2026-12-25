@@ -1,0 +1,114 @@
+{
+ "attention in": {
+  "ms": {
+   "64": 0.0326,
+   "128": 0.0329,
+   "two calls": 0.0488,
+   "pieces of 256": 0.4703,
+   "pieces of 512": 0.2507,
+   "pieces of 1024": 0.1298
+  },
+  "same bits": {
+   "128": true,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": true
+  },
+  "per step": 28
+ },
+ "attention out": {
+  "ms": {
+   "64": 0.023,
+   "128": 0.0233,
+   "two calls": 0.0429,
+   "pieces of 256": 0.3409,
+   "pieces of 512": 0.1878,
+   "pieces of 1024": 0.1333
+  },
+  "same bits": {
+   "128": true,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": false
+  },
+  "per step": 28
+ },
+ "feed-forward in": {
+  "ms": {
+   "64": 0.2583,
+   "128": 0.2834,
+   "two calls": 0.513,
+   "pieces of 256": 3.6087,
+   "pieces of 512": 1.881,
+   "pieces of 1024": 0.8581,
+   "pieces of 2048": 0.4763,
+   "pieces of 4096": 0.4466,
+   "pieces of 8192": 0.4953
+  },
+  "same bits": {
+   "128": false,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": false,
+   "pieces of 2048": true,
+   "pieces of 4096": true,
+   "pieces of 8192": true
+  },
+  "per step": 28
+ },
+ "feed-forward out": {
+  "ms": {
+   "64": 0.1292,
+   "128": 0.1317,
+   "two calls": 0.1723,
+   "pieces of 256": 0.3751,
+   "pieces of 512": 0.2201,
+   "pieces of 1024": 0.199
+  },
+  "same bits": {
+   "128": false,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": false
+  },
+  "per step": 28
+ },
+ "word scores": {
+  "ms": {
+   "64": 2.1605,
+   "128": 2.2525,
+   "two calls": 4.3431,
+   "pieces of 256": 33.0713,
+   "pieces of 512": 15.9368,
+   "pieces of 1024": 6.9319,
+   "pieces of 2048": 4.1971,
+   "pieces of 4096": 3.9862,
+   "pieces of 8192": 4.3315
+  },
+  "same bits": {
+   "128": true,
+   "pieces of 256": false,
+   "pieces of 512": false,
+   "pieces of 1024": false,
+   "pieces of 2048": false,
+   "pieces of 4096": false,
+   "pieces of 8192": true
+  },
+  "per step": 1
+ },
+ "one step": {
+  "64": 14.566321166785201,
+  "128": 15.446195616361063,
+  "two calls": 26.100171783627957,
+  "best exact": 24.229566700296346
+ },
+ "sampling": {
+  "copy to 32 bits": 0.23397419999279617,
+  "penalties": 0.46060123333973024,
+  "top k and top p": 0.4040388333275283,
+  "draw": 0.13324631666667605,
+  "best 20 of the raw scores": 0.3393255666727176,
+  "best 64 of the raw scores": 0.343755450004816,
+  "largest raw score": 0.0466974333297306
+ }
+}

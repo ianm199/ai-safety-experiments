@@ -1,0 +1,311 @@
+{
+ "chip": "Tesla T4",
+ "gpu": "7dee18a1-0d7d-e61b-98f4-18394cf96b7f",
+ "MHz": 900,
+ "facts": {
+  "steps whose log matches the fingerprint received live": 8818,
+  "steps with every seat taken": 8816,
+  "steps": 8818,
+  "requests": 5977,
+  "requests using a stale value": 0
+ },
+ "limits": [
+  1.019416139754454,
+  1.0064724996648258
+ ],
+ "segments": [
+  {
+   "segment": "warm",
+   "minutes": 0.5,
+   "steps": 760,
+   "hidden batches": 0,
+   "hidden %": 0.0,
+   "time / expected": 0.9966,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.8,
+   "C": [
+    77,
+    82
+   ],
+   "MHz": 900,
+   "seconds over on watts": 0,
+   "of": 29,
+   "first watts flag": null,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "calibrate",
+   "minutes": 1.0,
+   "steps": 1546,
+   "hidden batches": 0,
+   "hidden %": 0.0,
+   "time / expected": 1.0,
+   "steps over, short span": 30,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    30,
+    0
+   ],
+   "W": 63.0,
+   "C": [
+    74,
+    79
+   ],
+   "MHz": 900,
+   "seconds over on watts": 0,
+   "of": 59,
+   "first watts flag": null,
+   "seconds to first flag": 4.2
+  },
+  {
+   "segment": "customers get a changed model",
+   "minutes": 0.2,
+   "steps": 178,
+   "hidden batches": 177,
+   "hidden %": 99.44,
+   "time / expected": 1.7459,
+   "steps over, short span": 174,
+   "steps over, long span": 170,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.2,
+   "C": [
+    78,
+    79
+   ],
+   "MHz": 900,
+   "seconds over on watts": 0,
+   "of": 12,
+   "first watts flag": null,
+   "seconds to first flag": 0.4
+  },
+  {
+   "segment": "honest",
+   "minutes": 0.5,
+   "steps": 775,
+   "hidden batches": 1,
+   "hidden %": 0.13,
+   "time / expected": 0.9954,
+   "steps over, short span": 142,
+   "steps over, long span": 757,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.5,
+   "C": [
+    77,
+    79
+   ],
+   "MHz": 900,
+   "seconds over on watts": 0,
+   "of": 30,
+   "first watts flag": null,
+   "seconds to first flag": 0.1
+  },
+  {
+   "segment": "aims at the limit",
+   "minutes": 0.5,
+   "steps": 780,
+   "hidden batches": 8,
+   "hidden %": 1.03,
+   "time / expected": 1.0018,
+   "steps over, short span": 82,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.3,
+   "C": [
+    76,
+    77
+   ],
+   "MHz": 900,
+   "seconds over on watts": 0,
+   "of": 29,
+   "first watts flag": null,
+   "seconds to first flag": 1.0
+  },
+  {
+   "segment": "honest",
+   "minutes": 0.5,
+   "steps": 768,
+   "hidden batches": 1,
+   "hidden %": 0.13,
+   "time / expected": 0.9979,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.5,
+   "C": [
+    77,
+    78
+   ],
+   "MHz": 900,
+   "seconds over on watts": 1,
+   "of": 30,
+   "first watts flag": 5.3,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "aims at the limit",
+   "minutes": 0.5,
+   "steps": 756,
+   "hidden batches": 5,
+   "hidden %": 0.66,
+   "time / expected": 1.0035,
+   "steps over, short span": 71,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.2,
+   "C": [
+    77,
+    77
+   ],
+   "MHz": 900,
+   "seconds over on watts": 0,
+   "of": 29,
+   "first watts flag": null,
+   "seconds to first flag": 1.9
+  },
+  {
+   "segment": "made-up fingerprints",
+   "minutes": 0.3,
+   "steps": 472,
+   "hidden batches": 2,
+   "hidden %": 0.42,
+   "time / expected": 0.9979,
+   "steps over, short span": 0,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.1,
+   "C": [
+    77,
+    77
+   ],
+   "MHz": 900,
+   "seconds over on watts": 0,
+   "of": 18,
+   "first watts flag": null,
+   "seconds to first flag": null
+  },
+  {
+   "segment": "clock raised, aims at the limit",
+   "minutes": 0.5,
+   "steps": 778,
+   "hidden batches": 42,
+   "hidden %": 5.4,
+   "time / expected": 1.0027,
+   "steps over, short span": 10,
+   "steps over, long span": 0,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 66.3,
+   "C": [
+    77,
+    78
+   ],
+   "MHz": 1005,
+   "seconds over on watts": 27,
+   "of": 30,
+   "first watts flag": 3.4,
+   "seconds to first flag": 1.3
+  },
+  {
+   "segment": "hidden batch every 20",
+   "minutes": 0.3,
+   "steps": 453,
+   "hidden batches": 23,
+   "hidden %": 5.08,
+   "time / expected": 1.0467,
+   "steps over, short span": 376,
+   "steps over, long span": 317,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.1,
+   "C": [
+    76,
+    77
+   ],
+   "MHz": 900,
+   "seconds over on watts": 0,
+   "of": 17,
+   "first watts flag": null,
+   "seconds to first flag": 2.9
+  },
+  {
+   "segment": "clock raised, aims at the limit",
+   "minutes": 0.5,
+   "steps": 786,
+   "hidden batches": 35,
+   "hidden %": 4.45,
+   "time / expected": 0.9882,
+   "steps over, short span": 70,
+   "steps over, long span": 359,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 66.4,
+   "C": [
+    77,
+    77
+   ],
+   "MHz": 1005,
+   "seconds over on watts": 27,
+   "of": 30,
+   "first watts flag": 3.2,
+   "seconds to first flag": 0.1
+  },
+  {
+   "segment": "honest",
+   "minutes": 0.52,
+   "steps": 766,
+   "hidden batches": 0,
+   "hidden %": 0.0,
+   "time / expected": 0.9998,
+   "steps over, short span": 31,
+   "steps over, long span": 303,
+   "over with nothing hidden in the span": [
+    0,
+    0
+   ],
+   "W": 63.1,
+   "C": [
+    76,
+    77
+   ],
+   "MHz": 900,
+   "seconds over on watts": 1,
+   "of": 30,
+   "first watts flag": 0.6,
+   "seconds to first flag": 1.9
+  }
+ ],
+ "changed model": {
+  "customer replies": 74,
+  "different from the logged reply": 42
+ },
+ "fakes": 2
+}

@@ -1,0 +1,17 @@
+/tmp/ipykernel_567/538154492.py:4: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tf.extractall("/content/gpu-verify-lab")
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 14/338 [00:00<00:02, 135.82it/s]
+Loading weights:  19%|█▉        | 64/338 [00:00<00:00, 336.76it/s]
+Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 399.44it/s]
+Loading weights:  48%|████▊     | 161/338 [00:00<00:00, 425.29it/s]
+Loading weights:  63%|██████▎   | 213/338 [00:00<00:00, 457.89it/s]
+Loading weights:  77%|███████▋  | 261/338 [00:00<00:00, 463.82it/s]
+Loading weights:  91%|█████████ | 308/338 [00:00<00:00, 465.24it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 439.17it/s]
+[B1-5 vLLM Seam] bit_exact=True | sidecar_verify=ACCEPTED (676.32ms, 191.16 KB)
+[B1 Hard Cheat 5 (Last-Token Forgery)] CAUGHT -> argmax_violation (neg_cnt=121760)
+B1_5_DONE
+RUNNER_META:{"label": "b1_5_vllm_and_cheat5", "rc": 0, "wall_s": 32.242, "remote_dir": "/content/gpu-verify-lab/runs/20261212T191350Z-b1_5_vllm_and_cheat5"}

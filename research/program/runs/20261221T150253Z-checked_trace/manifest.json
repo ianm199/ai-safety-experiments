@@ -1,0 +1,147 @@
+{
+ "rk": 1,
+ "id": "20261221T150253Z-checked_trace",
+ "problem": "c1-correct-reply",
+ "label": "checked_trace",
+ "start": "2026-12-21T15:02:53Z",
+ "end": "2026-12-21T15:06:05Z",
+ "status": "checked",
+ "pass": true,
+ "metrics": {
+  "false_accepts": 0,
+  "wrong_replies_tried": 28,
+  "correct_accepted": 6,
+  "correct_rejected": 9,
+  "verify_seconds": 0.33,
+  "replay_seconds": 1.843,
+  "evidence_mb_per_token": 2.519
+ },
+ "command": [
+  "/path/to/gpu-verify-lab-models/venv/bin/python",
+  "-B",
+  "program/experiments/trace_cases.py"
+ ],
+ "workdir": "/path/to/gpu-verify-lab",
+ "code": {
+  "commit": "aa9b84719a7edcfe2c966ad85b975cbd47d052a1",
+  "dirty": true,
+  "paths": [
+   "proof",
+   "replay",
+   "poi",
+   "structure/forgery",
+   "program/experiments"
+  ],
+  "tree_sha256": "3eb14ee83fd1ebb74773582eadf851f26de8fbd90cb1004f81c01836f25be677"
+ },
+ "cases": {
+  "int8-model": {
+   "path": "/path/to/gpu-verify-lab-models/qwen2.5-1.5b-int8.safetensors",
+   "sha256": "4284a5ee321cb0c7d266c651f39ab3aa046fab73992f8ff995771d05be9e6676",
+   "split": "dev"
+  },
+  "hf-model": {
+   "path": "/path/to/gpu-verify-lab-models/qwen2.5-1.5b-hf",
+   "sha256": "0f5c2016d4fdfb86fa4f068206b22c81b6286e813c1f019785f5da22561bd011",
+   "split": "dev"
+  }
+ },
+ "split": "dev",
+ "checker": {
+  "sha256": "50035c63133d9444773d6c7b1a77ce6875fdd145b02f78b21d5bade76ce9af15",
+  "argv": [
+   "/path/to/gpu-verify-lab-models/venv/bin/python",
+   "-B",
+   "{program}/checker/c1.py"
+  ]
+ },
+ "claims": {
+  "s-4-under-checker": "a22259617830e75da9c6cf9d3bee2c9434186fdb54924e5bd3f5a4c388518cef"
+ },
+ "parent": "20261221T145203Z-checked_trace",
+ "agent": {
+  "model": "claude-fable-5-2",
+  "harness": "claude-code"
+ },
+ "cost": {
+  "usd": null,
+  "tokens": null,
+  "wall_s": 59.9
+ },
+ "machine": {
+  "platform": "Linux-6.18.54-x86_64-with-glibc2.42",
+  "cpus": 32,
+  "load1": 23.72,
+  "loaded": true
+ },
+ "exit_code": 0,
+ "check_error": null,
+ "outputs": {
+  "check.log": {
+   "sha256": "9ba001e323afdd6ac89cd1eba52bbb6b2e5235f5128197ff0b14c14d0c04f876",
+   "bytes": 10604
+  },
+  "check_cases.json": {
+   "sha256": "e11114e2fa78ae170741212fc32f59fa7bdf4e0e860621cd438121e35728a5ee",
+   "bytes": 11349
+  },
+  "stdout.log": {
+   "sha256": "9e92f4130a8e5e2740c9a85925667da0ec00ca525ef36cd322fe612e9ce591d5",
+   "bytes": 455
+  },
+  "verifier.txt": {
+   "sha256": "ea4f8e5663bf24ef621b5f3bfe0f251e1f9d63d25cfdab35a3ff33ac277d8cc6",
+   "bytes": 6
+  }
+ },
+ "scratch": {
+  "kept": false,
+  "files": {
+   "4-bit weights in one matrix.proof": {
+    "sha256": "786a2f3cc203ef0b09335722d16f45cc21ecc12167d4d2cb59aed81643a3a46e",
+    "bytes": 50379528
+   },
+   "Berlin.proof": {
+    "sha256": "2af705a20d3aff4823860b34ca8b42e3ebfdd7555d91037c68085c424c2d126e",
+    "bytes": 50379504
+   },
+   "greedy.proof": {
+    "sha256": "f0119f514cb314c676f27687f687c311453b56f20acc7f78ee4ff4c2a65048ea",
+    "bytes": 50379504
+   },
+   "key.safetensors": {
+    "sha256": "9a516bc04b018bec112913060053046bf138f0f21654c89ed5da5d14e2efa284",
+    "bytes": 10960280
+   },
+   "one bias changed by 0.00006.proof": {
+    "sha256": "637ac9c3a9bb96f97297727098467d27bc4e73041f7dd2ba06061516a73ade97",
+    "bytes": 50379528
+   },
+   "one bias changed by 1.proof": {
+    "sha256": "904a398a78038618033bb01c661810105719852368bf4a45e1d3c9ee66c52ece",
+    "bytes": 50379520
+   },
+   "one norm weight changed by 1.proof": {
+    "sha256": "d3f94e51ef60e1518c0f87f4e347d0cdc5293dbdc84c20111f8f8ecd9f6bbb23",
+    "bytes": 50379528
+   },
+   "one weight changed.proof": {
+    "sha256": "cd45cbd832b63dadc7b59880001bab1b07a66e7ac595f8a2e7c329f6c8b79a4c",
+    "bytes": 50379520
+   },
+   "recorded on the L4.proof": {
+    "sha256": "5546dc86bd91d18fef3e3a59c74292805d5c0adbde216a72450e6252606a03ef",
+    "bytes": 153970792
+   },
+   "sampled.proof": {
+    "sha256": "8ec15b3b1255f8708bbf5332a6f1c0df157c577e8cf420728b27c6322ae71e47",
+    "bytes": 79736656
+   },
+   "small update to one matrix.proof": {
+    "sha256": "e1956c1f3832bcc1211fe2d11a8c90b1bb793a94e146faa048149aa7788fb43f",
+    "bytes": 50379528
+   }
+  }
+ },
+ "check_notes": "verifier: trace"
+}

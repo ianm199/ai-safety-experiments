@@ -1,0 +1,18 @@
+{
+ "rk": 1,
+ "id": "20261212T190729Z-b1_234_end_to_end",
+ "adopted": true,
+ "source": "../runs/20261212T190729Z-b1_234_end_to_end",
+ "problem": null,
+ "label": "b1_234_end_to_end",
+ "start": "2026-12-12T19:07:29Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "stdout.log": {
+   "sha256": "998468981c8e010908c3057cb62733781b08b012cf4562c9c65fc22db279fd65",
+   "bytes": 2509
+  }
+ }
+}

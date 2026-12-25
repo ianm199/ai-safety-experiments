@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T042813Z-w3_puf_l4_die5",
+ "adopted": true,
+ "source": "../runs/20261212T042813Z-w3_puf_l4_die5",
+ "problem": null,
+ "label": "w3_puf_l4_die5",
+ "start": "2026-12-12T04:28:13Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "6aef08bb3aa7f4b4d4962dd9d266718a1bd215cbd14d92d615cb91b5da8a7947",
+   "bytes": 37506
+  },
+  "stdout.log": {
+   "sha256": "998239edbcdb8dca04e5d5a02e50fbb926cea0b8da017b0387ee048b41bc38ab",
+   "bytes": 691
+  }
+ }
+}

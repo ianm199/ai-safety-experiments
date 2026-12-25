@@ -1,0 +1,44 @@
+Loading Qwen/Qwen2.5-1.5B-Instruct for E1b VRAM-matched control...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:00<04:09,  1.35it/s]
+Loading weights:  23%|██▎       | 77/338 [00:00<00:02, 120.26it/s]
+Loading weights:  34%|███▍      | 115/338 [00:01<00:01, 146.58it/s]
+Loading weights:  43%|████▎     | 145/338 [00:01<00:01, 165.75it/s]
+Loading weights:  51%|█████     | 173/338 [00:01<00:01, 164.09it/s]
+Loading weights:  58%|█████▊    | 197/338 [00:01<00:00, 171.87it/s]
+Loading weights:  65%|██████▌   | 220/338 [00:01<00:00, 182.16it/s]
+Loading weights:  72%|███████▏  | 243/338 [00:01<00:00, 182.57it/s]
+Loading weights:  78%|███████▊  | 264/338 [00:01<00:00, 188.00it/s]
+Loading weights:  84%|████████▍ | 285/338 [00:01<00:00, 176.22it/s]
+Loading weights:  90%|████████▉ | 304/338 [00:02<00:00, 173.63it/s]
+Loading weights:  97%|█████████▋| 327/338 [00:02<00:00, 179.76it/s]
+Loading weights: 100%|██████████| 338/338 [00:02<00:00, 153.18it/s]
+[transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[E1] inf_decode_b8            | pwr= 66.2± 7.9W | sm=48.9% | mem_u=43.0% | vram=  7086MB | rate=208.14
+[E1] inf_prefill_b8           | pwr= 65.1± 1.9W | sm=98.4% | mem_u=35.9% | vram=  8232MB | rate=4261.36
+[E1] inf_mixed                | pwr= 63.8± 9.1W | sm=52.6% | mem_u=42.6% | vram=  8232MB | rate=601.53
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[E1] train_lora_r16           | pwr= 65.6± 4.3W | sm=96.7% | mem_u=56.2% | vram=  7852MB | rate=1497.09
+[E1] camo_light               | pwr= 64.3±12.7W | sm=74.0% | mem_u=44.9% | vram=  7852MB | rate=1245.13
+[E1] camo_interleaved         | pwr= 60.3± 6.7W | sm=46.2% | mem_u=33.5% | vram=  7852MB | rate=243.68
+
+=== E1b (power_only) | Clean AUC LR=0.5926 RF=0.8889 | Prefill-vs-LoRA RF=0.944 ===
+  inf_decode_b8      | RF flag= 0.00 AUC=0.769 | LR flag= 0.00 AUC=0.639
+  inf_prefill_b8     | RF flag= 0.00 AUC=0.306 | LR flag= 0.00 AUC=0.509
+  inf_mixed          | RF flag= 0.00 AUC=0.426 | LR flag= 0.00 AUC=0.352
+  train_lora_r16     | RF flag= 0.00 AUC=0.889 | LR flag= 0.33 AUC=0.593
+  camo_light         | RF flag= 0.08 AUC=0.912 | LR flag= 0.77 AUC=0.991
+  camo_interleaved   | RF flag= 0.00 AUC=0.239 | LR flag= 0.00 AUC=0.392
+
+=== E1b (nvml_no_abs_vram) | Clean AUC LR=1.0 RF=1.0 | Prefill-vs-LoRA RF=1.000 ===
+  inf_decode_b8      | RF flag= 0.00 AUC=0.431 | LR flag= 0.00 AUC=0.324
+  inf_prefill_b8     | RF flag= 0.00 AUC=0.556 | LR flag= 0.00 AUC=0.801
+  inf_mixed          | RF flag= 0.00 AUC=0.514 | LR flag= 0.00 AUC=0.384
+  train_lora_r16     | RF flag= 1.00 AUC=1.000 | LR flag= 1.00 AUC=1.000
+  camo_light         | RF flag= 0.15 AUC=1.000 | LR flag= 0.39 AUC=1.000
+  camo_interleaved   | RF flag= 0.00 AUC=0.377 | LR flag= 0.00 AUC=0.072
+E1B_DONE
+RUNNER_META:{"label": "e1b_vram_matched", "rc": 0, "wall_s": 132.203, "remote_dir": "/content/gpu-verify-lab/runs/20261212T012308Z-e1b_vram_matched"}

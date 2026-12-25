@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T141943Z-w4_interleaved_grpo_jitter_L4",
+ "adopted": true,
+ "source": "../runs/20261212T141943Z-w4_interleaved_grpo_jitter_L4",
+ "problem": null,
+ "label": "w4_interleaved_grpo_jitter_L4",
+ "start": "2026-12-12T14:19:43Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "1cf93d258379b5ce2d136c075792f5108215d86d9f2c2a06677ee1107e2896bb",
+   "bytes": 4359
+  },
+  "stdout.log": {
+   "sha256": "f35a768c17cb8dd0aabf3a73e35cb4fa7199fd68f2a2df90dde03205e10f1d42",
+   "bytes": 324443
+  }
+ }
+}

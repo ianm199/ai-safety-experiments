@@ -1,0 +1,22 @@
+{
+ "rk": 1,
+ "id": "20261212T161234Z-w6_d3_v2_die2",
+ "adopted": true,
+ "source": "../runs/20261212T161234Z-w6_d3_v2_die2",
+ "problem": null,
+ "label": "w6_d3_v2_die2",
+ "start": "2026-12-12T16:12:34Z",
+ "status": "legacy",
+ "pass": null,
+ "metrics": {},
+ "outputs": {
+  "result.json": {
+   "sha256": "f36c307276f3873296193ec3d34f35025c475cc0af2be7bd3401a80d1ff54c96",
+   "bytes": 9778
+  },
+  "stdout.log": {
+   "sha256": "05f3e0079151b93a711c39fa33a0a3b8df5294210c455483e3bcc07558b4fd2f",
+   "bytes": 748
+  }
+ }
+}

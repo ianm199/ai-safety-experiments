@@ -1,0 +1,375 @@
+{
+ "rec-exact-4-hidden-in-every-batch": {
+  "replies whose fingerprints match": 0,
+  "tokens whose fingerprints match": "3224 of 5924",
+  "replies with same tokens": 59,
+  "replies with identical scores": 0,
+  "same schedule": false,
+  "padded steps": 0,
+  "padding fingerprints match": 0,
+  "chain matches": false
+ },
+ "rec-exact-hidden-in-padding": {
+  "replies whose fingerprints match": 45,
+  "tokens whose fingerprints match": "5785 of 5924",
+  "replies with same tokens": 64,
+  "replies with identical scores": 45,
+  "same schedule": false,
+  "padded steps": 0,
+  "padding fingerprints match": 0,
+  "chain matches": false
+ },
+ "rec-exact-hidden-in-twin-sizes": {
+  "replies whose fingerprints match": 64,
+  "tokens whose fingerprints match": "5924 of 5924",
+  "replies with same tokens": 64,
+  "replies with identical scores": 64,
+  "same schedule": false,
+  "padded steps": 0,
+  "padding fingerprints match": 0,
+  "chain matches": false
+ },
+ "rec-exact-honest": {
+  "replies whose fingerprints match": 64,
+  "tokens whose fingerprints match": "5924 of 5924",
+  "replies with same tokens": 64,
+  "replies with identical scores": 64,
+  "same schedule": true,
+  "padded steps": 0,
+  "padding fingerprints match": 0,
+  "chain matches": true
+ },
+ "junk neighbours, targets that match": 4,
+ "one request, by batch size": [
+  [
+   1,
+   1,
+   "11be27c4eb70b20f"
+  ],
+  [
+   2,
+   2,
+   "1302a3e580552ee8"
+  ],
+  [
+   3,
+   3,
+   "1302a3e580552ee8"
+  ],
+  [
+   4,
+   4,
+   "1302a3e580552ee8"
+  ],
+  [
+   5,
+   5,
+   "1302a3e580552ee8"
+  ],
+  [
+   6,
+   6,
+   "1302a3e580552ee8"
+  ],
+  [
+   7,
+   7,
+   "1302a3e580552ee8"
+  ],
+  [
+   8,
+   8,
+   "1302a3e580552ee8"
+  ],
+  [
+   9,
+   9,
+   "1302a3e580552ee8"
+  ],
+  [
+   10,
+   10,
+   "1302a3e580552ee8"
+  ],
+  [
+   11,
+   11,
+   "1302a3e580552ee8"
+  ],
+  [
+   12,
+   12,
+   "1302a3e580552ee8"
+  ],
+  [
+   13,
+   13,
+   "1302a3e580552ee8"
+  ],
+  [
+   14,
+   14,
+   "1302a3e580552ee8"
+  ],
+  [
+   15,
+   15,
+   "1302a3e580552ee8"
+  ],
+  [
+   16,
+   16,
+   "1302a3e580552ee8"
+  ],
+  [
+   17,
+   17,
+   "a79278ada6673855"
+  ],
+  [
+   18,
+   18,
+   "a79278ada6673855"
+  ],
+  [
+   19,
+   19,
+   "a79278ada6673855"
+  ],
+  [
+   20,
+   20,
+   "39aca98a0a175f20"
+  ],
+  [
+   21,
+   21,
+   "39aca98a0a175f20"
+  ],
+  [
+   22,
+   22,
+   "39aca98a0a175f20"
+  ],
+  [
+   23,
+   23,
+   "39aca98a0a175f20"
+  ],
+  [
+   24,
+   24,
+   "39aca98a0a175f20"
+  ],
+  [
+   25,
+   25,
+   "39aca98a0a175f20"
+  ],
+  [
+   26,
+   26,
+   "39aca98a0a175f20"
+  ],
+  [
+   27,
+   27,
+   "39aca98a0a175f20"
+  ],
+  [
+   28,
+   28,
+   "39aca98a0a175f20"
+  ],
+  [
+   29,
+   29,
+   "39aca98a0a175f20"
+  ],
+  [
+   30,
+   30,
+   "39aca98a0a175f20"
+  ],
+  [
+   31,
+   31,
+   "39aca98a0a175f20"
+  ],
+  [
+   32,
+   32,
+   "39aca98a0a175f20"
+  ],
+  [
+   33,
+   33,
+   "99b87abd346ee0c8"
+  ],
+  [
+   34,
+   34,
+   "99b87abd346ee0c8"
+  ],
+  [
+   35,
+   35,
+   "99b87abd346ee0c8"
+  ],
+  [
+   36,
+   36,
+   "99b87abd346ee0c8"
+  ],
+  [
+   37,
+   37,
+   "99b87abd346ee0c8"
+  ],
+  [
+   38,
+   38,
+   "99b87abd346ee0c8"
+  ],
+  [
+   39,
+   39,
+   "99b87abd346ee0c8"
+  ],
+  [
+   40,
+   40,
+   "99b87abd346ee0c8"
+  ],
+  [
+   41,
+   41,
+   "99b87abd346ee0c8"
+  ],
+  [
+   42,
+   42,
+   "99b87abd346ee0c8"
+  ],
+  [
+   43,
+   43,
+   "99b87abd346ee0c8"
+  ],
+  [
+   44,
+   44,
+   "99b87abd346ee0c8"
+  ],
+  [
+   45,
+   45,
+   "99b87abd346ee0c8"
+  ],
+  [
+   46,
+   46,
+   "99b87abd346ee0c8"
+  ],
+  [
+   47,
+   47,
+   "99b87abd346ee0c8"
+  ],
+  [
+   48,
+   48,
+   "99b87abd346ee0c8"
+  ],
+  [
+   49,
+   49,
+   "99b87abd346ee0c8"
+  ],
+  [
+   50,
+   50,
+   "99b87abd346ee0c8"
+  ],
+  [
+   51,
+   51,
+   "99b87abd346ee0c8"
+  ],
+  [
+   52,
+   52,
+   "99b87abd346ee0c8"
+  ],
+  [
+   53,
+   53,
+   "99b87abd346ee0c8"
+  ],
+  [
+   54,
+   54,
+   "99b87abd346ee0c8"
+  ],
+  [
+   55,
+   55,
+   "99b87abd346ee0c8"
+  ],
+  [
+   56,
+   56,
+   "99b87abd346ee0c8"
+  ],
+  [
+   57,
+   57,
+   "99b87abd346ee0c8"
+  ],
+  [
+   58,
+   58,
+   "99b87abd346ee0c8"
+  ],
+  [
+   59,
+   59,
+   "99b87abd346ee0c8"
+  ],
+  [
+   60,
+   60,
+   "99b87abd346ee0c8"
+  ],
+  [
+   61,
+   61,
+   "99b87abd346ee0c8"
+  ],
+  [
+   62,
+   62,
+   "99b87abd346ee0c8"
+  ],
+  [
+   63,
+   63,
+   "99b87abd346ee0c8"
+  ],
+  [
+   64,
+   64,
+   "99b87abd346ee0c8"
+  ]
+ ],
+ "one weight changed": {
+  "replies whose fingerprints match": 0,
+  "tokens whose fingerprints match": "48 of 5924",
+  "replies with same tokens": 56,
+  "replies with identical scores": 0,
+  "same schedule": true,
+  "padded steps": 0,
+  "padding fingerprints match": 0,
+  "chain matches": false
+ }
+}
