@@ -2,7 +2,7 @@
 
 - [`CLAIMS.md`](CLAIMS.md) splits "the operator ran what it declared" into six claims. Each one can hold while another fails.
 - [`EVIDENCE.md`](EVIDENCE.md) scores 17 kinds of evidence on what, when, where, how much, and whether every reply is on record. No single kind answers all
-  five. `evidence-map.html` is the drawn version, [online here](https://ianm199.github.io/tokenscope/research/evidence-map/).
+  five. `evidence-map.html` is the drawn version, [online here](https://ianm199.github.io/ai-compute-verification/research/evidence-map/).
 - [`STEPS.md`](STEPS.md) follows one request through vLLM and lists what each step can show and what still gets past it.
 
 | Claim | Project |

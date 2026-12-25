@@ -29,15 +29,15 @@ Two questions have no project yet: whether every reply was logged, and whether t
 3. **A time limit is only as good as the fastest code anyone has.** Every 1% an operator saves buys room for a few percent of hidden requests.
    ([hidden-work](hidden-work/faster))
 4. **If hidden work cannot be ruled out, limit what leaves.** Petrie, Mühlhäuser and Drotos proposed a budget for unexplained output. We add that the
-   schedule has to be fixed or counted in it. ([write-up](https://ianm199.github.io/tokenscope/research/))
+   schedule has to be fixed or counted in it. ([write-up](https://ianm199.github.io/ai-compute-verification/research/))
 5. **A signature identifies a chip. It does not identify the work.** One chip can compute while another signs. ([chip-identity](chip-identity))
 
 ## Where to start
 
-- **Ten minutes:** the write-up, [What an exact rerun misses](https://ianm199.github.io/tokenscope/research/).
+- **Ten minutes:** the write-up, [What an exact rerun misses](https://ianm199.github.io/ai-compute-verification/research/).
 - **The whole argument:** [`framework/CLAIMS.md`](framework/CLAIMS.md) splits the goal into six claims. The
-  [evidence map](https://ianm199.github.io/tokenscope/research/evidence-map/) scores 17 kinds of evidence on what, when, where, how much, and whether every reply is on record.
-- **Try something:** check a proof in your browser with the [TokenScope verifier](https://ianm199.github.io/tokenscope/ts03/).
+  [evidence map](https://ianm199.github.io/ai-compute-verification/research/evidence-map/) scores 17 kinds of evidence on what, when, where, how much, and whether every reply is on record.
+- **Try something:** check a proof in your browser with the [TokenScope verifier](https://ianm199.github.io/ai-compute-verification/ts03/).
 - **What we got wrong:** [`LEDGER.md`](LEDGER.md) lists the predictions and how each one came out.
 
 ## How far to trust this

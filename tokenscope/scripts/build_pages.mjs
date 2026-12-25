@@ -73,7 +73,7 @@ const receipts = fs.readFileSync(path.join(verifier, "ts03-receipt.js"), "utf8")
 const standalone = fs.readFileSync(path.join(verifier, "index.html"), "utf8")
   .replace('<script src="./ts03-receipt.js"></script>', () =>
     `<script type="application/json" id="assets">${JSON.stringify(embedded)}</script><script>${receipts}</script>`)
-  .replaceAll('href="../', 'href="https://ianm199.github.io/tokenscope/');
+  .replaceAll('href="../', 'href="https://ianm199.github.io/ai-compute-verification/');
 fs.writeFileSync(path.join(verifier, "tokenscope.html"), standalone);
 
 // Only custom prompts need the full integer checkpoint.
