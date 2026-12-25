@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Proof of inference review</title>
+<meta name="claude:search" content="A review of the GPU verification lab: every prediction it tested, what held, what failed and what was overturned. Shows a coloured grid of 95 tests, where seven questions stand, why time limits alone cannot rule out hidden work, lessons and next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf3fb);--mute:light-dark(#4c5c70,#a9bacb);--sky:light-dark(#4fb3e8,#1d5f88);--on:light-dark(#10223a,#fff);--hot:#ff7a1a;--line:light-dark(#d3dde7,#26394f);--wash:light-dark(#eaf5fc,#12243a);--yes:light-dark(#10223a,#eaf3fb);--part:light-dark(#fff,#6fa9cc);--partline:light-dark(#10223a,#6fa9cc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,4.4vw,50px);max-width:20em}h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit}small{font-size:14px;color:var(--mute)}
+.sky{background:var(--sky);color:var(--on)}.wash{background:var(--wash)}.sky small{color:var(--on)}
+.lead{font-size:18px;margin-top:16px}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:10px}nav a{font-weight:600;padding:10px 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:24px 0 8px}.nums b{display:block;font:600 clamp(34px,4.4vw,52px)/1 Outfit,sans-serif}
+.g{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:8px 20px;align-items:start;padding:8px 0}.g>b{line-height:1.3;padding-top:4px}.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cells button{font:600 13px/1 Inter,sans-serif;width:58px;height:32px;padding:0;border:2px solid transparent;border-radius:3px;cursor:pointer;color:var(--bg)}
+.yes{background:var(--yes)}.cells .part,.key .part{background:var(--part);color:#10223a;border-color:var(--partline)}.cells .open,.key .open{background:transparent;color:var(--on);border:2px dashed var(--on)}.cells .no,.key .no{background:var(--hot);color:#10223a}
+.cells .over,.key .over{background:repeating-linear-gradient(135deg,var(--yes) 0 5px,var(--hot) 5px 10px);color:var(--ink)}.cells .over span{background:var(--bg);padding:3px 4px;border-radius:2px}
+.cells button:focus-visible,.cells button[aria-pressed=true]{outline:3px solid var(--on);outline-offset:2px}
+.none{font-weight:600;padding:5px 0}.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:14px 0;font-size:14px;font-weight:600}.key i{display:inline-block;width:24px;height:15px;border-radius:2px;margin-right:7px;vertical-align:-2px;border:2px solid transparent}
+#say{background:var(--bg);color:var(--ink);padding:14px 16px;border-radius:4px;min-height:92px;margin-top:10px}#say p{margin:4px 0 0;max-width:none;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) 116px minmax(0,1.7fr) minmax(0,1.7fr);gap:10px 24px;padding:16px 0;border-top:1px solid var(--line)}.row.h{font-weight:700;font-size:14px;border:0;padding:4px 0}.row h3{margin:0}
+.tag{font-weight:700;font-size:14px;text-align:center;padding:6px 8px;border-radius:3px;align-self:start}.t1{background:var(--ink);color:var(--bg)}.t2{background:var(--sky);color:var(--on)}.t3{background:var(--hot);color:#10223a}.t4{border:2px dashed var(--mute);padding:4px 6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px;margin-top:22px}.steps div{border-top:6px solid var(--ink);padding-top:12px}.steps .turn{border-color:var(--hot)}.steps p{font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:6px 24px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.track{display:flex;align-items:center;gap:12px;height:40px}.track i{display:block;height:100%;background:var(--hot);flex:none;border-radius:0 3px 3px 0}.track b{font:600 22px/1.1 Outfit,sans-serif}.track .all{background:repeating-linear-gradient(135deg,var(--hot) 0 12px,transparent 12px 20px);flex:1}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+ol,ul{margin:8px 0 0;padding-left:22px;max-width:72ch}li{margin-bottom:12px}li::marker{font-weight:700}
+.pair{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 14px;align-items:center;margin:8px 0;font-size:15px}.pair div{display:flex;align-items:center;gap:10px}.pair i{display:block;height:22px;flex:none;background:var(--ink)}.pair i.o{background:var(--hot)}.pair.one{grid-template-columns:minmax(0,1fr);margin:4px 0}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr) 116px}.row>div{grid-column:1/-1}.row.h{display:none}.row>div::before{content:attr(data-l);display:block;font-size:14px;font-weight:700;color:var(--mute)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nums{grid-template-columns:1fr 1fr}.g,.bar,.steps{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="band sky"><div class="in">
+<h1>Software can prove the logged work was right. It cannot yet prove nothing else ran.</h1>
+<p class="lead">This reviews the lab from 11 to 22 December 2026: 95 predictions about checking AI inference with software. Reruns caught every sampled fake. Time limits passed one full hour on an L4 and failed one on a T4. Then we found a way to hide requests inside the logged batches, and code slightly faster than ours would now beat the limits.</p>
+<p><b>Corrected on 25 December.</b> The one-hour reruns compared fingerprints taken before each word was drawn. They did not compare the delivered words, so a changed last word would have been missed. The samples could never include the first or last step. <a href="https://ianm199.github.io/tokenscope/research/">The later write-up</a> covers this and the limits on what can leave.</p>
+<div class="nums" id="nums"></div>
+<div id="grid" style="margin-top:22px"></div>
+<div class="key"><span><i class="yes"></i>Held</span><span><i class="over"></i>Held, then undercut later</span><span><i class="part"></i>Held in part</span><span><i class="open"></i>Too close to call</span><span><i class="no"></i>Failed</span></div>
+<div id="say" aria-live="polite"></div>
+<p style="margin-top:12px"><small>Select a test to read its prediction as written in the ledger. “Held” means the prediction was right. Some correct predictions were bad news, such as S-1, which showed our own proof could be forged.</small></p>
+<nav><a href="#claims">Where each question stands</a><a href="#story">How it went</a><a href="#hidden">Hidden work</a><a href="#lessons">Lessons</a><a href="#trust">How far to trust this</a><a href="#new">What is new</a><a href="#next">What to do next</a></nav>
+</div></div>
+
+<div class="band" id="claims"><div class="in">
+<h2>Seven questions, very uneven progress</h2>
+<p>The long-run goal is that people can provably run inference and nothing else. That needs an answer to all seven. Most of the testing went into two of them.</p>
+<div class="row h"><span>Question</span><span>Status</span><span>Best result</span><span>What is missing</span></div>
+<div id="rows"></div>
+</div></div>
+
+<div class="band wash" id="story"><div class="in">
+<h2>Twice, breaking our own work changed the direction</h2>
+<div class="steps">
+<div><h3>11–12 December: wide survey</h3><p>35 tests on power, timing, memory, chip quirks and fast proofs. It ended with a “zero-trust” proof system called POI1.</p></div>
+<div class="turn"><h3>21 December: POI1 falls</h3><p>We forged a proof that the capital of France is Berlin, without running the model. The checker accepted it. It never checked that each step follows from the last.</p></div>
+<div><h3>Exact replay</h3><p>Rerunning a reply in whole-number arithmetic caught every forgery. A new proof with linked steps did too. It held on a T4.</p></div>
+<div class="turn"><h3>Ordinary vLLM works too</h3><p>With the batch schedule recorded, normal 16-bit vLLM reran bit for bit on a second T4. Whole-number models stopped being the main route.</p></div>
+<div><h3>Recorder, then a clock</h3><p>A modified vLLM records every step. It exposed all altered replies and missed hidden batches. So we added an outside clock, then power.</p></div>
+<div class="turn"><h3>22 December: a full hour, then a new attack</h3><p>An L4 kept hidden work to 0.34% for an hour, and a T4 let 5.6% through. Then we hid requests inside the logged batches without changing any logged number.</p></div>
+</div></div></div>
+
+<div class="band" id="hidden"><div class="in">
+<h2>Time limits alone will not rule out hidden work</h2>
+<p>For one hour, an operator served simulated customers and tried to hide extra work. A separate inspector timed every step. Our bar is at most 5% hidden. These bars show the most hidden batches in any five-minute stretch that passed.</p>
+<div id="bars"></div>
+<p style="margin-top:12px"><small>One hour on one T4 and one L4, 22 December. Bars are drawn on a scale of 0 to 6%. The operator hid whole batches between the logged ones.</small></p>
+<h3 style="margin-top:32px">Then we found a cheaper way to hide</h3>
+<p>Extra requests can share a logged batch. Ordinary vLLM changes the logged numbers when a batch grows, which would give this away. A small change to vLLM keeps them the same. The extra requests then cost far less time than a batch of their own.</p>
+<p>For each batch size, the top bar is the extra time it takes to hide 5% this way. The orange bar below it is the most time a faster way to choose tokens might save. When orange is longer, that shortcut could pay for all the hiding.</p>
+<div id="pairs"></div>
+<p style="margin-top:12px"><small>L4 chips, Qwen2.5-1.5B, scale of 0 to 14% of a step. Top bar: cheapest of the attacks tried, from 16 to 256 hidden requests. Orange bar: worked out from timing each stage. The shortcut has not been built, or checked to pick the same tokens. The limits from the L4 hour allow 0.5% to 0.7%.</small></p>
+<div class="three">
+<div><h3>Bigger batches help</h3><p>They make hiding 5% about 2.5 to 4 times as expensive. An operator would need code 2% to 3.5% faster than ours, instead of about 0.5%.</p></div>
+<div><h3>They are not enough</h3><p>Every request needs its own token choice, so bigger batches also give faster code more to save. The limit then rests on having the fastest code anyone has.</p></div>
+<div><h3>Power readings help on T4s only</h3><p>The chip’s own sensor caught both raised clocks on the T4, with some false alarms. On the L4 the gap was about 0.3 W, because honest work already draws nearly full power.</p></div>
+</div></div></div>
+
+<div class="band wash" id="lessons"><div class="in">
+<h2>Four lessons explain most of the failures</h2>
+<div class="two" style="margin-top:20px">
+<div><h3>A right answer does not reveal the run</h3><p>An operator can serve with a changed model, then make perfect evidence later with the honest one. One changed weight altered none of four test replies. Evidence has to be fixed while the work happens.</p></div>
+<div><h3>An operator can always look slower</h3><p>Early on, reply timing spotted hidden training perfectly. Then an attacker used faster code and the signal vanished. The clock test failed the same way. A limit has to come from what the chip physically cannot beat.</p></div>
+<div><h3>Our code is not the fastest code</h3><p>We assume the operator can change vLLM in any way. Wrong numbers get caught, and right numbers computed faster do not. Every 1% of time saved buys an operator a few percent of hidden requests.</p></div>
+<div><h3>Anything idle gets used</h3><p>Unused batch slots, gaps between steps, compressible weights and spare clock speed each hid real work. A check is only as strong as the idle space it leaves.</p></div>
+</div></div></div>
+
+<div class="band" id="trust"><div class="in">
+<h2>How far to trust this</h2>
+<div class="two">
+<div><h3>Our confidence ran too high</h3><p>Average confidence stated before a test, against the share that fully held:</p>
+<div class="pair"><span>December 11–12, 35 tests</span><div><i style="width:59%"></i>74% stated</div></div><div class="pair"><span></span><div><i class="o" style="width:41%"></i>51% held</div></div>
+<div class="pair"><span>Clock and power, 21 December, 18 tests</span><div><i style="width:50%"></i>63% stated</div></div><div class="pair"><span></span><div><i class="o" style="width:27%"></i>33% held</div></div>
+<div class="pair"><span>22 December, 25 tests</span><div><i style="width:55%"></i>69% stated</div></div><div class="pair"><span></span><div><i class="o" style="width:51%"></i>64% held</div></div>
+<p style="margin-top:12px"><small>The other 17 tests, S-1 to S-17, had no confidence set in advance. 11 of them held, so treat those as weaker evidence.</small></p></div>
+<div><h3>Known weak points</h3><ul>
+<li><b>Nobody outside has checked it.</b> The same AI wrote most of the checks and the attacks. One separate reviewer looked at the new proof and found a real gap, now fixed.</li>
+<li><b>Five early successes were undercut.</b> They reported fast proofs, but the proofs left out checks. Their speeds are for an incomplete proof.</li>
+<li><b>The heat correction came after the data.</b> We picked it once we had seen the 600 MHz results.</li>
+<li><b>The hour did not face the newest attack.</b> What the L4 limits allow for requests inside a batch, about 2% to 4%, is worked out from step times.</li>
+<li><b>We assume an honest start.</b> The limits come from ten minutes in which the operator is trusted not to slow down on purpose.</li>
+<li><b>Small scale.</b> The recorder and clock work used one 1.5B model on T4s and L4s. There were no large chips, no multi-GPU servers and no real traffic.</li>
+</ul></div></div>
+<h3 style="margin-top:28px">Corrected on 21 December</h3>
+<p>I rechecked the clock results from the raw files. Two statements I gave earlier were wrong or loose, and are now fixed on the older page.</p>
+<ul><li>I said an operator hid 15 batches without raising the clock. That window broke the time limit. The most that passed was 14.</li><li>I said power caught all 12 raised clocks at full speed. That is true when hidden work was also running. With a raised clock alone, it caught 9 of 12.</li></ul>
+</div></div>
+
+<div class="band wash" id="new"><div class="in">
+<h2>Much of the base is already published</h2>
+<div class="two">
+<div><h3>Confirmed from others’ work</h3><ul>
+<li>Bit-exact reruns with a recorded schedule: <a href="https://arxiv.org/abs/2606.00279">2606.00279</a> showed it first. We confirmed it on vLLM 0.35.</li>
+<li>Judging ordinary replies with a tolerance: <a href="https://arxiv.org/abs/2511.20621">DiFR</a>.</li>
+<li>Checking matrix products with a secret: <a href="https://arxiv.org/abs/1806.03287">Slalom</a> and <a href="https://github.com/lambdaclass/CommitLLM">CommitLLM</a>.</li>
+<li>An inspector’s current probe that catches hidden training: <a href="https://arxiv.org/abs/2611.29982">Kimpson</a>.</li></ul></div>
+<div><h3>Possibly ours</h3><ul>
+<li>Working attacks that hide requests from a recorded vLLM, in padding, matching batch sizes and between steps.</li>
+<li>Picking batch sizes that keep every logged number the same while extra requests share the batch. This breaks our earlier defense, which counted on the numbers changing.</li>
+<li>Random tokens in front of the prompt that tie a reply to a time window.</li>
+<li>Measuring how held-back replies beat a clock, and how much full speed wins back.</li></ul>
+<p><small>We found no earlier version of the others in a few web searches, mostly of abstracts. We have not searched for the batch-size trick yet, and vLLM has its own setting that makes numbers independent of batch size. None of this is a full literature review.</small></p></div>
+</div></div></div>
+
+<div class="band" id="next"><div class="in">
+<h2>What to do next</h2>
+<p>I would stop treating time limits as the main check on hidden work, and keep reruns and the live log.</p>
+<ol>
+<li><b>Look at limits outside the chip.</b> Hidden work is worth little if its results cannot leave. A limit on what goes out over the network is the first thing I would test. We have not tested it.</li>
+<li><b>Measure how much faster honest code can get.</b> Build the token shortcut and check that it picks the same tokens. If a large gap remains after that, time limits are finished as a main check.</li>
+<li><b>Try an outside power meter where it can work.</b> It suits chips with spare power, such as the T4. It looks weak on an L4 that already runs at its limit.</li>
+<li><b>Find out which chip answered.</b> With several GPUs, a second chip could do the inspector’s work while the first does something else. Software told chips apart only weakly.</li>
+<li><b>Get someone else to attack it.</b> The same AI built the checks and most of the attacks.</li>
+<li><b>Write it up.</b> The broken proof, the hidden requests inside batches and the limits of timing are useful to people designing AI agreements.</li>
+</ol>
+<p><b>Still yours to decide:</b> the charter has no stop rule. It should say which result ends the project, or at what point you park it. The result above is a good candidate for ending the timing work.</p>
+<p><small>Sources: LEDGER.md, the write-ups and raw result files in the lab, over 30 Colab compute units of GPU time.</small></p>
+</div></div>
+<script>{
+const D=/*DATA*/[],$=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const all=D.flatMap(g=>g[1]),n=v=>all.filter(x=>x[2]===v).length,W={yes:'Held',over:'Held, then undercut later',part:'Held in part',open:'Too close to call',no:'Failed'};
+$('nums').innerHTML=[[all.length,'predictions tested'],[n('yes')+n('over'),'held, '+n('over')+' of them undercut later'],[n('part'),'held in part'],[n('no'),'failed, and '+n('open')+' too close to call']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+$('grid').innerHTML=D.map(g=>`<div class="g"><b>${g[0]}</b>${g[1].length?`<div class="cells">${g[1].map(x=>`<button type="button" class="${x[2]}" data-i="${x[0]}" aria-pressed="false" aria-label="${x[0]}: ${W[x[2]]}"><span>${x[0].replace('W4-WebGPU','WebGPU').replace('B1-2/3/4','B1-2–4')}</span></button>`).join('')}</div>`:'<span class="none">No tests in the ledger</span>'}</div>`).join('');
+const pick=i=>{const x=all.find(a=>a[0]===i);document.querySelectorAll('.cells button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===i));$('say').innerHTML=`<b>${x[0]}: ${W[x[2]]}</b><p>${esc(x[1])}</p>`};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.i)});pick('S-1');
+$('rows').innerHTML=[
+['Correct reply','Works','t1','In the two one-hour runs, reruns matched all 30,356 honest requests and failed on all 7 sampled stretches with made-up steps.','It needs the weights, the same kind of chip and the batch schedule. One reply was matched across an L4 and a CPU, in whole numbers only.'],
+['No hidden work','Not solved','t3','Over an hour, time limits held hidden batches to 0.34% on an L4 and let 5.6% through on a T4.','A limit that does not depend on having the fastest code. Several GPUs and real traffic are untested.'],
+['Computed on time','Works','t1','Eight random tokens in front of the prompt, plus a hash, rejected early, late and reused evidence. In the one-hour runs, no request used an old value.','The values changed every 8 to 12 seconds, so shorter delays were not tested. Inspector and operator shared one machine.'],
+['Allowed use','Failing','t3','Reinforcement-learning traffic looked the same as ordinary sampling to every classifier. Limits on repeated prompts did not stop it.','Any signal that works. This may need rules about customers instead of measurements.'],
+['Known chips','Failing','t3','Software fingerprints gave about 5 to 6 bits, and some chips looked identical.','A count of chips from physical inspection or trusted hardware.'],
+['Right model','Partial','t2','Answering every customer from a changed model broke the time limit within 1.3 seconds on both chips.','Swapping the model for only a few customers was not tested. Private weights need the safety evaluation itself tied to the same model.'],
+['Complete log','Barely tested','t4','Changes after commitment are caught.','A way to spot a reply that was never logged, without relying on the customer.']
+].map(r=>`<div class="row"><h3>${r[0]}</h3><span class="tag ${r[2]}">${r[1]}</span><div data-l="Best result">${r[3]}</div><div data-l="What is missing">${r[4]}</div></div>`).join('');
+$('bars').innerHTML=[['T4, clock raised','Passed both time limits',5.59,'5.6%, over the bar'],['T4, normal clock','Two tries, one broke a limit',.34,'0.34%'],['L4, clock raised','The other try hid less and broke a limit',.25,'0.25%'],['L4, normal clock','Two tries, both passed',.34,'0.34%']].map(b=>`<div class="bar"><div><b>${b[0]}</b><br><small>${b[1]}</small></div><div class="track"><i style="width:${b[2]/6*70}%"></i><b>${b[3]}</b></div></div>`).join('');
+$('pairs').innerHTML=[[64,1,6],[128,3.3,10],[256,2.5,11],[512,3.9,14]].map(p=>`<div class="bar"><b>${p[0]} requests in a batch</b><div><div class="pair one"><div><i style="width:${p[1]/14*70}%"></i>${p[1].toFixed(1)}% to hide 5%</div></div><div class="pair one"><div><i class="o" style="width:${p[2]/14*70}%"></i>up to ${p[2]}% saved</div></div></div></div>`).join('');
+}</script></body></html>

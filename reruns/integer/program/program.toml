@@ -1,0 +1,8 @@
+name = "gpu-verify-lab"
+# Folder the experiment commands run in, relative to this file.
+workdir = ".."
+# Folders of runs made before the kit. `rk lint` fails while any of them is missing from the index.
+legacy_runs = ["../runs"]
+# Falsification ledgers. `rk lint` fails while a row has no claim file.
+ledgers = ["../../../LEDGER.md"]
+checker_sha256 = "50035c63133d9444773d6c7b1a77ce6875fdd145b02f78b21d5bade76ce9af15"
