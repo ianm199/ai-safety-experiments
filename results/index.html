@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results and reproduction · TokenScope</title>
+<meta name="description" content="Measured proof sizes and verification times for SmolLM2, plus deterministic Qwen replay benchmarks and instructions for reproducing the experiments.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><svg width="30" height="28" viewBox="0 0 31 28" aria-hidden="true"><path d="M2 18l13 7 14-7M2 12l13 7 14-7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M1 7l14-7 15 7-15 7Z" fill="var(--green)"/></svg>TokenScope</a>
+  <nav><a href="../ts03/">Demo</a><a href="../paper/">Paper</a><a href="https://github.com/ianm199/ai-compute-verification/tree/main/tokenscope">GitHub ↗</a></nav>
+</header>
+<main class="results">
+  <h1>Results</h1>
+  <p>TokenScope supports two ways to check a reply. A browser can verify a proof, or someone with the model can run it again. The measurements below come from separate experiments.</p>
+  <nav><a href="#proofs">Proofs</a><a href="#replay">Replay</a><a href="#reproduce">Reproduce</a></nav>
+  <section id="proofs">
+    <h2>Verifying a proof</h2>
+    <p>The <a href="../ts03/">France example</a> covers all 30 layers of SmolLM2-135M. We generated the proof on an NVIDIA L4. The browser verified it in 297.7 ms without downloading the weights.</p>
+    <div class="scroll" role="region" aria-label="SmolLM2 proof measurements" tabindex="0">
+      <table>
+        <thead><tr><th>SmolLM2</th><th>Proof size</th><th>Prove on L4</th><th>Verify in Rust</th><th>Verify in WASM</th><th>Claims</th></tr></thead>
+        <tbody>
+          <tr><th>30 layers</th><td>2.38 MiB</td><td>655.6 s</td><td>194.9 ms</td><td>297.7 ms</td><td>37,343</td></tr>
+          <tr><th>4 layers</th><td>1.04 MiB</td><td>50.6 s</td><td>51.3 ms</td><td>79.3 ms</td><td>5,109</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The table shows the original run. A faster prover later reproduced the same 30-layer proof exactly. Two L4 runs took 78 and 79 seconds, and one T4 run took 86 seconds. Preparing the weights took 29 to 37 seconds more. That step can be reused. <a href="https://github.com/ianm199/ai-compute-verification/blob/main/tokenscope/vectors/ts03_prover_timings.json">Timings for each run</a>.</p>
+    <p>In the original run, the weight commitment took 112 seconds for the full model. The demo uses 256-byte receipts. The live format adds a client nonce, bringing a 12-token receipt to 288 bytes.</p>
+    <p>Changing one bit in layer 17 left all 12 tokens intact. A separate replay counted 344,051 changed prediction scores. The browser detected a disagreement between the signed fingerprint and the proof. It also detected the INT4 substitution.</p>
+    <p>A match establishes agreement with the specified integer model. The signer could have cached a reply. The check leaves the hardware and timing unknown. The protocol’s combined soundness bound remains open.</p>
+    <p><a href="../ts03/wasm/one-bit.json">Recorded runs</a> · <a href="../ts03/wasm/honest_smollm2_30l.ts03b">Download proof</a> · <a href="../spec/SPEC.md">Protocol specification</a></p>
+  </section>
+  <section id="replay">
+    <h2>Replaying a reply</h2>
+    <p>We ran quantized Qwen2.5 with deterministic integer arithmetic. For the 1.5B model, the NVIDIA L4 and T4 produced identical results across 7,900,672 scores. The vLLM integration matched all 64 tokens in a separate replay.</p>
+    <div class="scroll" role="region" aria-label="Qwen replay measurements" tabindex="0">
+      <table>
+        <thead><tr><th>Qwen2.5</th><th>64 tokens</th><th>1,024 tokens</th><th>Offline tokens/s</th><th>Batch sizes</th></tr></thead>
+        <tbody>
+          <tr><th>1.5B</th><td>17.7 ms</td><td>231.3 ms</td><td>114–1,777</td><td>1–32</td></tr>
+          <tr><th>7B</th><td>42.9 ms</td><td>558.7 ms</td><td>31.6–340.5</td><td>1–16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Compared with BF16, WikiText-2 perplexity rose 3.26% for 1.5B and 3.65% for 7B. The 7B model scored 70.2% on 500 MMLU questions. Its BF16 baseline scored 72.0%.</p>
+    <p><a href="../spec/cross_gpu_parity.json">GPU comparison</a> · <a href="../spec/wave1_7b_quality.json">7B quality</a> · <a href="../spec/VLLM_INTEGRATION_SPEC.md">vLLM integration</a></p>
+  </section>
+  <section id="reproduce">
+    <h2>Reproduce the results</h2>
+    <p>Start in the <a href="https://github.com/ianm199/ai-compute-verification/tree/main/tokenscope">tokenscope folder</a> of the source repository. This command verifies the 30-layer proof on a CPU with the expected model digest and prompt.</p>
+    <pre><code>cd crates/tokenscope-core
+cargo test --release
+cargo run --release --bin tokenscope-verify -- \
+  ../../vectors/honest_smollm2_30l.ts03b \
+  --expected-digest 8729e7b6316047e91a1610132a56962c935dfc785e6deb47dc115de4182ec926 \
+  --expected-prompt 504,3575,282,4649,314</code></pre>
+    <p>From the <code>tokenscope</code> folder, test the Python and Rust verifiers against 29 altered proofs.</p>
+    <pre><code>python3 tokenscope/tests/test_ts03_suite.py</code></pre>
+    <p>On a machine with NVIDIA CUDA, start the Qwen2.5 replay server.</p>
+    <pre><code>pip install -e ".[cuda]"
+python3 -m tokenscope.server --model Qwen/Qwen2.5-1.5B-Instruct --port 8000</code></pre>
+  </section>
+</main>
+<footer>
+  <span>Ian McLaughlin · MIT License</span>
+  <nav><a href="../demo/">Archived WebGPU demo</a><a href="../auditor/">28-layer replay</a></nav>
+</footer>
+</body>
+</html>

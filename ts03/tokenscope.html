@@ -1344,6 +1344,8 @@ async function init() {
     verified30lRes = r0.res;
     showVerdict("Honest Full 30-Layer SmolLM2-135M Proof", r0.dt, r0.res, honestBundle.length);
     await Promise.all([setupExperiment(r0), inspectReceiptMode("honest")]);
+    if (location.hash === "#proof" || location.hash === "#scores")
+      el(location.hash.slice(1)).scrollIntoView();
   } catch (err) {
     clearComparison("Check incomplete", err.message);
     document.getElementById("wasm-status").textContent = "Load Failed";
