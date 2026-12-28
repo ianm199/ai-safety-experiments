@@ -1,0 +1,89 @@
+{
+  "title": "Quantization-induced operating-point drift in frozen linear accuracy probes",
+  "claims": {
+    "PD-1": {
+      "claim": "Across two open model scales, padded batch-16 and INT8 per-channel quantization keep frozen linear probes stable, while INT4 group-128 quantization causes material operating-point degradation on at least one probe layer in both models.",
+      "confidence": 0.75,
+      "prediction": "On both models, bf16_b16_padded and int8_per_channel keep late-layer flip rate < 0.05 and |FPR drift| < 0.05. Under INT4 (symmetric or asymmetric group-128), both models have at least one probe layer crossing a degradation threshold (flip_rate >= 0.05, |fpr_drift| >= 0.10, tpr_drop >= 0.10, or auroc_drop >= 0.05).",
+      "falsifier": "Either model has late-layer flip_rate >= 0.05 or |fpr_drift| >= 0.05 under bf16_b16_padded or int8_per_channel, OR either model has zero probe layers crossing any INT4 degradation threshold."
+    },
+    "PD-2": {
+      "claim": "Asymmetric group-128 INT4 (16 levels with integer zero-point) lowers weight rel_l2 compared to symmetric group-128 INT4 on both models, yet still triggers operating-point degradation on at least one model-layer pair.",
+      "confidence": 0.70,
+      "prediction": "int4_asym_group128 achieves strictly lower weight rel_l2 than int4_sym_group128 on both models, and still crosses at least one degradation threshold on at least one (model, layer).",
+      "falsifier": "Asymmetric INT4 has rel_l2 >= symmetric INT4 on either model, OR asymmetric INT4 crosses zero degradation thresholds across all (model, layer) pairs."
+    },
+    "PD-3": {
+      "claim": "When INT4 breaks a frozen operating point while keeping high rank separation (AUROC >= 0.95 and tpr_drop >= 0.10 or |fpr_drift| >= 0.10), the cause is score location/scale drift (|delta_mu| >= 0.20 or |sigma_ratio - 1.0| >= 0.15) with an intact probe direction (cos(w_ref_raw, w_int4_raw) >= 0.50).",
+      "confidence": 0.65,
+      "prediction": "Every (model, layer, int4_variant) cell with AUROC >= 0.95 and operating-point collapse (tpr_drop >= 0.10 or |fpr_drift| >= 0.10) has (|delta_mu| >= 0.20 or |sigma_ratio - 1.0| >= 0.15) and cos(w_ref_raw, w_int4_raw) >= 0.50.",
+      "falsifier": "Any high-AUROC operating-point collapse cell has both |delta_mu| < 0.20 and |sigma_ratio - 1.0| < 0.15, OR cos(w_ref_raw, w_int4_raw) < 0.50."
+    },
+    "PD-4": {
+      "claim": "Unlabeled score standardization (0 labeled examples) reduces mean operating-point error relative to frozen INT4 across degraded INT4 cells at N=80 while keeping mean |FPR drift| <= 0.10.",
+      "confidence": 0.65,
+      "prediction": "Across all degraded INT4 cells, unlabeled_std at N=80 lowers mean op_err (|tpr - ref_tpr| + |fpr - ref_fpr|) by >= 0.05 relative to frozen INT4 and keeps mean |fpr_drift| <= 0.10.",
+      "falsifier": "On degraded INT4 cells at N=80, unlabeled_std reduces mean op_err by < 0.05 OR yields mean |fpr_drift| > 0.10."
+    },
+    "PD-5": {
+      "claim": "At N=24, 2-parameter affine recalibration with a re-estimated 95%-TPR threshold (affine_2p_reest_thr) causes larger mean |FPR drift| than unlabeled_std on degraded INT4 cells, and raising calibration size from N=24 to N=80 lowers affine_2p_reest_thr mean |FPR drift|.",
+      "confidence": 0.70,
+      "prediction": "Across degraded INT4 cells, at N=24 affine_2p_reest_thr has higher mean |fpr_drift| than unlabeled_std, and raising N=24 to N=80 reduces affine_2p_reest_thr mean |fpr_drift| by >= 0.02.",
+      "falsifier": "At N=24, affine_2p_reest_thr has mean |fpr_drift| <= unlabeled_std, OR moving N=24 to N=80 reduces affine_2p_reest_thr mean |fpr_drift| by < 0.02."
+    },
+    "PD-6": {
+      "claim": "Quantization-aware probe training (qat_int4_only and qat_mixed) improves mean test AUROC over frozen INT4 on degraded INT4 cells, recovers >= 0.03 AUROC on cells with auroc_drop >= 0.05, and qat_mixed keeps BF16 test AUROC within 0.02 of the BF16-only probe.",
+      "confidence": 0.75,
+      "prediction": "Both qat_int4_only and qat_mixed beat frozen INT4 in mean test AUROC on degraded cells, recover >= 0.03 AUROC wherever frozen INT4 dropped >= 0.05 AUROC, and qat_mixed keeps BF16 test AUROC drop <= 0.02 across all (model, layer) pairs.",
+      "falsifier": "Either QAT variant fails to beat frozen INT4 mean AUROC on degraded cells, fails to recover >= 0.03 AUROC on cells with auroc_drop >= 0.05, OR qat_mixed drops BF16 test AUROC by > 0.02 on any (model, layer)."
+    }
+  },
+  "thresholds": {
+    "target_tpr": 0.95,
+    "recalibration_prior_strength": 0.1,
+    "degradation": {
+      "min_flip_rate": 0.05,
+      "min_abs_fpr_drift": 0.10,
+      "min_tpr_drop": 0.10,
+      "min_auroc_drop": 0.05
+    },
+    "stability": {
+      "max_flip_rate": 0.05,
+      "max_abs_fpr_drift": 0.05
+    },
+    "mechanism": {
+      "high_auroc_floor": 0.95,
+      "min_abs_delta_mu": 0.20,
+      "min_abs_sigma_ratio_dev": 0.15,
+      "min_cos_w_raw": 0.50
+    },
+    "mitigations": {
+      "unlabeled_min_op_err_gain": 0.05,
+      "unlabeled_max_mean_abs_fpr_drift": 0.10,
+      "affine_n80_min_fpr_drift_reduction": 0.02,
+      "qat_min_auroc_recovery_on_drop": 0.03,
+      "qat_mixed_max_bf16_auroc_drop": 0.02
+    }
+  },
+  "controls": {
+    "min_models": 2,
+    "n_train": 120,
+    "n_calib": 80,
+    "n_calib_24": 24,
+    "n_test": 120,
+    "min_reference_test_auroc": 0.75,
+    "n_label_permutations": 5000,
+    "max_permutation_p": 0.01,
+    "n_shuffled_train_probes": 200,
+    "shuffled_train_mean_auroc_range": [0.40, 0.60],
+    "reference_must_exceed_shuffled_quantile": 0.95,
+    "max_baseline_auroc": 0.65,
+    "max_repeat_abs_score_diff": 0.001,
+    "neighbor_token_range": [128, 256],
+    "min_median_pad_tokens_padded": 64,
+    "linear_layers_per_block": 7,
+    "max_int8_rel_l2": 0.10,
+    "max_int4_health_nll_increase": 1.0,
+    "n_shuffled_calib_controls": 200
+  }
+}

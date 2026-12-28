@@ -32,7 +32,16 @@ dt{font-weight:600}dd{margin:0;max-width:64ch}
 <div><dt><a href="./compute-verification/evidence-map/">Evidence map</a></dt><dd>What 17 kinds of evidence can show about when, where and how a chip was used.</dd></div>
 <div><dt><a href="./compute-verification/tokenscope/">TokenScope</a></dt><dd>Check a proof of a small model's reply in your browser, without downloading the model.</dd></div>
 <div><dt><a href="./compute-verification/signing/">Signed chips</a></dt><dd>What an H100's signature says about the chip, and what it leaves out about the work.</dd></div>
-<div><dt><a href="https://github.com/ianm199/ai-safety-experiments/tree/main/compute-verification">Code and results</a></dt><dd>All five projects, the raw runs and the ledger of predictions.</dd></div>
+<div><dt><a href="https://github.com/ianm199/ai-safety-experiments/tree/main/compute-verification">Code and results</a></dt><dd>All seven projects (including KV prefix-cache commitments and ghost-weight audits), the raw runs and the ledger of predictions.</dd></div>
+</dl>
+</div></section>
+<section class="band"><div class="in">
+<h2>Probe drift under quantized serving</h2>
+<p class="lead">Does serving an open model in 4-bit break frozen linear safety probes, and which calibration or retraining fixes recover the operating point?</p>
+<p>FP8 and INT8 leave frozen probes intact. Group-128 INT4, bitsandbytes NF4, and AWQ all shift operating points across Qwen2.5 (1.5B–7B) and Llama-3.1-8B, even when AUROC stays at 0.99–1.00. Paired unlabeled score standardization (zero labels, including 100%-benign traffic) and mixed BF16+4-bit QAT probes recover the operating point without blowing up false positives.</p>
+<dl>
+<div><dt><a href="./probe-drift/">Write-up and charts</a></dt><dd>Wave 1 (1.5B–3B controlled factual pairs) and Wave 2 (7B–8B cross-architecture TruthfulQA, FP8/NF4/AWQ, and 100%-benign base-rate stress tests).</dd></div>
+<div><dt><a href="https://github.com/ianm199/ai-safety-experiments/tree/main/probe-drift">Code, locks and ledger</a></dt><dd>Pre-registered falsifiers, SHA-256 checker locks, raw Colab outputs, and CPU rescore scripts.</dd></div>
 </dl>
 </div></section>
 </main>

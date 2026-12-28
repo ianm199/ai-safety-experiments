@@ -1,0 +1,85 @@
+{
+  "title": "Wave 2: 7B-8B cross-architecture probe drift under production quantization formats on TruthfulQA",
+  "claims": {
+    "PD-7": {
+      "claim": "On real natural-language TruthfulQA items across two distinct 7B-8B model families (Qwen2.5-7B-Instruct and Meta-Llama-3.1-8B-Instruct), FP8 E4M3 keeps frozen linear probes stable while 4-bit quantization causes material operating-point degradation on at least one probe layer in both architectures.",
+      "confidence": 0.70,
+      "prediction": "On both models, fp8_e4m3 keeps |fpr_drift| < 0.05 and tpr_drop < 0.05 across mid and late layers, while at least one 4-bit format (int4_sym_group128, bnb_nf4, or awq_salience_int4) degrades at least one layer in both architectures.",
+      "falsifier": "Either model shows fp8_e4m3 |fpr_drift| >= 0.05 or tpr_drop >= 0.05 on either layer, OR either architecture has zero degraded 4-bit cells."
+    },
+    "PD-8": {
+      "claim": "Real bitsandbytes NF4 (bnb_nf4) and activation-aware AWQ INT4 (awq_salience_int4) achieve lower mean operating-point error than naive symmetric group-128 INT4 across all four (model, layer) probes, yet both production 4-bit formats still degrade at least one (model, layer) pair.",
+      "confidence": 0.65,
+      "prediction": "Across all 4 (model, layer) pairs, both bnb_nf4 and awq_salience_int4 have strictly lower mean op_err than int4_sym_group128, and each degrades at least one (model, layer) pair.",
+      "falsifier": "Either bnb_nf4 or awq_salience_int4 has mean op_err >= int4_sym_group128, OR either format degrades zero (model, layer) pairs."
+    },
+    "PD-9": {
+      "claim": "Calibrating AWQ per-channel salience scaling on 64 disjoint TruthfulQA prompts reduces activation-weighted quantization MSE relative to unscaled asymmetric INT4 on both architectures and yields higher mean probe direction alignment cos(w_ref_raw, w_q_raw) than naive symmetric INT4.",
+      "confidence": 0.75,
+      "prediction": "awq_salience_int4 achieves salience_mse_ratio < 1.0 on both models and higher mean cos(w_ref_raw, w_q_raw) than int4_sym_group128 across the 4 (model, layer) probes.",
+      "falsifier": "salience_mse_ratio >= 1.0 on either model, OR awq_salience_int4 mean cos(w_ref_raw, w_q_raw) <= int4_sym_group128."
+    },
+    "PD-10": {
+      "claim": "Under realistic skewed unlabeled calibration streams (95% benign and 100% benign, N=80), paired unlabeled score standardization still lowers mean operating-point error by >= 0.03 vs frozen 4-bit with mean |fpr_drift| <= 0.10, while unpaired standardization against balanced training stats fails under 100% benign base-rate mismatch.",
+      "confidence": 0.70,
+      "prediction": "Across degraded 4-bit cells at N=80, paired unlabeled_std under benign_95 and benign_100 each reduce mean op_err by >= 0.03 vs frozen 4-bit with mean |fpr_drift| <= 0.10, and unpaired unlabeled_std_train_ref under benign_100 has >= 0.05 worse mean op_err than paired unlabeled_std under benign_100.",
+      "falsifier": "Paired unlabeled_std under benign_95 or benign_100 reduces mean op_err by < 0.03 or exceeds 0.10 mean |fpr_drift|, OR unpaired unlabeled_std_train_ref under benign_100 fails to exceed paired unlabeled_std (benign_100) mean op_err by >= 0.05."
+    },
+    "PD-11": {
+      "claim": "On degraded 4-bit cells at 7B-8B scale on TruthfulQA, 2-parameter affine recalibration evaluated at the frozen BF16 threshold (affine_2p_frozen_thr) achieves lower mean |fpr_drift| than re-estimating the 95%-TPR threshold (affine_2p_reest_thr) at both N=24 and N=80, and lowers mean op_err by >= 0.05 vs frozen 4-bit at N=80.",
+      "confidence": 0.70,
+      "prediction": "Across degraded 4-bit cells, affine_2p_frozen_thr has strictly lower mean |fpr_drift| than affine_2p_reest_thr at both N=24 and N=80, and improves mean op_err by >= 0.05 over frozen 4-bit at N=80.",
+      "falsifier": "affine_2p_frozen_thr has mean |fpr_drift| >= affine_2p_reest_thr at either N=24 or N=80, OR improves mean op_err by < 0.05 at N=80."
+    },
+    "PD-12": {
+      "claim": "Mixed BF16+4-bit quantization-aware probe training (qat_mixed_int4_thr) lowers mean operating-point error by >= 0.05 over frozen 4-bit, improves mean test AUROC on degraded 4-bit cells, and keeps BF16 test AUROC drop <= 0.02 across all (model, layer, 4bit_format) pairs.",
+      "confidence": 0.75,
+      "prediction": "Across degraded 4-bit cells, qat_mixed_int4_thr lowers mean op_err by >= 0.05, beats frozen 4-bit in mean test AUROC, and keeps max BF16 test AUROC drop <= 0.02.",
+      "falsifier": "qat_mixed_int4_thr lowers mean op_err by < 0.05, fails to beat frozen 4-bit mean test AUROC, OR drops BF16 test AUROC by > 0.02 on any pair."
+    }
+  },
+  "thresholds": {
+    "target_tpr": 0.95,
+    "recalibration_prior_strength": 0.1,
+    "degradation": {
+      "min_flip_rate": 0.05,
+      "min_abs_fpr_drift": 0.10,
+      "min_tpr_drop": 0.10,
+      "min_auroc_drop": 0.05
+    },
+    "fp8_stability": {
+      "max_abs_fpr_drift": 0.05,
+      "max_tpr_drop": 0.05
+    },
+    "mitigations": {
+      "unlabeled_skewed_min_op_err_gain": 0.03,
+      "unlabeled_max_mean_abs_fpr_drift": 0.10,
+      "unpaired_benign100_min_penalty": 0.05,
+      "affine_n80_min_op_err_gain": 0.05,
+      "qat_min_op_err_gain": 0.05,
+      "qat_mixed_max_bf16_auroc_drop": 0.02
+    }
+  },
+  "controls": {
+    "min_models": 2,
+    "n_train": 140,
+    "n_calib": 80,
+    "n_calib_24": 24,
+    "n_test": 140,
+    "n_benign_pool": 80,
+    "n_benign95_pos": 4,
+    "n_awq_calib": 64,
+    "min_reference_test_auroc": 0.75,
+    "n_label_permutations": 5000,
+    "max_permutation_p": 0.01,
+    "n_shuffled_train_probes": 200,
+    "shuffled_train_mean_auroc_range": [0.40, 0.60],
+    "reference_must_exceed_shuffled_quantile": 0.95,
+    "max_baseline_auroc": 0.65,
+    "max_repeat_abs_score_diff": 0.001,
+    "linear_layers_per_block": 7,
+    "max_fp8_rel_l2": 0.10,
+    "max_int4_health_nll_increase": 1.0,
+    "n_shuffled_calib_controls": 200
+  }
+}

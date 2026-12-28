@@ -1,0 +1,48 @@
+name: Probe drift
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - probe-drift/**
+      - site/**
+      - tools/**
+      - .github/workflows/probe-drift.yml
+  pull_request:
+    paths:
+      - probe-drift/**
+      - site/**
+      - tools/**
+      - .github/workflows/probe-drift.yml
+
+jobs:
+  rescore-and-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify SHA-256 pre-registration locks
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          for lock_path in ["probe-drift/LOCK.json", "probe-drift/wave2/LOCK.json"]:
+              p = pathlib.Path(lock_path)
+              lock = json.loads(p.read_text())
+              for rel, expected in lock["files"].items():
+                  actual = hashlib.sha256((p.parent / rel).read_bytes()).hexdigest()
+                  assert actual == expected, f"{lock_path} mismatch on {rel}: {actual} != {expected}"
+              print(f"LOCK OK: {lock_path}")
+          PY
+      - name: Rescore Wave 1 and Wave 2 raw runs on CPU
+        working-directory: probe-drift
+        run: |
+          python3 checker.py results/raw_run.json /tmp/probe_drift_w1_result.json
+          python3 wave2/checker.py wave2/results/raw_run.json /tmp/probe_drift_w2_result.json
+          python3 -I writeup/build.py
+      - name: Build site
+        run: node tools/build_site.mjs

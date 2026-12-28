@@ -20,6 +20,7 @@ const PAGES = {
   "compute-verification/writeups/december-review/index.html": "compute-verification/review/index.html",
   "compute-verification/chip-identity/index.html": "compute-verification/signing/index.html",
   "compute-verification/framework/evidence-map.html": "compute-verification/evidence-map/index.html",
+  "probe-drift/writeup/index.html": "probe-drift/index.html",
 };
 
 fs.rmSync(OUT, { recursive: true, force: true });

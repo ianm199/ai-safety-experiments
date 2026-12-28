@@ -4,7 +4,8 @@ Small, open experiments. Each section asks one question and keeps its code, resu
 
 | Section | Question | So far |
 |---|---|---|
-| [**compute-verification**](compute-verification) | Can an inspector who does not trust an AI operator check what the operator's chips did? | Software can check that a logged reply is right. It cannot yet show that nothing else ran. |
+| [**compute-verification**](compute-verification) | Can an inspector who does not trust an AI operator check what the operator's chips did? | Software can check that a logged reply is right, audit KV prefix caches, and screen for hollowed weights. It cannot yet show that nothing else ran. |
+| [**probe-drift**](probe-drift) | Does serving an open model in 4-bit break frozen linear safety probes, and what fixes the operating point? | FP8 and INT8 leave probes intact; 4-bit breaks operating points across 1.5B–8B models even at 0.99–1.00 AUROC. Paired unlabeled standardization (0 labels) and mixed BF16+4-bit QAT probes fix it. |
 
 The [website](https://ianm199.github.io/ai-safety-experiments/) links to the write-ups and a proof you can check in your browser.
 
