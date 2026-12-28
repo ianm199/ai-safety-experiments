@@ -36,12 +36,12 @@ dt{font-weight:600}dd{margin:0;max-width:64ch}
 </dl>
 </div></section>
 <section class="band"><div class="in">
-<h2>Probe drift under quantized serving</h2>
-<p class="lead">Does serving an open model in 4-bit break frozen linear safety probes, and which calibration or retraining fixes recover the operating point?</p>
-<p>FP8 and INT8 leave frozen probes intact. Group-128 INT4, bitsandbytes NF4, and AWQ all shift operating points across Qwen2.5 (1.5B–7B) and Llama-3.1-8B, even when AUROC stays at 0.99–1.00. Paired unlabeled score standardization (zero labels, including 100%-benign traffic) and mixed BF16+4-bit QAT probes recover the operating point without blowing up false positives.</p>
+<h2>Safety monitors under 4-bit serving</h2>
+<p class="lead">Safety teams often watch an AI model by checking its internal activity against a fixed cutoff. When you shrink the model to 4-bit to serve it cheaply, that monitor can silently miss most bad answers while its standard benchmark score still looks fine.</p>
+<p>Running in 8-bit left monitors intact across four open models from 1.5B to 8B parameters. Running in 4-bit broke the cutoff across every model we tested, and simple fixes like running both copies on 80 unlabeled normal prompts recovered most of the drop.</p>
 <dl>
-<div><dt><a href="./probe-drift/">Write-up and charts</a></dt><dd>Wave 1 (1.5B–3B controlled factual pairs) and Wave 2 (7B–8B cross-architecture TruthfulQA, FP8/NF4/AWQ, and 100%-benign base-rate stress tests).</dd></div>
-<div><dt><a href="https://github.com/ianm199/ai-safety-experiments/tree/main/probe-drift">Code, locks and ledger</a></dt><dd>Pre-registered falsifiers, SHA-256 checker locks, raw Colab outputs, and CPU rescore scripts.</dd></div>
+<div><dt><a href="./probe-drift/">Shrinking a model to 4-bit can silently break its safety monitor</a></dt><dd>Start here. Why 4-bit compression breaks fixed-cutoff monitors, why standard benchmark scores hide it, and which fixes hold up under normal traffic.</dd></div>
+<div><dt><a href="https://github.com/ianm199/ai-safety-experiments/tree/main/probe-drift">Code and results</a></dt><dd>All tests across 1.5B to 8B models, raw runs, locked checkers, and the ledger of predictions.</dd></div>
 </dl>
 </div></section>
 </main>
