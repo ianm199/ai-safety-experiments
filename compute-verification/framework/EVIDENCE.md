@@ -96,7 +96,7 @@ Read from the v0.35.0 source; the example was traced with Transformers on a CPU 
 | 2. Build the prompt | hidden or altered system prompt, other tokenizer | all prompt token ids | yes |
 | 3. Fill in settings | different settings, unrecorded seed | every setting after defaults, and the seed | part |
 | 4. Queue and batch | neighbours change the rounding, hidden jobs share the chip | who was in each step, and when | gap |
-| 5. Reuse saved work | wrong or damaged KV values feed later tokens | block hashes | gap |
+| 5. Reuse saved work | wrong or damaged KV values feed later tokens | block hashes (exact) or per-block projection sketches (chunked prefill) | part (`../prefix-cache/`) |
 | 6. Run the model | wrong weights, skipped layers, rounding | hash of internal values, made during the run | yes |
 | 7. Score and pick | close calls flip, the draw is rigged | seed and top probabilities | part |
 | 8. Send the text | text edited or cut afterwards | hash of the reply's token ids | part |
@@ -104,4 +104,5 @@ Read from the v0.35.0 source; the example was traced with Transformers on a CPU 
 - With no client seed, vLLM draws one in the GPU worker, or uses a fused sampler with no per-request seed. We found neither in the response.
 - A default Qwen2.5-1.5B request gets temperature 0.7, top-k 20, top-p 0.8 and repetition penalty 1.1. `../reruns/integer/replay/` handles only temperature, so it cannot check a default request yet.
 - With `enable_trace_replay`, vLLM can force a logged reply through the model and report the real token probabilities. Not tried here.
+- Step 5 KV-cache commitments (`../prefix-cache/`, `S-75`–`S-77`, `Qwen2.5-1.5B` FP16 on T4): raw FP16 SHA-256 caught `60/60` `1%` layer-14 perturbations and `60/60` `3%` single-block steering injections (`0` FP on honest reuse and `30` identical rebuilds) while greedy token checks missed `57/60` and `55/60`. Raw SHA-256 and all four quantized hashes (`drop-4-LSB`, `int8`, `int4`, `1`-bit sign) mismatched `18/18` benign chunked-prefill rebuilds. A `16`-dim GPU projection sketch (`4.9 ms` mean, `896` bytes per `16`-token block) achieved held-out AUROC `1.000` for both attacks vs chunked prefill (`0/9` chunked FP and `30/30` TPR at global `1.5x` or layer-norm `2.0x`–`3.0x`).
 - bf16 on CPU, one pass against token by token: the last token's values move by up to 1.2% per layer. Over 16 greedy replies, 5 of 429 tokens flip, in 4 replies (`../reruns/integer/structure/evidence/flips.py`). In this CPU test a batch of 4 equal-length prompts changed nothing; this says nothing about GPUs.

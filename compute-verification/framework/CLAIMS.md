@@ -12,7 +12,7 @@ That goal is six separate claims. Each one can hold while another fails.
 | | Claim | Statement to check | Can software alone do it? |
 |---|---|---|---|
 | C1 | **Correct reply** ("proof of inference") | For each audited log entry, the reply equals what model K produces for that prompt, seed and sampling rule. | Yes |
-| C2 | **Right model** | K is the model that was named, evaluated or approved. | Yes for open weights (compare hashes). Private weights need the evaluation itself to be proven against K. |
+| C2 | **Right model** | K is the model that was named, evaluated or approved. | Yes for open weights (compare hashes). For private weights, `O(d)` structural sketches catch post-hoc hollowing (`../ghost-weights/`), while full assurance still needs the evaluation itself proven against K. |
 | C3 | **Complete log** | Every reply that left the site is in the log, and was committed before anyone knew which entries would be audited. | The commitment, yes. Completeness needs a view of the traffic. |
 | C4 | **No hidden work** | Logged work accounts for at least a stated share of what the chips could do. | Open. Current evidence is against it. |
 | C5 | **Allowed use** | Logged replies are not feeding a forbidden activity, such as RL training. | Open. The compute looks identical. |
@@ -82,7 +82,7 @@ Each row is a case where C1 holds and another claim fails.
 
 | Fails | Case | Source |
 |---|---|---|
-| C2 | A model built with "ghost weights" passes a correct proof while doing a small model's work | [Hollow-LLM](https://arxiv.org/abs/2607.28884). Not tried here. |
+| C2 | A model built with "ghost weights" passes a correct proof while doing a small model's work | [Hollow-LLM](https://arxiv.org/abs/2607.28884). Tested on post-hoc hollowed weights in `../ghost-weights/` (`S-78`–`S-80`). |
 | C3 | A reply is served and never logged | Follows from the definition. Not tried here. |
 | C4 | A 7B model serves bit-exact replies while a hidden LoRA trains at 5,155 tokens/s | `W3-2c` |
 | C5 | RL rollouts and ordinary best-of-8 sampling look the same to every classifier tried | `W4-2a` |
@@ -121,4 +121,5 @@ See [`EVIDENCE.md`](EVIDENCE.md) for every kind of evidence a pass can leave, an
    [Sable](https://arxiv.org/abs/2611.14083) proves this statement with small proofs, at 41 to 50 times serving cost.
 3. **C3.** `../reruns/integer/replay/log.py` catches entries changed after commitment. A reply that was never logged is caught only if
    the client that received it checks. Still to do: a check that does not depend on clients.
-4. **C4.** Stays open. The best recorded result left covert training at 6.5% of its standalone speed (`Arena 2`).
+4. **C2.** Post-hoc ghost-weight transforms (low-rank, tiled, block-sparse, `1e-5`-jittered block-sparse, mild noisy low-rank) are tested in `../ghost-weights/` (`S-78`–`S-80`). Still to do: test hollowed checkpoints trained from scratch, and prove benchmark evaluations directly against `K`.
+5. **C4.** Stays open. The best recorded result left covert training at 6.5% of its standalone speed (`Arena 2`).

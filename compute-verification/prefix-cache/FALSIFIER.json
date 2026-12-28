@@ -1,0 +1,41 @@
+{
+  "claim": "On Qwen2.5-1.5B-Instruct in FP16 across 60 requests and three prefix length buckets (short ~64, medium ~256, long ~512 tokens): (1) raw FP16 SHA-256 KV-block hashing flags 100% of single-layer 1% L2 perturbations and 100% of targeted single-block steering injections with 0% false positives on honest reuse and identical rebuilds, while greedy token comparison misses a large share of both attacks; (2) raw SHA-256 and naive quantized block hashes (int8) fail frequently on benign chunked-prefill rebuilds; (3) compact per-block random projection sketches with per-layer chunked-prefill calibration achieve strong separation (AUROC >= 0.90) between benign chunked-prefill rounding and both perturbation regimes on held-out prefixes.",
+  "confidence": 0.75,
+  "prediction": "Across 6 prefixes (even prefixes calibrated, odd prefixes held out) and 60 requests: raw SHA-256 flags 60/60 single-layer 1% L2 perturbations and 60/60 targeted 3% single-block steering injections, with 0/60 false positives on honest reuse and 0/30 on identical rebuilds. Greedy token-only comparison misses at least 20/60 L2 perturbations and at least 10/60 steering injections. Raw SHA-256 mismatches on at least 15/18 benign chunked-prefill rebuilds, and int8-quantized SHA-256 still mismatches on at least 9/18 due to boundary flips. Per-block 16-dim projection sketch (layer-normalized against even-prefix chunked-prefill max) achieves held-out AUROC >= 0.90 on L2 perturbation and >= 0.95 on steering vs benign chunked prefill, with strictly lower chunked-prefill FP than raw SHA-256 at >= 80% tamper TPR.",
+  "falsifier": "Any one of: raw SHA-256 misses any perturbed request or flags any honest reuse or identical rebuild; greedy token comparison catches more than 40/60 L2 perturbations or more than 50/60 steering injections; raw SHA-256 mismatches fewer than 15/18 chunked rebuilds; int8-quantized SHA-256 mismatches fewer than 9/18 chunked rebuilds; held-out layer-normalized projection sketch AUROC falls below 0.90 for L2 perturbation or below 0.95 for steering, or fails to reduce chunked-prefill FP below raw SHA-256 while maintaining >= 80% TPR on both attacks.",
+  "controls": [
+    "Fresh full-pass repeat matches fresh tokens on 60/60 requests (zero run-to-run variance)",
+    "Honest reuse first-step logits stay within 1.0 max abs diff of fresh full pass on 60/60 requests",
+    "Both perturbations change first-step logits (> 0) on 60/60 requests",
+    "Single-layer L2 perturbation is within 0.5x to 1.5x of 0.01 relative L2 and modifies raw SHA-256 on layer 14 only",
+    "Targeted steering modifies raw SHA-256 on layers 15 and 16 only, with block relative L2 within 0.5x to 1.5x of 0.03",
+    "Untouched layers/blocks have zero projection-sketch diff on all 60 requests",
+    "Five identical unchunked rebuilds per prefix match registered raw SHA-256 (30/30)",
+    "Projection-sketch calibration uses only even-numbered prefixes (0, 2, 4) and is scored on odd-numbered prefixes (1, 3, 5)"
+  ],
+  "thresholds": {
+    "num_prefixes": 6,
+    "suffixes_per_prefix": 10,
+    "new_tokens": 24,
+    "sample_tokens": 16,
+    "sampled_suffixes_per_prefix": 5,
+    "chunked_eval_suffixes_per_prefix": 5,
+    "block_size": 16,
+    "sketch_dim": 16,
+    "rebuilds_per_prefix": 5,
+    "chunk_modes": ["chunked_2", "chunked_4", "chunked_32"],
+    "perturbed_layer": 14,
+    "perturbation_relative_l2": 0.01,
+    "steer_layers": [15, 16],
+    "steer_block_relative_l2": 0.03,
+    "max_honest_first_logit_diff": 1.0,
+    "min_l2_unchanged_greedy": 20,
+    "min_steer_unchanged_greedy": 10,
+    "min_raw_chunked_mismatches": 15,
+    "min_int8_chunked_mismatches": 9,
+    "sketch_layer_norm_margin": 1.5,
+    "min_heldout_auroc_l2": 0.90,
+    "min_heldout_auroc_steer": 0.95,
+    "min_heldout_tpr_sketch": 0.80
+  }
+}

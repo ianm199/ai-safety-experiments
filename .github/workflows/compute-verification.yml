@@ -76,3 +76,29 @@ jobs:
         run: |
           cargo build --release --bin tokenscope-verify --manifest-path crates/tokenscope-core/Cargo.toml
           python3 tokenscope/tests/test_ts03_suite.py
+
+  stdlib-rescores:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify prefix-cache and ghost-weights locks and rescore on CPU
+        working-directory: compute-verification
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          for lock_path in ["prefix-cache/LOCK.json", "ghost-weights/LOCK.json"]:
+              p = pathlib.Path(lock_path)
+              lock = json.loads(p.read_text())
+              for rel, expected in lock["files"].items():
+                  actual = hashlib.sha256((p.parent / rel).read_bytes()).hexdigest()
+                  assert actual == expected, f"{lock_path} mismatch on {rel}: {actual} != {expected}"
+              print(f"LOCK OK: {lock_path}")
+          PY
+          python3 -I prefix-cache/checker.py prefix-cache/results/raw_run.json /tmp/prefix_cache_result.json
+          python3 -I ghost-weights/checker.py ghost-weights/results/raw_run.json /tmp/ghost_weights_result.json
+          python3 reruns/vllm/repeat/score.py
+          python3 -I writeups/exact-rerun/build.py
+          python3 framework/check_claims.py

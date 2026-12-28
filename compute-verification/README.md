@@ -19,6 +19,8 @@ This is one section of [AI safety experiments](../README.md). Paths on this page
 | [**hidden-work**](hidden-work) | Can you tell that a chip did extra work? | Only in part. Over one hour, at most 0.34% of the batches in any five minutes were hidden on an L4, and 5.6% on a T4. Requests hidden inside a logged batch are much cheaper to hide. | A limit that holds against faster code than ours |
 | [**hidden-messages**](hidden-messages) | If hidden work ran, what could its results leave through? | The choice of batches carried 48 of 48 hidden bits past an exact rerun. In a simulation, a trusted exit box cut the channels we tried to almost nothing. | A real exit box, and an outside attempt to break its rules |
 | [**chip-identity**](chip-identity) | Can you tell which chip did the work? | An H100 signs which chip it is and what firmware it runs. The report has no field for the work. A deadline does not settle it either, because a helper chip can answer in time. | Tying a signature to the work itself |
+| [**prefix-cache**](prefix-cache) | Can you check that a server reused the real KV cache for a shared prefix? | Yes. Raw SHA-256 catches 60 of 60 perturbed and steered caches, yet breaks 18 of 18 times on benign chunked prefill (as do quantized hashes down to 1-bit sign). A 16-dim GPU projection sketch holds AUROC 1.000 against both attacks on held-out prefixes in 4.9 ms. | Keyed sketches against nullspace attackers, and larger models |
+| [**ghost-weights**](ghost-weights) | Can you tell a real dense checkpoint from a hollowed ghost-weight one? | For post-hoc hollowing, yes. On 364 layers across Qwen2.5-0.5B and 1.5B, a combined `O(d)` spectral and block-energy audit held 0% FPR across 6 benign transforms and caught 100% of low-rank, tiled, block-sparse, and jittered block-sparse layers. Strong noise evades the check and destroys perplexity (`>50,000x`). | Hollowed models trained from scratch, and proving evaluations against `K` |
 
 Two questions have no project yet: whether every reply was logged, and whether the logged use was allowed. [`framework`](framework) covers all of them.
 
@@ -66,6 +68,8 @@ Run these from the `compute-verification` folder. They rescore saved results wit
 python3 reruns/vllm/repeat/score.py                 # honest schedule test
 python3 -I writeups/exact-rerun/build.py            # rebuild the write-up from the results
 python3 hidden-messages/worth/no_message.py         # why one result was withdrawn
+python3 prefix-cache/checker.py prefix-cache/results/raw_run.json prefix-cache/results/result.json
+python3 ghost-weights/checker.py ghost-weights/results/raw_run.json ghost-weights/results/result.json
 ```
 
 MIT License, see [`LICENSE`](../LICENSE).

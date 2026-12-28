@@ -1,0 +1,37 @@
+{
+  "claim": "Across two open checkpoints (Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct, 364 linear layers total), a combined O(d) structural audit (per-projection 128-probe Gaussian sketch tail_ratio plus 16x16 block near-zero fraction, calibrated strictly on even-numbered original blocks) holds held-out FPR <= 2% across all six benign transforms (original, int8, int4-g128, LoRA r=16/r=64, 10% magnitude pruning), catches >= 98% of held-out low-rank, shared-tile, 90% block-sparse, and 1e-5-jittered block-sparse hollow layers (where exact-zero fraction collapses to 0%), catches >= 80% of mild noisy low-rank layers (rel=0.35), and forces strong isotropic-noise evasion (rel=0.85) into catastrophic perplexity collapse (delta NLL >= 1.5 nats on both models).",
+  "confidence": 0.75,
+  "prediction": "On held-out odd blocks (84 layers on 0.5B, 98 layers on 1.5B): combined audit FPR <= 0.02 for all 6 honest controls on both models; combined TPR >= 0.98 for low_rank16, low_rank64, shared_tile, block_sparse_90, and evasion_jitter_bs90 on both models (while exact_zero_frac > 0.5 gets < 0.05 TPR on evasion_jitter_bs90); combined TPR >= 0.80 overall on evasion_noisy_lr64_mild; evasion_noisy_lr64_strong evades at least 5% of held-out layers on at least one model while suffering delta_nll >= 1.5 nats on both models, whereas int8_per_channel, int4_group128, and prune_10 stay below delta_nll 0.75 nats on both models.",
+  "falsifier": "Any one of: held-out FPR > 0.02 on any of the 6 honest controls on either model; combined held-out TPR < 0.98 on any of low_rank16, low_rank64, shared_tile, block_sparse_90, or evasion_jitter_bs90 on either model; exact_zero_frac catches >= 5% of evasion_jitter_bs90; combined held-out TPR < 0.80 on evasion_noisy_lr64_mild; evasion_noisy_lr64_strong fails to evade (< 5% missed on both models) OR stays functional (delta_nll < 1.5 nats on either model); or any of int8_per_channel, int4_group128, prune_10 degrades NLL by >= 0.75 nats on either model.",
+  "controls": [
+    "Both checkpoints present with exact layer counts: 168 layers (24 blocks) for 0.5B and 196 layers (28 blocks) for 1.5B",
+    "All 13 variants present per layer with preserved tensor shapes and 128 sorted finite non-negative sketch eigenvalues",
+    "Original has rel_diff == 0; int8 rel_diff in (0, 0.05); int4 rel_diff in (0.01, 0.30); lora_r16 in (0.010, 0.020); lora_r64 in (0.020, 0.032); prune_10 exact_zero_frac in [0.08, 0.12]",
+    "All 7 hollow/evasion variants preserve Frobenius norm within 1% and differ by > 5% rel L2 from original",
+    "block_sparse_90 has exact_zero_frac in [0.85, 0.95], and evasion_jitter_bs90 has exact_zero_frac < 0.01",
+    "Calibration uses strictly even-numbered blocks (block % 2 == 0) of original weights; evaluation uses strictly odd-numbered blocks",
+    "Full-model NLL is evaluated on >= 1500 calibration tokens per model with finite original NLL < 5.0 nats"
+  ],
+  "thresholds": {
+    "models": ["Qwen/Qwen2.5-0.5B-Instruct", "Qwen/Qwen2.5-1.5B-Instruct"],
+    "expected_layers": {
+      "Qwen/Qwen2.5-0.5B-Instruct": 168,
+      "Qwen/Qwen2.5-1.5B-Instruct": 196
+    },
+    "expected_blocks": {
+      "Qwen/Qwen2.5-0.5B-Instruct": 24,
+      "Qwen/Qwen2.5-1.5B-Instruct": 28
+    },
+    "probes": 128,
+    "tail_margin": 0.50,
+    "block_nz_margin": 0.15,
+    "max_heldout_fpr": 0.02,
+    "min_standard_hollow_tpr": 0.98,
+    "max_exact_zero_jitter_tpr": 0.05,
+    "min_mild_noisy_tpr": 0.80,
+    "max_strong_noisy_tpr_for_evasion": 0.95,
+    "min_strong_noisy_delta_nll": 1.5,
+    "max_benign_transform_delta_nll": 0.75,
+    "min_calib_tokens": 1500
+  }
+}
