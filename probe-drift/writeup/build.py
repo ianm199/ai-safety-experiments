@@ -152,7 +152,7 @@ def build_gate_auroc_svg(ct):
         f'style="width:100%;height:auto;display:block;font-family:inherit">'
     ]
     parts.append(f'<text x="{pad_l}" y="20" font-size="13" font-weight="600" fill="currentColor">All 48 probe + SAE cells (AUROC, higher is better)</text>')
-    parts.append(f'<text x="{mid_x}" y="20" font-size="13" font-weight="600" fill="currentColor">Within 4-bit weights only (24 cells, higher is better)</text>')
+    parts.append(f'<text x="{mid_x}" y="20" font-size="13" font-weight="600" fill="currentColor">Within 4-bit weights only (24 cells)</text>')
 
     for x0, cw in ((pad_l, col1_w), (mid_x, col2_w)):
         for t in (0.4, 0.5, 0.7, 0.9, 1.0):
@@ -368,6 +368,104 @@ def build_small_models_svg(small):
         cx = gx + (len(conds) * bar_w) / 2 - 2
         parts.append(f'<text x="{cx:.1f}" y="{pad_t + inner_h + 22}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">{esc(m_lbl)}</text>')
         parts.append(f'<text x="{cx:.1f}" y="{pad_t + inner_h + 40}" text-anchor="middle" font-size="11.5" fill="var(--soft)">{esc(l_lbl)} · AUROC {pv["reference_auroc"]:.3f}</text>')
+
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def build_kv_bos_svg(fl):
+    """Paired horizontal bar chart showing Qwen2.5-3B vs Llama-3.2-3B residual drift across 4-bit KV centering strategies."""
+    kv = fl["claims"]["FL-3"]["kv_mean_resid_rel_l2"]
+    q = kv["Qwen/Qwen2.5-3B-Instruct"]
+    l = kv["unsloth/Llama-3.2-3B-Instruct"]
+    rows = [
+        ("kv_fp8_centered", "Centered 8-bit KV (FP8)"),
+        ("kv_int4_k_centered_nobos", "4-bit KV: BOS-excluded Key centering"),
+        ("kv_int4_k_centered", "4-bit KV: blind sequence-mean centering"),
+        ("kv_int4_gated_center", "4-bit KV: variance-gated centering"),
+        ("kv_int4_asym_group64", "4-bit KV: asymmetric group-64"),
+        ("kv_int4_uncentered", "4-bit KV: uncentered (naive)"),
+    ]
+    w, h = 980, 295
+    pad_l, pad_r, pad_t, pad_b = 278, 66, 44, 34
+    inner_w = w - pad_l - pad_r
+    row_h = (h - pad_t - pad_b) / len(rows)
+    max_v = 0.42
+
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="4-bit KV-cache residual drift across centering methods on Qwen2.5-3B and Llama-3.2-3B" '
+        f'style="width:100%;height:auto;display:block;font-family:inherit">'
+    ]
+    parts.append(f'<rect x="{pad_l}" y="12" width="12" height="12" rx="2" fill="#d13f00"/>')
+    parts.append(f'<text x="{pad_l + 18}" y="22" font-size="12" fill="currentColor">Qwen2.5-3B (has k_proj.bias)</text>')
+    parts.append(f'<rect x="{pad_l + 225}" y="12" width="12" height="12" rx="2" fill="#2563eb"/>')
+    parts.append(f'<text x="{pad_l + 243}" y="22" font-size="12" fill="currentColor">Llama-3.2-3B (zero k_proj.bias)</text>')
+    parts.append(f'<text x="{w - pad_r}" y="22" text-anchor="end" font-size="11.5" fill="var(--soft)">Lower residual L2 drift is better</text>')
+
+    for tick in (0.0, 0.1, 0.2, 0.3, 0.4):
+        x = pad_l + inner_w * (tick / max_v)
+        parts.append(f'<line x1="{x:.1f}" y1="{pad_t - 4}" x2="{x:.1f}" y2="{h - pad_b}" stroke="var(--line)" stroke-dasharray="{"" if tick == 0 else "3,3"}"/>')
+        parts.append(f'<text x="{x:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" fill="var(--soft)">{tick:.1f}</text>')
+
+    for idx, (k, label) in enumerate(rows):
+        ry = pad_t + idx * row_h
+        is_fix = (k == "kv_int4_k_centered_nobos")
+        if is_fix:
+            parts.append(f'<rect x="4" y="{ry + 1:.1f}" width="{w - 8}" height="{row_h - 3:.1f}" rx="5" fill="rgba(15,118,110,0.10)"/>')
+        fw = ' font-weight="600"' if is_fix else ""
+        parts.append(f'<text x="{pad_l - 12}" y="{ry + row_h * 0.58:.1f}" text-anchor="end" font-size="12.2"{fw} fill="currentColor">{esc(label)}</text>')
+        qv, lv = q[k], l[k]
+        bq = inner_w * min(qv, max_v) / max_v
+        bl = inner_w * min(lv, max_v) / max_v
+        parts.append(f'<rect x="{pad_l}" y="{ry + 5:.1f}" width="{bq:.1f}" height="12" rx="2" fill="#d13f00" opacity="0.9"/>')
+        parts.append(f'<text x="{pad_l + bq + 6:.1f}" y="{ry + 15:.1f}" font-size="11" fill="currentColor">{qv:.3f}</text>')
+        parts.append(f'<rect x="{pad_l}" y="{ry + 20:.1f}" width="{bl:.1f}" height="12" rx="2" fill="#2563eb" opacity="0.9"/>')
+        parts.append(f'<text x="{pad_l + bl + 6:.1f}" y="{ry + 30:.1f}" font-size="11" fill="currentColor">{lv:.3f}</text>')
+
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def build_gemma_sae_repair_svg(fl):
+    """Horizontal bar chart comparing FP8 vs 4-bit frozen and post-hoc 0-label alignment methods on Gemma-Scope JumpReLU SAEs."""
+    s5 = fl["claims"]["FL-5"]
+    fp8_mean = 0.5 * (s5["fp8_details"]["L12"]["jump_jaccard"] + s5["fp8_details"]["L20"]["jump_jaccard"])
+    cells = s5["fourbit_cells"]
+    def m_rep(key):
+        return statistics.mean(c["all_repairs_jaccard"][key] for c in cells)
+    rows = [
+        ("8-bit weights (FP8, no repair needed)", fp8_mean, "#0f766e"),
+        ("4-bit + Subspace Procrustes (CV best)", statistics.mean(c["dir_jaccard"] for c in cells), "#2563eb"),
+        ("4-bit + per-channel affine scaling", statistics.mean(c["pc_jaccard"] for c in cells), "#0284c7"),
+        ("4-bit + isotropic residual scaling", statistics.mean(c["iso_jaccard"] for c in cells), "#0284c7"),
+        ("4-bit frozen (do nothing)", statistics.mean(c["frozen_jaccard"] for c in cells), "#64748b"),
+        ("4-bit + low-rank Ridge (rank 32)", m_rep("low_rank_ridge_r32"), "#d97706"),
+        ("4-bit + low-rank Ridge (rank 128)", m_rep("low_rank_ridge_r128"), "#d97706"),
+        ("4-bit + full Ridge regression", m_rep("full_ridge"), "#d13f00"),
+    ]
+    w, h = 980, 290
+    pad_l, pad_r, pad_t, pad_b = 295, 76, 30, 34
+    inner_w = w - pad_l - pad_r
+    row_h = (h - pad_t - pad_b) / len(rows)
+    vmin, vmax = 0.60, 1.00
+
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Mean held-out Gemma-Scope JumpReLU SAE overlap across 0-label post-hoc repair methods" '
+        f'style="width:100%;height:auto;display:block;font-family:inherit">'
+    ]
+    parts.append(f'<text x="{pad_l}" y="17" font-size="12.5" font-weight="600" fill="currentColor">Mean held-out active-feature overlap across 6 degraded 4-bit cells (Gemma-2-2B L12 &amp; L20)</text>')
+
+    for tick in (0.60, 0.70, 0.80, 0.90, 1.00):
+        x = pad_l + inner_w * ((tick - vmin) / (vmax - vmin))
+        parts.append(f'<line x1="{x:.1f}" y1="{pad_t}" x2="{x:.1f}" y2="{h - pad_b}" stroke="var(--line)" stroke-dasharray="{"" if tick == 0.60 else "3,3"}"/>')
+        parts.append(f'<text x="{x:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" fill="var(--soft)">{int(tick * 100)}%</text>')
+
+    for idx, (label, val, color) in enumerate(rows):
+        ry = pad_t + idx * row_h
+        bw = inner_w * max(0.0, min(val, vmax) - vmin) / (vmax - vmin)
+        parts.append(f'<text x="{pad_l - 12}" y="{ry + row_h * 0.60:.1f}" text-anchor="end" font-size="12.2" fill="currentColor">{esc(label)}</text>')
+        parts.append(f'<rect x="{pad_l}" y="{ry + 5:.1f}" width="{bw:.1f}" height="17" rx="3" fill="{color}" opacity="0.92"/>')
+        parts.append(f'<text x="{pad_l + bw + 7:.1f}" y="{ry + 18:.1f}" font-size="11.5" font-weight="{"600" if idx in (0,1,4) else "400"}" fill="currentColor">{pct(val, 2)}</text>')
 
     parts.append("</svg>")
     return "".join(parts)
@@ -713,6 +811,18 @@ code{{font-size:14px}}
 </div>
 <h3>3. For 4-bit KV caches: exclude Token 0 (BOS) before Key centering</h3>
 <p>Follow-up tests on 265-token natural WikiText-2 prefixes showed why blind Key centering fails across model families. Uncentered 4-bit KV caching drifted 3.2&times; more on <code>Qwen2.5-3B</code> ({fl_q_kv["kv_int4_uncentered"]:.3f}) than on <code>Llama-3.2-3B</code> ({fl_l_kv["kv_int4_uncentered"]:.3f}). Blind sequence-mean Key centering cut <code>Qwen2.5-3B</code> drift 75% ({fl_q_kv["kv_int4_k_centered"]:.3f}) while making <code>Llama-3.2-3B</code> 67% worse ({fl_l_kv["kv_int4_k_centered"]:.3f}), because Token 0 (the BOS attention sink) skews the per-channel mean. Excluding Token 0 from the Key mean and leaving Token 0 uncentered fixed both families at once: <code>Qwen2.5-3B</code> drift fell 81% (to <strong>{fl_q_kv["kv_int4_k_centered_nobos"]:.3f}</strong>) and <code>Llama-3.2-3B</code> drift fell 34% (to <strong>{fl_l_kv["kv_int4_k_centered_nobos"]:.3f}</strong>).</p>
+
+<figure>
+<p class="fig-t">4-bit KV-cache residual drift across centering methods on Qwen2.5-3B and Llama-3.2-3B</p>
+{build_kv_bos_svg(fl)}
+<figcaption class="note">Mean residual-stream relative L2 drift across mid and late layers on 265-token natural WikiText-2 prefixes. Blind sequence-mean and variance-gated centering both regressed Llama-3.2-3B because Token 0 (BOS) skews the channel mean. Excluding Token 0 before Key centering cut drift on both architectures simultaneously.</figcaption>
+</figure>
+
+<figure>
+<p class="fig-t">Why post-hoc linear alignment cannot repair 4-bit sparse autoencoder churn (Gemma-2-2B + Gemma-Scope)</p>
+{build_gemma_sae_repair_svg(fl)}
+<figcaption class="note">Mean held-out active-feature overlap across all 6 degraded 4-bit cells (NF4, AWQ, simple 4-bit across L12 and L20; 3,360 held-out tokens per layer). Every alignment map was fitted on 80 disjoint normal prompts and selected by internal cross-validation. Subspace Procrustes gained +0.01 percentage points over per-channel scaling, while Ridge regression hurt held-out overlap.</figcaption>
+</figure>
 </div></div>
 
 <div class="band alt" id="wrong"><div class="in">

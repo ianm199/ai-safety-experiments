@@ -71,6 +71,7 @@ All 24 pre-registered claims, falsifiers, and outcomes are recorded in [`LEDGER.
 | Path | What it holds |
 |---|---|
 | [`writeup/index.html`](writeup/index.html) | Plain-English public write-up and inline SVG charts, built by [`writeup/build.py`](writeup/build.py) |
+| [`POST.md`](POST.md) | Ready-to-post Alignment Forum / LessWrong draft with high-res PNG figures in [`writeup/figures/`](writeup/figures) |
 | [`LEDGER.md`](LEDGER.md) | All 24 pre-registered claims, falsifiers, blind audit notes, and outcomes |
 | `checker.py`, `FALSIFIER.json`, `LOCK.json`, `results/` | Locked 1.5B and 3B factual-pair probe suite |
 | `wave2/` | Locked 7B and 8B TruthfulQA probe, production 4-bit, and base-rate suite |
