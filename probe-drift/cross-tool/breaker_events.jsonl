@@ -1,0 +1,6 @@
+{"ts":"2026-12-28T19:39:15.946Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/cross-tool","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-28T19:42:41.342Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/cross-tool","ok":true,"decision":"REVISE","wallMs":205390,"error":null}
+{"ts":"2026-12-28T19:46:53.609Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/cross-tool","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-28T19:51:41.327Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/cross-tool","ok":true,"decision":"REVISE","wallMs":287717,"error":null}
+{"ts":"2026-12-28T19:53:16.137Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/cross-tool","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-28T19:55:28.291Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/cross-tool","ok":true,"decision":"APPROVE","wallMs":132154,"error":null}

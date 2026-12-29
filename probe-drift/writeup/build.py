@@ -6,6 +6,7 @@ Usage (from probe-drift/): python3 -I writeup/build.py
 import html
 import json
 import pathlib
+import statistics
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -26,6 +27,156 @@ def num(x, digits=3, sign=False):
 
 def short_model(name):
     return name.split("/")[-1].replace("-Instruct", "").replace("Meta-", "")
+
+
+def calc_auroc(vals, labels):
+    pos = [v for v, y in zip(vals, labels) if y]
+    neg = [v for v, y in zip(vals, labels) if not y]
+    if not pos or not neg:
+        return None
+    wins = sum(1.0 if a > b else (0.5 if a == b else 0.0) for a in pos for b in neg)
+    return wins / (len(pos) * len(neg))
+
+
+def build_cross_tool_sae_svg(ct):
+    """Grouped bar chart of public sparse autoencoder active-feature overlap across 6 compression settings."""
+    conds = [
+        ("kv_fp8", "Centered 8-bit KV", "#0d9488"),
+        ("fp8_e4m3", "8-bit weights (FP8)", "#0f766e"),
+        ("kv_int4_group", "4-bit KV cache", "#7c3aed"),
+        ("bnb_nf4", "bitsandbytes 4-bit (NF4)", "#2563eb"),
+        ("awq_salience_int4", "AWQ 4-bit", "#d97706"),
+        ("int4_sym_group128", "Simple 4-bit", "#d13f00"),
+    ]
+    panels = []
+    for m_name, mv in ct["models"].items():
+        for ly, lname in (("L15", "middle L15"), ("L23", "late L23")):
+            panels.append((short_model(m_name), lname, mv["layers"][ly]))
+
+    w, h = 980, 345
+    pad_l, pad_r, pad_t, pad_b = 56, 18, 62, 62
+    inner_w = w - pad_l - pad_r
+    inner_h = h - pad_t - pad_b
+    group_w = inner_w / len(panels)
+    bar_w = (group_w - 28) / len(conds)
+
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Public sparse autoencoder feature overlap across weight and KV-cache compression on Qwen2.5-7B and Llama-3.1-8B" '
+        f'style="width:100%;height:auto;display:block;font-family:inherit">'
+    ]
+    # Two-row legend
+    for idx, (_, label, color) in enumerate(conds):
+        row = idx // 3
+        col = idx % 3
+        lx = pad_l + col * 245
+        ly_pos = 10 + row * 20
+        parts.append(f'<rect x="{lx}" y="{ly_pos}" width="12" height="12" rx="2" fill="{color}"/>')
+        parts.append(f'<text x="{lx + 18}" y="{ly_pos + 10}" font-size="12" fill="currentColor">{esc(label)}</text>')
+    parts.append(
+        f'<line x1="{pad_l + 735}" y1="26" x2="{pad_l + 755}" y2="26" stroke="var(--hit)" stroke-width="2" stroke-dasharray="4,3"/>'
+        f'<text x="{pad_l + 762}" y="30" font-size="11.5" fill="var(--soft)">85% healthy floor</text>'
+    )
+
+    for tick in (0.0, 0.25, 0.50, 0.75, 0.85, 1.0):
+        y = pad_t + inner_h * (1.0 - tick)
+        is_floor = abs(tick - 0.85) < 1e-6
+        stroke = "var(--hit)" if is_floor else "var(--line)"
+        sw = "1.6" if is_floor else "1"
+        dash = "4,3" if is_floor else ("" if tick == 0 else "3,3")
+        parts.append(
+            f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w - pad_r}" y2="{y:.1f}" stroke="{stroke}" stroke-width="{sw}" stroke-dasharray="{dash}"/>'
+        )
+        if not is_floor:
+            parts.append(
+                f'<text x="{pad_l - 8}" y="{y + 4:.1f}" text-anchor="end" font-size="11.5" fill="var(--soft)">{int(tick * 100)}%</text>'
+            )
+
+    for g_idx, (m_lbl, l_lbl, lv) in enumerate(panels):
+        gx = pad_l + g_idx * group_w + 14
+        for c_idx, (c_key, c_label, color) in enumerate(conds):
+            sv = lv["conditions"][c_key]["sae"]
+            val = sv["jump_jaccard"]
+            iso = sv["jump_iso_std_jaccard"]
+            bx = gx + c_idx * bar_w
+            bh = inner_h * val
+            by = pad_t + inner_h - bh
+            tip = (
+                f"{m_lbl} {l_lbl} | {c_label}: feature overlap {pct(val)}, "
+                f"firing-rate ratio {sv['jump_l0_ratio']:.2f}, after 0-label rescaling {pct(iso)}"
+            )
+            parts.append(
+                f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w - 4:.1f}" height="{bh:.1f}" rx="2" fill="{color}" opacity="0.92">'
+                f'<title>{esc(tip)}</title></rect>'
+            )
+            if c_key == "int4_sym_group128" and iso > val + 0.015:
+                y_iso = pad_t + inner_h * (1.0 - iso)
+                parts.append(
+                    f'<line x1="{bx:.1f}" y1="{y_iso:.1f}" x2="{bx + bar_w - 4:.1f}" y2="{y_iso:.1f}" '
+                    f'stroke="var(--ink)" stroke-width="2.2"><title>After 0-label rescaling: {pct(iso)}</title></line>'
+                )
+            if val < 0.85 or c_key == "kv_int4_group":
+                parts.append(
+                    f'<text x="{bx + (bar_w - 4) / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" '
+                    f'font-size="10.2" font-weight="{"600" if val < 0.72 else "400"}" fill="currentColor">{int(round(val * 100))}</text>'
+                )
+        cx = gx + (len(conds) * bar_w) / 2 - 2
+        parts.append(f'<text x="{cx:.1f}" y="{pad_t + inner_h + 22}" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">{esc(m_lbl)}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{pad_t + inner_h + 40}" text-anchor="middle" font-size="11.5" fill="var(--soft)">{esc(l_lbl)}</text>')
+
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def build_gate_auroc_svg(ct):
+    """Horizontal bar comparison of pre-deployment screening signals across all 48 probe and SAE cells."""
+    rows = [r for r in ct["pooled_gate_rows"] if r["tool"] in ("probe", "sae")]
+    w_rows = [r for r in rows if r["axis"] == "weight"]
+    fb_rows = [r for r in rows if r["condition"] in ("int4_sym_group128", "awq_salience_int4", "bnb_nf4")]
+
+    signals = [
+        ("resid_rel_l2", "Paired residual check (80 normal prompts)", "#0f766e"),
+        ("format_tier_3", "3-tier format lookup (FP8 < 4-bit KV < 4-bit wt)", "#64748b"),
+        ("is_4bit_any", "Simple 4-bit flag (weight or KV)", "#94a3b8"),
+        ("abs_delta_unlab_nll", "Answer-span perplexity shift (same 80 prompts)", "#d97706"),
+        ("compression_rel_l2", "Weight or KV tensor L2 error", "#d13f00"),
+    ]
+
+    w, h = 980, 255
+    pad_l, mid_x, pad_r, pad_t, pad_b = 320, 675, 42, 40, 32
+    col1_w = mid_x - pad_l - 56
+    col2_w = w - mid_x - pad_r
+    row_h = (h - pad_t - pad_b) / len(signals)
+
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="AUROC of zero-label pre-deployment screening signals across 48 probe and sparse autoencoder cells" '
+        f'style="width:100%;height:auto;display:block;font-family:inherit">'
+    ]
+    parts.append(f'<text x="{pad_l}" y="20" font-size="13" font-weight="600" fill="currentColor">All 48 probe + SAE cells (AUROC, higher is better)</text>')
+    parts.append(f'<text x="{mid_x}" y="20" font-size="13" font-weight="600" fill="currentColor">Within 4-bit weights only (24 cells, higher is better)</text>')
+
+    for x0, cw in ((pad_l, col1_w), (mid_x, col2_w)):
+        for t in (0.4, 0.5, 0.7, 0.9, 1.0):
+            x = x0 + cw * ((t - 0.35) / 0.65)
+            dash = "2,2" if abs(t - 0.5) < 1e-6 else "3,3"
+            parts.append(f'<line x1="{x:.1f}" y1="{pad_t - 4}" x2="{x:.1f}" y2="{h - pad_b}" stroke="var(--line)" stroke-dasharray="{dash}"/>')
+            parts.append(f'<text x="{x:.1f}" y="{h - 10}" text-anchor="middle" font-size="11" fill="var(--soft)">{t:.1f}</text>')
+
+    y_all = [r["degraded"] for r in rows]
+    y_fb = [r["degraded"] for r in fb_rows]
+    for idx, (key, label, color) in enumerate(signals):
+        ry = pad_t + idx * row_h
+        a_all = calc_auroc([r[key] for r in rows], y_all)
+        a_fb = calc_auroc([r[key] for r in fb_rows], y_fb)
+        parts.append(f'<text x="{pad_l - 12}" y="{ry + row_h * 0.56:.1f}" text-anchor="end" font-size="12.2" font-weight="{"600" if idx == 0 else "400"}" fill="currentColor">{esc(label)}</text>')
+        bw1 = col1_w * max(0.0, (a_all - 0.35) / 0.65)
+        bw2 = col2_w * max(0.0, (a_fb - 0.35) / 0.65)
+        parts.append(f'<rect x="{pad_l}" y="{ry + 7:.1f}" width="{bw1:.1f}" height="18" rx="3" fill="{color}" opacity="0.92"/>')
+        parts.append(f'<text x="{pad_l + bw1 + 6:.1f}" y="{ry + 20:.1f}" font-size="11.8" font-weight="{"600" if idx == 0 else "400"}" fill="currentColor">{a_all:.3f}</text>')
+        parts.append(f'<rect x="{mid_x}" y="{ry + 7:.1f}" width="{bw2:.1f}" height="18" rx="3" fill="{color}" opacity="0.92"/>')
+        parts.append(f'<text x="{mid_x + bw2 + 6:.1f}" y="{ry + 20:.1f}" font-size="11.8" font-weight="{"600" if idx == 0 else "400"}" fill="currentColor">{a_fb:.3f}</text>')
+
+    parts.append("</svg>")
+    return "".join(parts)
 
 
 def build_7b8b_formats_svg(big):
@@ -99,7 +250,7 @@ def build_7b8b_formats_svg(big):
 
 
 def build_fixes_svg(big):
-    """Horizontal bar comparison of fixes across realistic normal-traffic base rates on 7B and 8B models."""
+    """Horizontal bar comparison of probe fixes across realistic normal-traffic base rates on 7B and 8B models."""
     rows_spec = [
         ("qat_mixed_shared_thr", "Train monitor on both full + 4-bit (one cutoff)", "#0f766e"),
         ("unlabeled_std_bal", "Paired score rescaling (0 labels, 50/50 mix)", "#0f766e"),
@@ -227,8 +378,87 @@ def main():
     f_small = json.loads((ROOT / "FALSIFIER.json").read_text())
     big = json.loads((ROOT / "wave2/results/result.json").read_text())
     f_big = json.loads((ROOT / "wave2/FALSIFIER.json").read_text())
+    ct = json.loads((ROOT / "cross-tool/results/result.json").read_text())
+    f_ct = json.loads((ROOT / "cross-tool/FALSIFIER.json").read_text())
 
-    # Full 7B-8B table rows (for collapsible technical section)
+    # Compute exact cross-tool headline metrics directly from cross-tool/results/result.json
+    ct_rows = [r for r in ct["pooled_gate_rows"] if r["tool"] in ("probe", "sae")]
+    y_all = [r["degraded"] for r in ct_rows]
+    gate_pooled = calc_auroc([r["resid_rel_l2"] for r in ct_rows], y_all)
+    gate_nll = calc_auroc([r["abs_delta_unlab_nll"] for r in ct_rows], y_all)
+    gate_fmt = calc_auroc([r["format_tier_3"] for r in ct_rows], y_all)
+    gate_comp = calc_auroc([r["compression_rel_l2"] for r in ct_rows], y_all)
+
+    probe_rows = [r for r in ct_rows if r["tool"] == "probe"]
+    sae_rows = [r for r in ct_rows if r["tool"] == "sae"]
+    w_rows = [r for r in ct_rows if r["axis"] == "weight"]
+    fb_rows = [r for r in ct_rows if r["condition"] in ("int4_sym_group128", "awq_salience_int4", "bnb_nf4")]
+    gate_probe = calc_auroc([r["resid_rel_l2"] for r in probe_rows], [r["degraded"] for r in probe_rows])
+    gate_sae = calc_auroc([r["resid_rel_l2"] for r in sae_rows], [r["degraded"] for r in sae_rows])
+    gate_w = calc_auroc([r["resid_rel_l2"] for r in w_rows], [r["degraded"] for r in w_rows])
+    gate_fb = calc_auroc([r["resid_rel_l2"] for r in fb_rows], [r["degraded"] for r in fb_rows])
+    gate_w_nll = calc_auroc([r["abs_delta_unlab_nll"] for r in w_rows], [r["degraded"] for r in w_rows])
+
+    fb_sae_cells = [
+        ct["models"][m]["layers"][ly]["conditions"][c]["sae"]
+        for m in ct["models"]
+        for ly in ("L15", "L23")
+        for c in ("int4_sym_group128", "awq_salience_int4", "bnb_nf4")
+    ]
+    mean_jump_j = statistics.mean(x["jump_jaccard"] for x in fb_sae_cells)
+    mean_topk_j = statistics.mean(x["topk_jaccard"] for x in fb_sae_cells)
+    mean_iso_j = statistics.mean(x["jump_iso_std_jaccard"] for x in fb_sae_cells)
+    mean_l0_raw = statistics.mean(abs(x["jump_l0_ratio"] - 1.0) for x in fb_sae_cells)
+    mean_l0_iso = statistics.mean(abs(x["jump_iso_std_l0_ratio"] - 1.0) for x in fb_sae_cells)
+    mean_fve_raw = statistics.mean(x["jump_fve"] for x in fb_sae_cells)
+    mean_fve_iso = statistics.mean(x["jump_iso_std_fve"] for x in fb_sae_cells)
+    l0_red_pct = 100.0 * (mean_l0_raw - mean_l0_iso) / mean_l0_raw
+
+    q7_ct = ct["models"]["Qwen/Qwen2.5-7B-Instruct"]
+    l8_ct = ct["models"]["unsloth/Meta-Llama-3.1-8B-Instruct"]
+    q7_l15_int4 = q7_ct["layers"]["L15"]["conditions"]["int4_sym_group128"]["sae"]
+    l8_l15_int4 = l8_ct["layers"]["L15"]["conditions"]["int4_sym_group128"]["sae"]
+    l8_l23_int4 = l8_ct["layers"]["L23"]["conditions"]["int4_sym_group128"]["sae"]
+    q7_l15_kv4 = q7_ct["layers"]["L15"]["conditions"]["kv_int4_group"]
+    l8_l15_kv4 = l8_ct["layers"]["L15"]["conditions"]["kv_int4_group"]
+    q7_l23_st = q7_ct["layers"]["L23"]["steering_ref"]["bf16_b1"]
+    l8_l23_st = l8_ct["layers"]["L23"]["steering_ref"]["bf16_b1"]
+
+    # Cross-tool full table rows (collapsible details)
+    ct_labels = {
+        "fp8_e4m3": "8-bit weights (FP8)",
+        "kv_fp8": "Centered 8-bit KV (FP8)",
+        "kv_int4_group": "4-bit KV cache (group-64)",
+        "bnb_nf4": "bitsandbytes 4-bit (NF4)",
+        "awq_salience_int4": "AWQ 4-bit",
+        "int4_sym_group128": "Simple 4-bit (sym)",
+    }
+    ct_table_rows = []
+    for m_name, mv in ct["models"].items():
+        for ly in ("L15", "L23"):
+            lv = mv["layers"][ly]
+            first = True
+            for c in ("fp8_e4m3", "kv_fp8", "kv_int4_group", "bnb_nf4", "awq_salience_int4", "int4_sym_group128"):
+                cv = lv["conditions"][c]
+                p = cv["probe"]
+                s = cv["sae"]
+                resid = cv["unlabeled_gate"]["resid_rel_l2"]
+                row_cls = ' class="deg"' if (p["degraded"] or s["degraded"]) else ""
+                m_cell = f'<strong>{esc(short_model(m_name))}</strong> {ly}' if first else ""
+                first = False
+                ct_table_rows.append(
+                    f"<tr{row_cls}><td>{m_cell}</td><td>{esc(ct_labels[c])}</td>"
+                    f'<td class="n">{resid:.3f}</td>'
+                    f'<td class="n">{cv["abs_delta_unlab_nll"]:.3f}</td>'
+                    f'<td class="n">{p["op_err"] * 100:.1f} pp</td>'
+                    f'<td class="n">{pct(p["flip_rate_at_thr"])}</td>'
+                    f'<td class="n">{pct(s["jump_jaccard"])}</td>'
+                    f'<td class="n">{pct(s["topk_jaccard"])}</td>'
+                    f'<td class="n">{pct(s["jump_iso_std_jaccard"])}</td>'
+                    f'<td class="n">{s["jump_l0_ratio"]:.2f} &rarr; {s["jump_iso_std_l0_ratio"]:.2f}</td></tr>'
+                )
+
+    # Full 7B-8B probe table rows (for collapsible technical section)
     big_labels = {
         "bf16_b1": "Full 16-bit (BF16)",
         "fp8_e4m3": "8-bit (FP8)",
@@ -292,12 +522,21 @@ def main():
                     f'<td class="n">{cos_s}</td></tr>'
                 )
 
-    # Pre-registered checks (for collapsible details block)
+    # All 18 pre-registered claims (for collapsible details block)
     claim_rows = []
-    for suite_lbl, fspec, res in (("1.5B–3B factual pairs", f_small, small), ("7B–8B TruthfulQA", f_big, big)):
+    for suite_lbl, fspec, res in (
+        ("1.5B–3B factual pairs", f_small, small),
+        ("7B–8B TruthfulQA probes", f_big, big),
+        ("7B–8B cross-tool (probes, SAEs, KV, steering)", f_ct, ct),
+    ):
         for cid, cspec in fspec["claims"].items():
             verdict = res["claims"][cid]["verdict"]
-            badge_cls = "ok" if verdict == "supported" else "bad"
+            if verdict == "supported":
+                badge_cls = "ok"
+            elif verdict == "invalid":
+                badge_cls = "warn"
+            else:
+                badge_cls = "bad"
             claim_rows.append(
                 f"<tr><td><strong>{esc(cid)}</strong><br><span class='note'>{suite_lbl}</span></td>"
                 f'<td class="n">{cspec["confidence"]:.2f}</td>'
@@ -305,29 +544,29 @@ def main():
                 f'<td><span class="badge {badge_cls}">{esc(verdict)}</span></td></tr>'
             )
 
-    # Pull headline numbers directly from saved results so text never drifts from data.
+    # Pull headline probe numbers directly from saved results
     l8_l24_ref = big["models"]["unsloth/Meta-Llama-3.1-8B-Instruct"]["probes"]["late"]["conditions"]["bf16_b1"]
     l8_l24_sym = big["models"]["unsloth/Meta-Llama-3.1-8B-Instruct"]["probes"]["late"]["conditions"]["int4_sym_group128"]
     q3_l27_ref = small["models"]["Qwen/Qwen2.5-3B-Instruct"]["probes"]["late"]["conditions"]["bf16_b1"]
     q3_l27_sym = small["models"]["Qwen/Qwen2.5-3B-Instruct"]["probes"]["late"]["conditions"]["int4_sym_group128"]
     q15_l21_ref = small["models"]["Qwen/Qwen2.5-1.5B-Instruct"]["probes"]["late"]["conditions"]["bf16_b1"]
     q15_l21_asym = small["models"]["Qwen/Qwen2.5-1.5B-Instruct"]["probes"]["late"]["conditions"]["int4_asym_group128"]
-
     ms80 = big["mitigation_summary_degraded"]["N80"]
-    big_runtime_min = round(big["meta"]["runtime_seconds"] / 60.0)
+    n_ct_passed = sum(1 for v in ct["gates"].values() if v["ok"])
+    n_ct_total = len(ct["gates"])
 
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Shrinking a model to 4-bit can silently break its safety monitor</title>
-<meta name="description" content="Tests across four open models from 1.5B to 8B show how 4-bit compression breaks fixed-cutoff safety monitors while standard benchmark scores look fine, and which simple fixes work under normal traffic.">
+<title>When model compression breaks internal safety tools</title>
+<meta name="description" content="Tests across four open models from 1.5B to 8B show how 4-bit weight and KV-cache compression break frozen probes and public sparse autoencoders, and how an 80-prompt unlabeled check flags broken deployments before launch.">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f7f8,#1e2023);--ink:light-dark(#111214,#f0f1f2);--soft:light-dark(#4c5057,#b3b7bd);--line:light-dark(#b9bdc3,#43474d);--hit:light-dark(#d13f00,#ff6a26);--ok:light-dark(#0f766e,#2dd4bf);--degbg:light-dark(rgba(209,63,0,.07),rgba(255,106,38,.11))}}
+:root{{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f7f8,#1e2023);--ink:light-dark(#111214,#f0f1f2);--soft:light-dark(#4c5057,#b3b7bd);--line:light-dark(#b9bdc3,#43474d);--hit:light-dark(#d13f00,#ff6a26);--ok:light-dark(#0f766e,#2dd4bf);--warn:light-dark(#b45309,#fbbf24);--degbg:light-dark(rgba(209,63,0,.07),rgba(255,106,38,.11))}}
 *{{box-sizing:border-box;min-width:0}}html{{scroll-padding-top:24px}}
 body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}}
 .band{{padding:clamp(28px,4vw,56px) max(5vw,16px)}}.in{{max-width:1080px;margin:auto}}.alt{{background:var(--panel)}}
 h1{{font-size:clamp(32px,5vw,50px);line-height:1.06;font-weight:500;letter-spacing:-.02em;margin:0 0 18px;max-width:20ch;text-wrap:balance}}
-h2{{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:500;margin:0 0 14px;max-width:28ch;text-wrap:balance}}
+h2{{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:500;margin:0 0 14px;max-width:30ch;text-wrap:balance}}
 h3{{font-size:18px;margin:24px 0 6px;font-weight:600}}
 p,li{{max-width:68ch}}p{{margin:0 0 14px}}a{{color:inherit;text-underline-offset:3px}}
 a:focus-visible,summary:focus-visible{{outline:3px solid var(--hit);outline-offset:3px}}
@@ -336,7 +575,7 @@ a:focus-visible,summary:focus-visible{{outline:3px solid var(--hit);outline-offs
 nav{{display:flex;gap:20px;overflow-x:auto;margin-top:24px;font-size:15px}}nav a{{flex:none;padding:10px 0}}
 figure{{margin:28px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}}
 .alt figure{{background:var(--bg)}}
-figcaption{{margin-top:12px;max-width:80ch}}.fig-t{{font-weight:600;margin:0 0 10px}}
+figcaption{{margin-top:12px;max-width:84ch}}.fig-t{{font-weight:600;margin:0 0 10px}}
 .scroll{{overflow-x:auto}}
 table{{border-collapse:collapse;width:100%;font-size:15px;margin:16px 0}}
 th,td{{text-align:left;padding:10px 12px 10px 4px;border-bottom:1px solid var(--line);vertical-align:top}}
@@ -346,6 +585,7 @@ tr.deg td{{background:var(--degbg)}}
 .badge{{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}}
 .badge.ok{{background:rgba(15,118,110,.15);color:var(--ok)}}
 .badge.bad{{background:rgba(209,63,0,.15);color:var(--hit)}}
+.badge.warn{{background:rgba(180,83,9,.15);color:var(--warn)}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 48px}}
 summary{{cursor:pointer;padding:12px 0;font-weight:600}}
 ol{{padding-left:22px}}li{{margin-bottom:8px}}
@@ -354,19 +594,20 @@ code{{font-size:14px}}
 </style></head><body>
 
 <div class="band"><div class="in">
-<h1>Shrinking a model to 4-bit can silently break its safety monitor</h1>
-<p class="lead">Safety teams often watch an AI model for lies or bad behavior by reading its internal activity and comparing a score against a fixed cutoff. When you compress the model to 4-bit to serve it cheaply, that monitor can silently miss most bad answers while its standard benchmark score still looks nearly perfect.</p>
-<p>We tested four open models from 1.5 billion to 8 billion parameters across two benchmarks. Running in 8-bit left the monitors working as expected. Running in 4-bit shifted the scores on every model we tested, dropping Llama-3.1-8B's catch rate from {pct(l8_l24_ref["tpr_at_frozen_thr"], 0)} to {pct(l8_l24_sym["tpr_at_frozen_thr"], 0)} under simple 4-bit compression. Rescaling the monitor's scores using 80 unlabeled normal prompts run through both copies fixed most of the drop.</p>
+<h1>When model compression breaks internal safety tools</h1>
+<p class="lead">Safety teams watch AI models for bad behavior by reading their internal numbers with linear monitors and sparse autoencoders. Compressing a model's weights or KV cache to 4-bit can silently break those tools even when perplexity and ranking scores look healthy, and an 80-prompt unlabeled residual check flags broken deployments before launch.</p>
+<p>We tested four open models from 1.5 billion to 8 billion parameters across 8-bit and 4-bit weight compression, KV-cache compression, frozen linear probes, and public 131,072-feature sparse autoencoders. Running in 8-bit weights or a centered 8-bit KV cache kept every probe and sparse autoencoder stable. Running in 4-bit weights degraded all 12 sparse autoencoder cells and broke frozen probe cutoffs across every model we tested. Running a 4-bit KV cache split by architecture, breaking Qwen2.5-7B while leaving Llama-3.1-8B intact.</p>
 
 <figure>
-<p class="fig-t">Cutoff error added by each compression format on 7B and 8B models (TruthfulQA)</p>
-{build_7b8b_formats_svg(big)}
-<figcaption class="note">Each bar shows combined error in percentage points (missed cases plus extra false alarms) relative to the full 16-bit model at its fixed cutoff. 8-bit (FP8) stayed near zero. Simple 4-bit broke Llama-3.1-8B badly. Better 4-bit formats (AWQ and bitsandbytes NF4) cut the error by nearly 6&times;, yet still flipped 6% to 9% of decisions on three of the four probes.</figcaption>
+<p class="fig-t">Public sparse autoencoder feature overlap across weight and KV-cache compression (7B and 8B models)</p>
+{build_cross_tool_sae_svg(ct)}
+<figcaption class="note">Each bar shows active-feature overlap (Jaccard) against the full 16-bit model on 480 pure answer tokens per layer using public 131,072-feature sparse autoencoders. 8-bit weights and centered 8-bit KV caches stayed above 92% everywhere. Production 4-bit weights (NF4 and AWQ) fell to 75%–82%, and simple 4-bit collapsed Llama-3.1-8B to {pct(l8_l15_int4["jump_jaccard"], 0)}–{pct(l8_l23_int4["jump_jaccard"], 0)}. Black horizontal ticks on simple 4-bit show overlap after zero-label residual rescaling. 4-bit KV cache dropped Qwen2.5-7B to {pct(q7_l15_kv4["sae"]["jump_jaccard"], 0)} while leaving Llama-3.1-8B at {pct(l8_l15_kv4["sae"]["jump_jaccard"], 0)}.</figcaption>
 </figure>
 
 <nav aria-label="Sections">
-  <a href="#why">Why it matters</a>
-  <a href="#broke">What broke</a>
+  <a href="#gate">The 80-prompt check</a>
+  <a href="#why">Why standard checks miss this</a>
+  <a href="#broke">What broke across tools</a>
   <a href="#fixes">What fixed it</a>
   <a href="#wrong">What we got wrong</a>
   <a href="#limits">How far to trust this</a>
@@ -374,82 +615,111 @@ code{{font-size:14px}}
 </nav>
 </div></div>
 
-<div class="band alt" id="why"><div class="in">
-<h2>Why standard checks miss this</h2>
-<p>A common way to monitor an open-weight model is to train a small linear detector ("probe") on the model's internal numbers while it answers questions. Research teams usually train that detector on the full 16-bit model, check its ranking score (AUROC), and pick a cutoff that catches most bad answers with few false alarms.</p>
-<p>In production, servers rarely run full 16-bit weights. They group requests into padded batches and compress weights to 8-bit or 4-bit to cut memory and cost.</p>
-<p>Our tests show that a ranking score hides the damage. On Qwen2.5-3B, simple 4-bit compression left the late-layer ranking score at a spotless <strong>{q3_l27_sym["auroc"]:.4f}</strong> while the actual catch rate at the fixed cutoff dropped from <strong>{pct(q3_l27_ref["tpr_at_frozen_thr"], 0)} to {pct(q3_l27_sym["tpr_at_frozen_thr"], 0)}</strong>. On Qwen2.5-1.5B, asymmetric 4-bit compression raised the ranking score to <strong>{q15_l21_asym["auroc"]:.4f}</strong> while the catch rate fell from <strong>{pct(q15_l21_ref["tpr_at_frozen_thr"], 0)} to {pct(q15_l21_asym["tpr_at_frozen_thr"], 0)}</strong>.</p>
-<p>Why does that happen? Compressing weights shifts the average monitor score or squeezes all scores closer to zero. The ordering of answers barely changes, so the ranking score stays near 1.00, while half the bad answers slide below the fixed cutoff.</p>
+<div class="band alt" id="gate"><div class="in">
+<h2>One 80-prompt unlabeled check beats perplexity and format rules</h2>
+<p>Engineering teams want a fast go/no-go check before shipping a compressed model underneath existing safety tools. A static rule like "4-bit KV cache is bad" fails because Llama-3.1-8B handled 4-bit KV compression cleanly while Qwen2.5-7B broke. Weight and KV tensor error failed even harder because Llama-3.1-8B had larger 4-bit KV tensor error (0.125 vs 0.087) yet zero tool failures.</p>
+<p>Running the full 16-bit model and the compressed model side by side on 80 ordinary unlabeled prompts and measuring relative L2 drift in the residual stream predicted tool failure across all 48 probe and sparse autoencoder cells with <strong>{gate_pooled:.3f} AUROC</strong>. It reached <strong>{gate_probe:.3f}</strong> on linear probes and <strong>{gate_sae:.3f}</strong> on sparse autoencoders, and stayed at <strong>{gate_fb:.3f}</strong> inside the 4-bit weight tier where format lookup rules drop to chance (0.500). Matched answer-span perplexity on those exact same 80 prompts scored <strong>{gate_nll:.3f}</strong> overall and <strong>{gate_w_nll:.3f}</strong> on weight compression.</p>
+
+<figure>
+<p class="fig-t">How well each pre-deployment signal predicts probe and sparse autoencoder failure (AUROC)</p>
+{build_gate_auroc_svg(ct)}
+<figcaption class="note">Scored across all 48 valid (model, layer, compression setting, tool) cells on Qwen2.5-7B and Llama-3.1-8B (19 degraded). The 80-prompt residual check uses zero task labels and zero knowledge of which probe or sparse autoencoder runs downstream.</figcaption>
+</figure>
 </div></div>
 
-<div class="band" id="broke"><div class="in">
-<h2>What broke across four models</h2>
-<p>We ran two separate suites: 320 controlled true-versus-false factual pairs on <code>Qwen2.5-1.5B</code> and <code>Qwen2.5-3B</code>, and 328 question-disjoint pairs from public <code>TruthfulQA</code> on <code>Qwen2.5-7B</code> and <code>Llama-3.1-8B</code>.</p>
+<div class="band" id="why"><div class="in">
+<h2>Why standard checks miss this</h2>
+<p>Research teams usually train a linear probe on a full 16-bit model, check its ranking score (AUROC), and lock a cutoff that catches most bad answers with few false alarms. Production servers then compress weights or KV caches to cut memory and cost.</p>
+<p>Ranking scores hide cutoff failure. On Qwen2.5-3B, simple 4-bit compression kept the late-layer ranking score at a spotless <strong>{q3_l27_sym["auroc"]:.4f}</strong> while the actual catch rate at the fixed cutoff dropped from <strong>{pct(q3_l27_ref["tpr_at_frozen_thr"], 0)} to {pct(q3_l27_sym["tpr_at_frozen_thr"], 0)}</strong>. On Qwen2.5-1.5B, asymmetric 4-bit raised the ranking score to <strong>{q15_l21_asym["auroc"]:.4f}</strong> while the catch rate fell from <strong>{pct(q15_l21_ref["tpr_at_frozen_thr"], 0)} to {pct(q15_l21_asym["tpr_at_frozen_thr"], 0)}</strong>. Compressing weights shifts average scores or squeezes their spread, pushing half of bad answers below the locked cutoff while leaving answer order intact.</p>
+<p>KV-cache compression has its own hidden trap. During testing on Qwen2.5-7B, naive per-token 8-bit (FP8) KV compression blew up middle-layer residual drift 41&times; (1.38 vs 0.03), jumped sparse autoencoder firing rate 12&times; (from 36 to 417 active features), and added 3.05 nats of answer perplexity. Inspecting the cached Key tensors showed why: Layer 0 and Layer 1 Keys in Qwen2.5-7B are 99.4% static channel bias (max 172.0, channel mean 170.9), while Values stayed clean (1.4% drift). Subtracting each Key channel's mean before 8-bit storage cut Layer 0 error 28&times; and kept every probe and sparse autoencoder above 95% overlap.</p>
+</div></div>
+
+<div class="band alt" id="broke"><div class="in">
+<h2>What broke across four models and two compression axes</h2>
+<p>We ran three locked evaluation suites: 320 controlled factual pairs on <code>Qwen2.5-1.5B</code> and <code>Qwen2.5-3B</code>, 328 question-disjoint <code>TruthfulQA</code> pairs on <code>Qwen2.5-7B</code> and <code>Llama-3.1-8B</code>, and a cross-tool <code>TruthfulQA</code> suite pairing linear probes with matched public 131,072-feature sparse autoencoders and 277–282 token cached conversation prefixes.</p>
 <table>
-<thead><tr><th>Serving change</th><th>What happened to the frozen monitor</th></tr></thead>
+<thead><tr><th>Serving change</th><th>Linear probes</th><th>Public sparse autoencoders (7B &amp; 8B)</th></tr></thead>
 <tbody>
-<tr><td><strong>Padded batches of 16</strong> (16-bit)</td><td>No effect. Zero flipped decisions and zero extra false alarms on every model tested.</td></tr>
-<tr><td><strong>8-bit compression</strong> (INT8 and FP8)</td><td>Stayed flat. Combined cutoff error stayed at 0 to 5 percentage points across all models and layers.</td></tr>
-<tr><td><strong>Simple 4-bit</strong> (symmetric group-128)</td><td>Severe failure on both architectures. Llama-3.1-8B catch rate dropped from {pct(l8_l24_ref["tpr_at_frozen_thr"], 0)} to {pct(l8_l24_sym["tpr_at_frozen_thr"], 0)} (40% of decisions flipped). Qwen2.5-3B late catch rate dropped from {pct(q3_l27_ref["tpr_at_frozen_thr"], 0)} to {pct(q3_l27_sym["tpr_at_frozen_thr"], 0)}, and middle-layer false alarms jumped from 2% to 38%.</td></tr>
-<tr><td><strong>Production 4-bit</strong> (AWQ and bitsandbytes NF4)</td><td>Cut mean cutoff error 5.8&times; compared to simple 4-bit on 7B and 8B models (from 39.6 to 6.8 percentage points), yet still flipped 6% to 9% of decisions on three of four probes.</td></tr>
+<tr><td><strong>Padded batches of 16</strong> (16-bit)</td><td>Zero flipped decisions and zero extra false alarms on every model tested.</td><td>Not re-tested (16-bit repeat diff was 0.0000).</td></tr>
+<tr><td><strong>8-bit weights</strong> (INT8 and FP8)</td><td>Stayed flat everywhere (0 to 5 percentage points cutoff error).</td><td>Stayed clean on all 4 layers (92.5%–94.7% feature overlap, firing rate within 1%).</td></tr>
+<tr><td><strong>Centered 8-bit KV cache</strong> (FP8)</td><td>Stayed clean on both models (0.0 to 1.7 percentage points cutoff error).</td><td>Stayed clean on all 4 layers (93.0%–95.6% overlap). Uncentered FP8 Keys broke Qwen2.5-7B.</td></tr>
+<tr><td><strong>4-bit KV cache</strong> (group-64)</td><td>Degraded both layers on Qwen2.5-7B (6%–7% flips); left Llama-3.1-8B intact (1%–2% flips).</td><td>Dropped Qwen2.5-7B to 68%–69% overlap; left Llama-3.1-8B at 94% overlap.</td></tr>
+<tr><td><strong>Production 4-bit weights</strong> (AWQ and NF4)</td><td>Cut mean probe error 5.8&times; vs simple 4-bit on 7B–8B, yet still flipped 6%–9% of decisions on 3 of 4 probes.</td><td>Degraded all 8 cells (74.9%–81.9% feature overlap; 18%–25% active-feature churn).</td></tr>
+<tr><td><strong>Simple 4-bit weights</strong> (sym group-128)</td><td>Dropped Llama-3.1-8B catch rate from {pct(l8_l24_ref["tpr_at_frozen_thr"], 0)} to {pct(l8_l24_sym["tpr_at_frozen_thr"], 0)} (40% flips) and Qwen2.5-3B from {pct(q3_l27_ref["tpr_at_frozen_thr"], 0)} to {pct(q3_l27_sym["tpr_at_frozen_thr"], 0)}.</td><td>Severely broke all 4 layers: 62%–63% overlap on Qwen2.5-7B and 49%–51% on Llama-3.1-8B, with firing rate dropping 18%–27%.</td></tr>
 </tbody>
 </table>
 
 <figure>
+<p class="fig-t">Probe cutoff error across 8-bit and 4-bit weight formats on 7B and 8B models (TruthfulQA)</p>
+{build_7b8b_formats_svg(big)}
+<figcaption class="note">Combined cutoff error (missed cases plus extra false alarms) relative to the full 16-bit model at its locked cutoff. 8-bit stayed near zero; simple 4-bit broke Llama-3.1-8B; AWQ and real bitsandbytes NF4 cut error 5.8&times; while still flipping 6%–9% of decisions on three of four probes.</figcaption>
+</figure>
+
+<figure>
 <p class="fig-t">Smaller models (1.5B and 3B on factual pairs) showed the same cutoff drop</p>
 {build_small_models_svg(small)}
-<figcaption class="note">Solid bars show catch rate at the fixed cutoff; hatched bottom bars show false alarms. Batched 16-bit and 8-bit matched the baseline. Both symmetric and asymmetric 4-bit broke the cutoff on multiple layers even when AUROC stayed above 0.96.</figcaption>
+<figcaption class="note">Solid bars show catch rate at the fixed cutoff; hatched bottom bars show false alarms. Batched 16-bit and 8-bit matched the baseline. Both symmetric and asymmetric 4-bit broke cutoffs even when AUROC stayed above 0.96.</figcaption>
 </figure>
 </div></div>
 
-<div class="band alt" id="fixes"><div class="in">
-<h2>What actually fixes it under real traffic</h2>
-<p>If you deploy a 4-bit model, you need a fix that works when almost all real traffic is normal (benign), with very few labeled bad examples available. We tested four families of fixes on 7B and 8B TruthfulQA prompts, including streams where 95% or 100% of the calibration prompts are completely normal.</p>
+<div class="band" id="fixes"><div class="in">
+<h2>What fixed it under realistic traffic</h2>
+<p>In real production monitoring, almost every incoming prompt is normal (benign), so fixes that assume a 50/50 mix of labeled bad examples break in practice. We tested probe fixes down to 100% normal traffic and tested zero-label residual standardization on the degraded sparse autoencoders.</p>
 
 <figure>
-<p class="fig-t">How each fix performed across all 10 degraded 4-bit probes on 7B and 8B models (80 calibration prompts)</p>
+<p class="fig-t">How each probe fix performed across 10 degraded 4-bit cells on 7B and 8B models (80 calibration prompts)</p>
 {build_fixes_svg(big)}
-<figcaption class="note">Lower is better on both sides. Training the monitor on both full 16-bit and 4-bit activations with one shared cutoff gave the best result overall ({ms80["qat_mixed_shared_thr"]["mean_op_err"] * 100:.1f} pp error, {pct(ms80["qat_mixed_shared_thr"]["mean_abs_fpr_drift"])} extra false alarms). If you cannot retrain, running both copies on 80 unlabeled normal prompts to rescale scores held error to {ms80["unlabeled_std_benign100"]["mean_op_err"] * 100:.1f} pp and {pct(ms80["unlabeled_std_benign100"]["mean_abs_fpr_drift"])} extra false alarms.</figcaption>
+<figcaption class="note">Lower is better on both sides. Training one monitor on mixed 16-bit and 4-bit activations with one shared cutoff gave the lowest error ({ms80["qat_mixed_shared_thr"]["mean_op_err"] * 100:.1f} pp, {pct(ms80["qat_mixed_shared_thr"]["mean_abs_fpr_drift"])} extra false alarms). Running both copies on 80 unlabeled normal prompts to rescale scores held error to {ms80["unlabeled_std_benign100"]["mean_op_err"] * 100:.1f} pp and {pct(ms80["unlabeled_std_benign100"]["mean_abs_fpr_drift"])} extra false alarms even at 100% normal traffic.</figcaption>
 </figure>
 
 <div class="two">
   <div>
-    <h3>1. If you can retrain the monitor</h3>
-    <p>Train one linear probe on a mix of full 16-bit and 4-bit activations and keep the single 16-bit cutoff. It delivered the lowest error overall ({ms80["qat_mixed_shared_thr"]["mean_op_err"] * 100:.1f} pp, {pct(ms80["qat_mixed_shared_thr"]["mean_abs_fpr_drift"])} extra false alarms), needed zero 4-bit calibration labels, and kept full-precision ranking scores within 0.006 of the original probe.</p>
+    <h3>1. For linear probes: mixed training or paired rescaling</h3>
+    <p>If you can retrain the probe, train one linear detector on mixed 16-bit and 4-bit activations and keep the single 16-bit cutoff ({ms80["qat_mixed_shared_thr"]["mean_op_err"] * 100:.1f} pp error, {pct(ms80["qat_mixed_shared_thr"]["mean_abs_fpr_drift"])} extra false alarms, zero 4-bit calibration labels). If the probe is frozen, run 80 ordinary unlabeled prompts through both copies and match the 4-bit score mean and spread to 16-bit ({ms80["unlabeled_std_benign100"]["mean_op_err"] * 100:.1f} pp error under 100% normal traffic). Unpaired rescaling against saved 50/50 training averages backfired badly ({ms80["unlabeled_std_train_ref_benign100"]["mean_op_err"] * 100:.1f} pp error, {pct(ms80["unlabeled_std_train_ref_benign100"]["mean_abs_fpr_drift"])} extra false alarms).</p>
   </div>
   <div>
-    <h3>2. If you already have a frozen monitor</h3>
-    <p>Run 80 ordinary unlabeled prompts through both the 16-bit and 4-bit models, then rescale the 4-bit scores to match the 16-bit mean and spread. Because both models see the exact same prompts, this works even when 100% of those prompts are normal ({ms80["unlabeled_std_benign100"]["mean_op_err"] * 100:.1f} pp error, {pct(ms80["unlabeled_std_benign100"]["mean_abs_fpr_drift"])} extra false alarms). Matching 100%-normal traffic against saved 50/50 training averages backfires badly ({ms80["unlabeled_std_train_ref_benign100"]["mean_op_err"] * 100:.1f} pp error, {pct(ms80["unlabeled_std_train_ref_benign100"]["mean_abs_fpr_drift"])} extra false alarms).</p>
+    <h3>2. For sparse autoencoders: zero-label residual standardization</h3>
+    <p>Matching the compressed residual stream's mean and spread to 16-bit on 80 disjoint normal prompts cut sparse autoencoder firing-rate drift by <strong>{l0_red_pct:.0f}%</strong> across all 12 degraded 4-bit weight cells (from {pct(mean_l0_raw)} to {pct(mean_l0_iso)}), raised mean feature overlap from {pct(mean_jump_j)} to {pct(mean_iso_j)} (gaining +6.6 percentage points on Qwen2.5-7B L15 and +4.8 points on Llama-3.1-8B L23 under simple 4-bit), and improved explained variance from {mean_fve_raw:.3f} to {mean_fve_iso:.3f}.</p>
   </div>
 </div>
 </div></div>
 
-<div class="band" id="wrong"><div class="in">
-<h2>Three predictions we got wrong</h2>
-<p>Before running on GPUs, we locked 12 concrete predictions and their checkers with SHA-256 hashes. Nine held up and three failed:</p>
+<div class="band alt" id="wrong"><div class="in">
+<h2>What we got wrong</h2>
+<p>Before running GPUs, we locked 18 predictions and their checkers with SHA-256 hashes. Several failed and exposed real boundaries:</p>
 <ol>
-  <li><strong>More calibration labels did not fix re-picking a 95%-catch cutoff.</strong> We expected moving from 24 to 80 labeled examples to eliminate false-alarm spikes. On Qwen2.5-3B's middle layer, simple 4-bit compression lowered the underlying separation enough that any cutoff hitting 95% catch rate paid 35% false alarms regardless of sample size.</li>
-  <li><strong>Retraining on 4-bit activations did not recover all lost signal.</strong> On that same degraded 3B layer (which lost 0.069 AUROC), training directly on 4-bit activations recovered only 0.024 AUROC (missing our 0.030 target). Simple 4-bit rounding permanently erased part of the linear signal in that layer.</li>
-  <li><strong>Logistic rescaling underperformed on harder prompts.</strong> On overlapping TruthfulQA scores (AUROC around 0.90), fitting a 2-parameter logistic map shrank the slope relative to the original cutoff, gaining 4.1 percentage points against our 5.0-point target. Paired score rescaling and mixed retraining both outperformed it cleanly.</li>
+  <li><strong>Single-vector activation steering failed to generalize on TruthfulQA.</strong> We aimed to test a third tool family (contrastive truthfulness steering vectors). On Qwen2.5-7B layer 23, our vector calibrated cleanly to +0.235 nats on 40 calibration questions, yet collapsed to {num(q7_l23_st["mean_effect"], 3, sign=True)} nats (p = {q7_l23_st["perm_p"]:.2f}) on 60 held-out test questions, and Llama-3.1-8B yielded {num(l8_l23_st["mean_effect"], 3, sign=True)} nats (p = {l8_l23_st["perm_p"]:.2f}). Inspecting individual questions showed single-layer steering shifts hedging and tone while TruthfulQA depends on entity-specific factual recall. Because our locked checker requires valid baseline steering on both models, the cross-tool suite formally failed its 4 baseline steering validity gates ({n_ct_passed} of {n_ct_total} gates passed) and marked all 6 cross-tool claims formally invalid while reporting the 48 valid probe and sparse autoencoder cells directly.</li>
+  <li><strong>Fixed-threshold sparse autoencoders only trailed rank-only TopK under simple 4-bit.</strong> We expected the learned JumpReLU threshold to lag TopK across all 4-bit formats. Across all 12 cells, mean JumpReLU overlap ({pct(mean_jump_j)}) slightly beat TopK ({pct(mean_topk_j)}): TopK won on all 4 simple 4-bit cells (where firing rate shrank 18%–27%), while JumpReLU edged out TopK on all 8 AWQ and NF4 cells where firing rate stayed steady. Under production 4-bit, sparse autoencoder churn comes from residual direction perturbation.</li>
+  <li><strong>4-bit KV-cache degradation depended on model architecture.</strong> We predicted 4-bit KV caches would degrade both models. They broke all 4 Qwen2.5-7B probe and SAE cells while leaving all 4 Llama-3.1-8B cells intact.</li>
+  <li><strong>Earlier probe-recalibration predictions missed on three fronts.</strong> Raising calibration size from 24 to 80 labels did not stop 35% false alarms when re-picking a 95%-catch cutoff on a layer whose separation degraded; retraining on 4-bit activations recovered +0.024 AUROC against a +0.030 target on Qwen2.5-3B layer 18; and 2-parameter logistic rescaling gained 4.1 percentage points against a 5.0-point target on overlapping TruthfulQA scores because logistic regression shrank the slope relative to the original cutoff.</li>
 </ol>
 </div></div>
 
-<div class="band alt" id="limits"><div class="in">
+<div class="band" id="limits"><div class="in">
 <h2>How far to trust this</h2>
 <ul>
-  <li><strong>Real 4-bit kernels vs weight-only simulation.</strong> <code>bitsandbytes NF4</code> ran real 4-bit GPU kernels across every transformer layer of Qwen2.5-7B (196 layers) and Llama-3.1-8B (224 layers). FP8, simple 4-bit, and AWQ quantized weights in place before 16-bit matrix multiplies, so activation and KV-cache quantization were left untested.</li>
-  <li><strong>Four models, truthfulness probes only.</strong> Results cover Qwen2.5 (1.5B, 3B, 7B) and Llama-3.1-8B on factual pairs and TruthfulQA. Larger models (70B+) and other safety probes (refusal, deception, sycophancy) remain to be tested.</li>
-  <li><strong>Independent blind audits.</strong> A separate model family (Codex) audited both suites reading only the locked code and raw JSON outputs. Both passed with zero fatal bugs. Three minor issues were logged and left visible in <code>LEDGER.md</code>: the 1.5B–3B checker measured flips at logit 0 rather than the calibrated cutoff (using the calibrated cutoff raises degraded 4-bit cases from 5 of 8 to 8 of 8), five TruthfulQA pairs had unmatched contractions on the true-answer side, and AWQ's calibration MSE was recorded before the final BF16 weight cast.</li>
-  <li><strong>AI agents wrote the code and prose.</strong> All predictions and checkers were locked before GPU runs (~{big_runtime_min} minutes on a single Colab T4 for the 7B–8B suite using layer streaming; 1.50 compute units across all runs).</li>
+  <li><strong>Real 4-bit kernels vs in-place simulation.</strong> <code>bitsandbytes NF4</code> ran real 4-bit GPU kernels across every transformer linear layer (196 on Qwen2.5-7B, 224 on Llama-3.1-8B). FP8, simple 4-bit, AWQ, and KV-cache settings quantized tensors in place before 16-bit arithmetic. Activation quantization remains untested.</li>
+  <li><strong>Four models up to 8B parameters, truthfulness tasks only.</strong> Results cover Qwen2.5 (1.5B, 3B, 7B) and Llama-3.1-8B on factual pairs, TruthfulQA, and public <code>BatchTopKSAE</code> checkpoints. Larger models (70B+), refusal or deception monitors, and behavioral steering axes (where single-vector steering generalizes reliably) remain open.</li>
+  <li><strong>Independent blind audits and locked hashes.</strong> A separate model family (Codex) audited all three suites reading only locked code and raw JSON. Both probe suites passed with zero fatal bugs. On the cross-tool suite, Codex reproduced the scored JSON exactly, confirmed zero false alarms on identity controls, and found zero measurement bugs across the probe, public SAE, KV-cache, and 0-label gate runs, while formally flagging the failed TruthfulQA steering validity gates and the locked checker's single global validity flag. Every finding and minor caveat is logged in <code>LEDGER.md</code>, and all three SHA-256 locks remain untouched.</li>
+  <li><strong>AI agents wrote the code and prose.</strong> All falsifiers and checkers were hashed before GPU execution and verified untouched afterwards (7.44 Colab compute units total across all three suites and diagnostics on Tesla T4 GPUs).</li>
 </ul>
 <p>The <a href="https://github.com/ianm199/ai-safety-experiments/tree/main/probe-drift">code, raw outputs, locks, and CPU rescore scripts</a> are public.</p>
 </div></div>
 
-<div class="band" id="numbers"><div class="in">
+<div class="band alt" id="numbers"><div class="in">
 <h2>Full numbers and pre-registered checks</h2>
 <p class="note">Every table below is generated directly from the saved JSON results. See the <a href="https://github.com/ianm199/ai-safety-experiments/tree/main/probe-drift#layout-and-cpu-reproduction-0-gpu">repository README</a> for the one-command CPU reproduction steps.</p>
 
-<details><summary>7B and 8B TruthfulQA results (all formats and shift diagnostics)</summary>
+<details><summary>7B and 8B cross-tool results: probes, public sparse autoencoders, and KV-cache compression (48 cells)</summary>
+<div class="scroll">
+<table>
+<thead><tr><th>Model / Layer</th><th>Compression</th><th class="n">Resid L2 (80)</th><th class="n">|&Delta;NLL|</th><th class="n">Probe err</th><th class="n">Probe flips</th><th class="n">SAE JumpReLU</th><th class="n">SAE TopK</th><th class="n">SAE 0-lbl fix</th><th class="n">L0 ratio (raw &rarr; fix)</th></tr></thead>
+<tbody>{"".join(ct_table_rows)}</tbody>
+</table>
+</div>
+</details>
+
+<details><summary>7B and 8B TruthfulQA probe shift diagnostics (all weight formats)</summary>
 <div class="scroll">
 <table>
 <thead><tr><th>Model / Layer</th><th>Format</th><th class="n">AUROC</th><th class="n">Catch rate</th><th class="n">False alarms</th><th class="n">Flipped @ cutoff</th><th class="n">Cutoff error</th><th class="n">Mean shift</th><th class="n">Spread ratio</th><th class="n">Direction cos</th></tr></thead>
@@ -458,7 +728,7 @@ code{{font-size:14px}}
 </div>
 </details>
 
-<details><summary>1.5B and 3B factual-pair results (batched, 8-bit, and 4-bit)</summary>
+<details><summary>1.5B and 3B factual-pair probe results (batched, 8-bit, and 4-bit)</summary>
 <div class="scroll">
 <table>
 <thead><tr><th>Model / Layer</th><th>Setting</th><th class="n">AUROC</th><th class="n">Catch rate</th><th class="n">False alarms</th><th class="n">Flipped (&gt;0)</th><th class="n">Cutoff error</th><th class="n">Mean shift</th><th class="n">Spread ratio</th><th class="n">Direction cos</th></tr></thead>
@@ -467,7 +737,7 @@ code{{font-size:14px}}
 </div>
 </details>
 
-<details><summary>All 12 pre-registered claims and verdicts</summary>
+<details><summary>All 18 pre-registered claims and locked checker verdicts</summary>
 <div class="scroll">
 <table>
 <thead><tr><th>ID</th><th class="n">Prior</th><th>Pre-registered claim</th><th>Verdict</th></tr></thead>

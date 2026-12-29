@@ -5,7 +5,7 @@ Small, open experiments. Each section asks one question and keeps its code, resu
 | Section | Question | So far |
 |---|---|---|
 | [**compute-verification**](compute-verification) | Can an inspector who does not trust an AI operator check what the operator's chips did? | Software can check that a logged reply is right, audit KV prefix caches, and screen for hollowed weights. It cannot yet show that nothing else ran. |
-| [**probe-drift**](probe-drift) | Does shrinking a model to 4-bit break its internal safety monitor, and what fixes it? | Compressing a model to 4-bit can cause a fixed-cutoff monitor to miss most bad answers while its ranking score looks fine. Rescaling scores on 80 unlabeled normal prompts or training the monitor on both full-size and 4-bit copies fixes the drop. |
+| [**probe-drift**](probe-drift) | When does compressing a model or its KV cache break internal safety tools, and how do you catch it? | 8-bit weights and centered 8-bit KV caches keep linear probes and public sparse autoencoders intact. 4-bit weights break both across 1.5B–8B models, 4-bit KV caches break Qwen2.5-7B while sparing Llama-3.1-8B, and an 80-prompt unlabeled residual check flags failures before launch (`0.919` AUROC). |
 
 The [website](https://ianm199.github.io/ai-safety-experiments/) links to the write-ups and a proof you can check in your browser.
 

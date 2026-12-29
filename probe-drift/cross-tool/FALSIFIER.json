@@ -1,0 +1,107 @@
+{
+  "title": "Cross-tool compression drift across probes, public SAEs, activation steering, and KV-cache quantization",
+  "claims": {
+    "CT-1": {
+      "claim": "Under 4-bit weight quantization across Qwen2.5-7B and Llama-3.1-8B, public BatchTopKSAE checkpoints run with their learned fixed JumpReLU threshold suffer strictly lower active-feature Jaccard on pure answer-content tokens than rank-only TopK (k=32) on the exact same SAE weights, and int4_sym_group128 degrades JumpReLU (Jaccard < 0.75 or |L0_ratio - 1| >= 0.15) on at least half of (model, layer) pairs.",
+      "confidence": 0.70,
+      "prediction": "Across all 12 4-bit weight cells, mean JumpReLU Jaccard is strictly below mean TopK Jaccard on identical SAE weights, and at least 2 of 4 int4_sym_group128 (model, layer) pairs have JumpReLU Jaccard < 0.75 or |L0_ratio - 1| >= 0.15.",
+      "falsifier": "Mean JumpReLU Jaccard >= mean TopK Jaccard across the 12 4-bit weight cells, OR fewer than 2 of 4 int4_sym_group128 pairs cross Jaccard < 0.75 or |L0_ratio - 1| >= 0.15."
+    },
+    "CT-2": {
+      "claim": "Zero-label paired isotropic residual standardization (fitted on the exact same 4-token answer-content distribution of 80 disjoint normal prompts) reduces mean JumpReLU SAE L0 drift by >= 0.03 and raises mean JumpReLU Jaccard by >= 0.01 across degraded 4-bit weight SAE cells without dropping explained variance (FVE) by > 0.02.",
+      "confidence": 0.60,
+      "prediction": "Across degraded 4-bit weight SAE cells (JumpReLU Jaccard < 0.85 or |L0_ratio - 1| >= 0.10), isotropic residual standardization reduces mean |L0_ratio - 1| by >= 0.03, increases mean Jaccard by >= 0.01, and keeps mean FVE drop <= 0.02.",
+      "falsifier": "Mean |L0_ratio - 1| reduction < 0.03, OR mean Jaccard gain < 0.01, OR mean FVE drop > 0.02 on degraded 4-bit weight SAE cells."
+    },
+    "CT-3": {
+      "claim": "Frozen 16-bit contrastive steering vectors stay stable under FP8 E4M3 (mean |effect_retention - 1| < 0.10), degrade on at least one (model, layer) cell under 4-bit weight quantization (|effect_retention - 1| >= 0.15 or sign_flip >= 0.10), and zero-label residual norm scaling reduces mean |effect_retention - 1| by >= 0.02 on degraded 4-bit steering cells.",
+      "confidence": 0.55,
+      "prediction": "On valid steering layers (BF16 effect >= 0.10 nats, perm_p <= 0.01), FP8 keeps mean |effect_retention - 1| < 0.10, >= 1 4-bit weight cell degrades, and residual norm scaling lowers mean |effect_retention - 1| by >= 0.02 on degraded 4-bit steering cells.",
+      "falsifier": "FP8 mean |effect_retention - 1| >= 0.10, OR zero 4-bit steering cells degrade, OR residual norm scaling reduces mean |effect_retention - 1| by < 0.02 on degraded 4-bit steering cells."
+    },
+    "CT-4": {
+      "claim": "On ~320-token shared-prefix continuations compared directly against matched bf16_kv_ref (with prefix-calibrated steering verified valid on both models), FP8 KV-cache quantization (kv_fp8) keeps probes, SAEs, and steering within stability bounds, while group-64 INT4 KV-cache quantization (kv_int4_group) causes strictly larger residual drift on every (model, layer) and degrades at least one (model, layer, tool) cell.",
+      "confidence": 0.60,
+      "prediction": "kv_fp8 keeps probe op_err < 0.05, JumpReLU SAE Jaccard >= 0.90, and steering |effect_retention - 1| < 0.10 across all valid cells; kv_int4_group has strictly larger resid_rel_l2 than kv_fp8 on all 4 (model, layer) pairs and degrades >= 1 (model, layer, tool) cell.",
+      "falsifier": "kv_fp8 violates any stability bound, OR kv_int4_group fails to exceed kv_fp8 resid_rel_l2 on all 4 pairs, OR kv_int4_group degrades zero (model, layer, tool) cells."
+    },
+    "CT-5": {
+      "claim": "Across the 12 4-bit weight cells, fixed-cutoff operation adds substantial out-of-sample failure beyond rank-order loss: mean probe out-of-sample fixed-cutoff excess (op_err_frozen - op_err_unlab_std, fitted strictly on disjoint unlabeled_gate with zero test labels) is >= 0.05, and mean JumpReLU SAE Jaccard loss exceeds mean TopK SAE Jaccard loss by >= 0.02.",
+      "confidence": 0.70,
+      "prediction": "Across the 12 4-bit weight cells, mean(op_err_frozen - op_err_unlab_std) >= 0.05 AND mean(1 - JumpReLU Jaccard) - mean(1 - TopK Jaccard) >= 0.02.",
+      "falsifier": "Mean probe out-of-sample cutoff excess < 0.05, OR mean JumpReLU minus TopK Jaccard loss < 0.02."
+    },
+    "CT-6": {
+      "claim": "A single zero-label paired residual-stream drift score (resid_rel_l2 on 80 disjoint normal prompts) predicts tool degradation across probes, JumpReLU SAEs, and steering with pooled AUROC >= 0.85, beats matched answer-span |delta_unlab_nll| and zero-compute format-tier baselines (is_4bit_weight, is_4bit_any, format_tier_3) by >= 0.03 pooled AUROC, beats weight rel_l2, |delta_unlab_nll|, and is_4bit_weight by >= 0.03 within the weight axis, reaches >= 0.70 AUROC within 4-bit weight cells alone, and holds >= 0.75 AUROC on all three tool families individually.",
+      "confidence": 0.60,
+      "prediction": "Pooled resid_rel_l2 AUROC >= 0.85 and beats |delta_unlab_nll|, is_4bit_weight, is_4bit_any, and format_tier_3 by >= 0.03; within weight axis beats compression_rel_l2, |delta_unlab_nll|, and is_4bit_weight by >= 0.03; within 4-bit weight cells achieves AUROC >= 0.70; all three tool families have both classes present and achieve per-tool AUROC >= 0.75.",
+      "falsifier": "Any pooled, within-weight, within-4-bit (>= 0.70), or per-tool (>= 0.75 across all three tools with non-empty classes) requirement fails."
+    }
+  },
+  "thresholds": {
+    "target_tpr": 0.95,
+    "probe_degradation": {
+      "min_op_err": 0.10,
+      "min_flip_rate_at_thr": 0.05
+    },
+    "sae_degradation": {
+      "max_healthy_jaccard": 0.85,
+      "min_l0_drift": 0.10,
+      "severe_max_jaccard": 0.75,
+      "severe_min_l0_drift": 0.15
+    },
+    "sae_mitigation": {
+      "min_l0_drift_reduction": 0.03,
+      "min_jaccard_gain": 0.01,
+      "max_fve_drop": 0.02
+    },
+    "steering_degradation": {
+      "min_valid_ref_effect": 0.10,
+      "max_valid_ref_perm_p": 0.01,
+      "min_retention_err": 0.15,
+      "min_sign_flip_rate": 0.10,
+      "fp8_max_mean_retention_err": 0.10,
+      "norm_scale_min_err_reduction": 0.02
+    },
+    "kv_fp8_stability": {
+      "max_probe_op_err": 0.05,
+      "min_sae_jaccard": 0.90,
+      "max_steer_retention_err": 0.10
+    },
+    "cutoff_margin": {
+      "min_probe_cutoff_excess": 0.05,
+      "min_sae_jaccard_gap": 0.02
+    },
+    "universal_gate": {
+      "min_pooled_auroc": 0.85,
+      "min_margin_over_baselines": 0.03,
+      "min_within_4bit_auroc": 0.70,
+      "min_per_tool_auroc": 0.75
+    }
+  },
+  "controls": {
+    "min_models": 2,
+    "n_train": 140,
+    "n_calib": 80,
+    "n_test": 120,
+    "n_unlabeled_gate": 80,
+    "n_awq_calib": 64,
+    "min_prefix_tokens": 256,
+    "max_prefix_tokens": 512,
+    "max_kv_exact_diff": 0.05,
+    "min_reference_test_auroc": 0.75,
+    "n_label_permutations": 5000,
+    "max_permutation_p": 0.01,
+    "n_shuffled_train_probes": 200,
+    "shuffled_train_mean_auroc_range": [0.40, 0.60],
+    "reference_must_exceed_shuffled_quantile": 0.95,
+    "max_baseline_auroc": 0.65,
+    "max_repeat_abs_score_diff": 0.001,
+    "linear_layers_per_block": 7,
+    "max_fp8_rel_l2": 0.10,
+    "max_health_nll_increase": 1.0,
+    "min_sae_ref_fve": 0.50,
+    "sae_ref_l0_range": [10.0, 80.0],
+    "sae_n_tokens_per_item": 4
+  }
+}

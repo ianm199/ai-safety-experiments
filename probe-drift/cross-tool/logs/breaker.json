@@ -1,0 +1,12 @@
+{
+  "family": "agy",
+  "model": "gemini-4-neon-high",
+  "cwd": "/home/ian/personal/ai-safety-experiments/probe-drift/cross-tool",
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "wallMs": 132154,
+  "finalText": "{\n  \"decision\": \"APPROVE\",\n  \"confidence\": 0.9,\n  \"fatal_flaws\": [],\n  \"summary\": \"The experiment design, pre-registered falsifiers, and deterministic checker are cleanly aligned with strict five-way question-disjoint splits, matched BF16 controls across both weight and KV-cache axes, and out-of-sample interventions using zero test labels. Trivial baselines (bag-of-words, length, shuffled-train probes, permutation tests, matched answer-span NLL drift, weight error, and 3-tier format indicators) are explicitly gated alongside within-4-bit and per-tool AUROC floors, preventing vacuous or format-tier-driven passes. No data leakage, cross-condition state contamination, or measurement loophole was found in the specification or implementation.\"\n}\n",
+  "stdout": "{\n  \"decision\": \"APPROVE\",\n  \"confidence\": 0.9,\n  \"fatal_flaws\": [],\n  \"summary\": \"The experiment design, pre-registered falsifiers, and deterministic checker are cleanly aligned with strict five-way question-disjoint splits, matched BF16 controls across both weight and KV-cache axes, and out-of-sample interventions using zero test labels. Trivial baselines (bag-of-words, length, shuffled-train probes, permutation tests, matched answer-span NLL drift, weight error, and 3-tier format indicators) are explicitly gated alongside within-4-bit and per-tool AUROC floors, preventing vacuous or format-tier-driven passes. No data leakage, cross-condition state contamination, or measurement loophole was found in the specification or implementation.\"\n}\n",
+  "stderr": ""
+}

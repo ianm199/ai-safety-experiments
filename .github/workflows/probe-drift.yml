@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib
-          for lock_path in ["probe-drift/LOCK.json", "probe-drift/wave2/LOCK.json"]:
+          for lock_path in ["probe-drift/LOCK.json", "probe-drift/wave2/LOCK.json", "probe-drift/cross-tool/LOCK.json"]:
               p = pathlib.Path(lock_path)
               lock = json.loads(p.read_text())
               for rel, expected in lock["files"].items():
@@ -38,11 +38,27 @@ jobs:
                   assert actual == expected, f"{lock_path} mismatch on {rel}: {actual} != {expected}"
               print(f"LOCK OK: {lock_path}")
           PY
-      - name: Rescore Wave 1 and Wave 2 raw runs on CPU
+      - name: Rescore all probe-drift raw runs on CPU
         working-directory: probe-drift
         run: |
           python3 checker.py results/raw_run.json /tmp/probe_drift_w1_result.json
           python3 wave2/checker.py wave2/results/raw_run.json /tmp/probe_drift_w2_result.json
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          proc = subprocess.run(
+              ["python3", "cross-tool/checker.py", "cross-tool/results/raw_run.json", "/tmp/probe_drift_ct_result.json"],
+              capture_output=True,
+              text=True,
+          )
+          assert proc.returncode == 1, f"expected exit 1 from steering validity gate, got {proc.returncode}: {proc.stderr}"
+          reproduced = json.loads(pathlib.Path("/tmp/probe_drift_ct_result.json").read_text())
+          committed = json.loads(pathlib.Path("cross-tool/results/result.json").read_text())
+          assert reproduced == committed, "reproduced cross-tool result.json differs from committed file"
+          assert reproduced["valid"] is False
+          assert len(reproduced["failed_gates"]) == 4
+          assert all("at_least_one_valid_steering_layer" in g for g in reproduced["failed_gates"])
+          print("CROSS-TOOL RESCORE OK (48/52 gates passed, exact deterministic match)")
+          PY
           python3 -I writeup/build.py
       - name: Build site
         run: node tools/build_site.mjs
