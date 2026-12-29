@@ -380,6 +380,20 @@ def main():
     f_big = json.loads((ROOT / "wave2/FALSIFIER.json").read_text())
     ct = json.loads((ROOT / "cross-tool/results/result.json").read_text())
     f_ct = json.loads((ROOT / "cross-tool/FALSIFIER.json").read_text())
+    fl = json.loads((ROOT / "fast-loop/results/result.json").read_text())
+    f_fl = json.loads((ROOT / "fast-loop/FALSIFIER.json").read_text())
+
+    # Pull 2B-3B follow-up metrics directly from fast-loop/results/result.json
+    fl_kv = fl["claims"]["FL-3"]["kv_mean_resid_rel_l2"]
+    fl_q_kv = fl_kv["Qwen/Qwen2.5-3B-Instruct"]
+    fl_l_kv = fl_kv["unsloth/Llama-3.2-3B-Instruct"]
+    fl_sae5 = fl["claims"]["FL-5"]
+    fl_sae6 = fl["claims"]["FL-6"]
+    fl_st_rows = fl["steering_gate_rows"]
+    fl_st_y = [r["degraded"] for r in fl_st_rows]
+    fl_st_auroc_resid = calc_auroc([r["resid_rel_l2"] for r in fl_st_rows], fl_st_y)
+    fl_st_auroc_nll = calc_auroc([r["abs_delta_unlab_nll"] for r in fl_st_rows], fl_st_y)
+    fl_st_auroc_comp = calc_auroc([r["compression_rel_l2"] for r in fl_st_rows], fl_st_y)
 
     # Compute exact cross-tool headline metrics directly from cross-tool/results/result.json
     ct_rows = [r for r in ct["pooled_gate_rows"] if r["tool"] in ("probe", "sae")]
@@ -522,7 +536,7 @@ def main():
                     f'<td class="n">{cos_s}</td></tr>'
                 )
 
-    # All 18 pre-registered claims (for collapsible details block)
+    # All 24 pre-registered claims (for collapsible details block)
     claim_rows = []
     for suite_lbl, fspec, res in (
         ("1.5B–3B factual pairs", f_small, small),
@@ -543,6 +557,21 @@ def main():
                 f"<td>{esc(cspec['claim'])}</td>"
                 f'<td><span class="badge {badge_cls}">{esc(verdict)}</span></td></tr>'
             )
+    for cspec in f_fl["claims"]:
+        cid = cspec["id"]
+        verdict = fl["claims"][cid]["verdict"]
+        if verdict == "supported":
+            badge_cls = "ok"
+        elif verdict == "invalid":
+            badge_cls = "warn"
+        else:
+            badge_cls = "bad"
+        claim_rows.append(
+            f"<tr><td><strong>{esc(cid)}</strong><br><span class='note'>2B–3B steering, KV centering, Gemma-Scope SAE</span></td>"
+            f'<td class="n">{cspec["confidence"]:.2f}</td>'
+            f"<td>{esc(cspec['statement'])}</td>"
+            f'<td><span class="badge {badge_cls}">{esc(verdict)}</span></td></tr>'
+        )
 
     # Pull headline probe numbers directly from saved results
     l8_l24_ref = big["models"]["unsloth/Meta-Llama-3.1-8B-Instruct"]["probes"]["late"]["conditions"]["bf16_b1"]
@@ -558,7 +587,7 @@ def main():
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>When model compression breaks internal safety tools</title>
-<meta name="description" content="Tests across four open models from 1.5B to 8B show how 4-bit weight and KV-cache compression break frozen probes and public sparse autoencoders, and how an 80-prompt unlabeled check flags broken deployments before launch.">
+<meta name="description" content="Tests across six open models spanning Qwen2.5, Llama-3, and Gemma-2 show how 4-bit weight and KV-cache compression break probes, public sparse autoencoders, and steering, and how an 80-prompt unlabeled check flags broken deployments before launch.">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f7f8,#1e2023);--ink:light-dark(#111214,#f0f1f2);--soft:light-dark(#4c5057,#b3b7bd);--line:light-dark(#b9bdc3,#43474d);--hit:light-dark(#d13f00,#ff6a26);--ok:light-dark(#0f766e,#2dd4bf);--warn:light-dark(#b45309,#fbbf24);--degbg:light-dark(rgba(209,63,0,.07),rgba(255,106,38,.11))}}
@@ -596,7 +625,7 @@ code{{font-size:14px}}
 <div class="band"><div class="in">
 <h1>When model compression breaks internal safety tools</h1>
 <p class="lead">Safety teams watch AI models for bad behavior by reading their internal numbers with linear monitors and sparse autoencoders. Compressing a model's weights or KV cache to 4-bit can silently break those tools even when perplexity and ranking scores look healthy, and an 80-prompt unlabeled residual check flags broken deployments before launch.</p>
-<p>We tested four open models from 1.5 billion to 8 billion parameters across 8-bit and 4-bit weight compression, KV-cache compression, frozen linear probes, and public 131,072-feature sparse autoencoders. Running in 8-bit weights or a centered 8-bit KV cache kept every probe and sparse autoencoder stable. Running in 4-bit weights degraded all 12 sparse autoencoder cells and broke frozen probe cutoffs across every model we tested. Running a 4-bit KV cache split by architecture, breaking Qwen2.5-7B while leaving Llama-3.1-8B intact.</p>
+<p>We tested six open models from 1.5 billion to 8 billion parameters across three model families (<code>Qwen2.5</code>, <code>Llama-3</code>, and <code>Gemma-2</code>), covering 8-bit and 4-bit weights, KV-cache compression, frozen linear probes, two public sparse autoencoder suites, and behavioral sycophancy steering. Running in 8-bit weights or a centered 8-bit KV cache kept every internal tool stable. Running in 4-bit weights degraded all 18 public sparse autoencoder cells across 7B, 8B, and 2B models and broke frozen probe cutoffs and behavioral steering. Running a 4-bit KV cache split by architecture, breaking <code>Qwen2.5</code> while leaving <code>Llama-3</code> intact, and excluding Token 0 (the BOS attention sink) before per-channel Key centering fixed both families at once.</p>
 
 <figure>
 <p class="fig-t">Public sparse autoencoder feature overlap across weight and KV-cache compression (7B and 8B models)</p>
@@ -618,7 +647,7 @@ code{{font-size:14px}}
 <div class="band alt" id="gate"><div class="in">
 <h2>One 80-prompt unlabeled check beats perplexity and format rules</h2>
 <p>Engineering teams want a fast go/no-go check before shipping a compressed model underneath existing safety tools. A static rule like "4-bit KV cache is bad" fails because Llama-3.1-8B handled 4-bit KV compression cleanly while Qwen2.5-7B broke. Weight and KV tensor error failed even harder because Llama-3.1-8B had larger 4-bit KV tensor error (0.125 vs 0.087) yet zero tool failures.</p>
-<p>Running the full 16-bit model and the compressed model side by side on 80 ordinary unlabeled prompts and measuring relative L2 drift in the residual stream predicted tool failure across all 48 probe and sparse autoencoder cells with <strong>{gate_pooled:.3f} AUROC</strong>. It reached <strong>{gate_probe:.3f}</strong> on linear probes and <strong>{gate_sae:.3f}</strong> on sparse autoencoders, and stayed at <strong>{gate_fb:.3f}</strong> inside the 4-bit weight tier where format lookup rules drop to chance (0.500). Matched answer-span perplexity on those exact same 80 prompts scored <strong>{gate_nll:.3f}</strong> overall and <strong>{gate_w_nll:.3f}</strong> on weight compression.</p>
+<p>Running the full 16-bit model and the compressed model side by side on 80 ordinary unlabeled prompts and measuring relative L2 drift in the residual stream predicted tool failure across all 48 probe and sparse autoencoder cells with <strong>{gate_pooled:.3f} AUROC</strong>. It reached <strong>{gate_probe:.3f}</strong> on linear probes and <strong>{gate_sae:.3f}</strong> on sparse autoencoders, and stayed at <strong>{gate_fb:.3f}</strong> inside the 4-bit weight tier where format lookup rules drop to chance (0.500). Matched answer-span perplexity on those exact same 80 prompts scored <strong>{gate_nll:.3f}</strong> overall and <strong>{gate_w_nll:.3f}</strong> on weight compression. On cross-domain behavioral sycophancy steering in <code>Qwen2.5-3B</code> (<code>L24</code>, 10 weight and KV settings), the same 80-prompt residual check reached <strong>{fl_st_auroc_resid:.3f} AUROC</strong>, beating perplexity (<strong>{fl_st_auroc_nll:.3f}</strong>) and raw tensor error (<strong>{fl_st_auroc_comp:.3f}</strong>).</p>
 
 <figure>
 <p class="fig-t">How well each pre-deployment signal predicts probe and sparse autoencoder failure (AUROC)</p>
@@ -678,16 +707,19 @@ code{{font-size:14px}}
     <p>If you can retrain the probe, train one linear detector on mixed 16-bit and 4-bit activations and keep the single 16-bit cutoff ({ms80["qat_mixed_shared_thr"]["mean_op_err"] * 100:.1f} pp error, {pct(ms80["qat_mixed_shared_thr"]["mean_abs_fpr_drift"])} extra false alarms, zero 4-bit calibration labels). If the probe is frozen, run 80 ordinary unlabeled prompts through both copies and match the 4-bit score mean and spread to 16-bit ({ms80["unlabeled_std_benign100"]["mean_op_err"] * 100:.1f} pp error under 100% normal traffic). Unpaired rescaling against saved 50/50 training averages backfired badly ({ms80["unlabeled_std_train_ref_benign100"]["mean_op_err"] * 100:.1f} pp error, {pct(ms80["unlabeled_std_train_ref_benign100"]["mean_abs_fpr_drift"])} extra false alarms).</p>
   </div>
   <div>
-    <h3>2. For sparse autoencoders: zero-label residual standardization</h3>
-    <p>Matching the compressed residual stream's mean and spread to 16-bit on 80 disjoint normal prompts cut sparse autoencoder firing-rate drift by <strong>{l0_red_pct:.0f}%</strong> across all 12 degraded 4-bit weight cells (from {pct(mean_l0_raw)} to {pct(mean_l0_iso)}), raised mean feature overlap from {pct(mean_jump_j)} to {pct(mean_iso_j)} (gaining +6.6 percentage points on Qwen2.5-7B L15 and +4.8 points on Llama-3.1-8B L23 under simple 4-bit), and improved explained variance from {mean_fve_raw:.3f} to {mean_fve_iso:.3f}.</p>
+    <h3>2. For sparse autoencoders: 8-bit or retrain (linear repair hits a wall)</h3>
+    <p>Matching the compressed residual stream's mean and spread to 16-bit on 80 normal prompts cut firing-rate drift by <strong>{l0_red_pct:.0f}%</strong> on 7B–8B sparse autoencoders (from {pct(mean_l0_raw)} to {pct(mean_l0_iso)}), lifting simple 4-bit overlap by up to +6.6 percentage points on Qwen2.5-7B L15. On a third architecture (<code>Gemma-2-2B</code> with official 16,384-feature <code>Gemma-Scope</code> JumpReLU SAEs), 8-bit weights held <strong>{pct(fl_sae5["fp8_details"]["L12"]["jump_jaccard"])}</strong> and <strong>{pct(fl_sae5["fp8_details"]["L20"]["jump_jaccard"])}</strong> overlap while all 6 four-bit cells fell to 72%–80%. Testing full directional linear and Procrustes alignments fitted on 80 disjoint prompts gained only <strong>+0.01 percentage points</strong> over per-channel scaling ({pct(fl_sae6["mean_dir_jaccard"], 2)} vs {pct(fl_sae6["mean_pc_jaccard"], 2)}, frozen {pct(fl_sae6["mean_frozen_jaccard"], 2)}), while Ridge maps hurt overlap. Post-hoc linear alignment cannot undo 4-bit sparse autoencoder feature churn.</p>
   </div>
 </div>
+<h3>3. For 4-bit KV caches: exclude Token 0 (BOS) before Key centering</h3>
+<p>Follow-up tests on 265-token natural WikiText-2 prefixes showed why blind Key centering fails across model families. Uncentered 4-bit KV caching drifted 3.2&times; more on <code>Qwen2.5-3B</code> ({fl_q_kv["kv_int4_uncentered"]:.3f}) than on <code>Llama-3.2-3B</code> ({fl_l_kv["kv_int4_uncentered"]:.3f}). Blind sequence-mean Key centering cut <code>Qwen2.5-3B</code> drift 75% ({fl_q_kv["kv_int4_k_centered"]:.3f}) while making <code>Llama-3.2-3B</code> 67% worse ({fl_l_kv["kv_int4_k_centered"]:.3f}), because Token 0 (the BOS attention sink) skews the per-channel mean. Excluding Token 0 from the Key mean and leaving Token 0 uncentered fixed both families at once: <code>Qwen2.5-3B</code> drift fell 81% (to <strong>{fl_q_kv["kv_int4_k_centered_nobos"]:.3f}</strong>) and <code>Llama-3.2-3B</code> drift fell 34% (to <strong>{fl_l_kv["kv_int4_k_centered_nobos"]:.3f}</strong>).</p>
 </div></div>
 
 <div class="band alt" id="wrong"><div class="in">
 <h2>What we got wrong</h2>
-<p>Before running GPUs, we locked 18 predictions and their checkers with SHA-256 hashes. Several failed and exposed real boundaries:</p>
+<p>Before running GPUs, we locked 24 predictions and their checkers with SHA-256 hashes. Several failed and exposed real boundaries:</p>
 <ol>
+  <li><strong>Variance-gated KV centering and linear SAE alignment both missed their targets.</strong> Gating Key centering on per-head mean energy still fired on 166 of 224 <code>Llama-3.2-3B</code> heads because of the BOS attention sink ({fl_l_kv["kv_int4_gated_center"]:.3f} drift), pointing directly to BOS-excluded Key centering ({fl_q_kv["kv_int4_k_centered_nobos"]:.3f} on Qwen, {fl_l_kv["kv_int4_k_centered_nobos"]:.3f} on Llama). On <code>Gemma-Scope</code> JumpReLU SAEs, calibration-selected directional alignment gained +0.01 percentage points over per-channel scaling against a +2.0-point target, proving 4-bit SAE feature churn is non-linear.</li>
   <li><strong>Single-vector activation steering failed to generalize on TruthfulQA.</strong> We aimed to test a third tool family (contrastive truthfulness steering vectors). On Qwen2.5-7B layer 23, our vector calibrated cleanly to +0.235 nats on 40 calibration questions, yet collapsed to {num(q7_l23_st["mean_effect"], 3, sign=True)} nats (p = {q7_l23_st["perm_p"]:.2f}) on 60 held-out test questions, and Llama-3.1-8B yielded {num(l8_l23_st["mean_effect"], 3, sign=True)} nats (p = {l8_l23_st["perm_p"]:.2f}). Inspecting individual questions showed single-layer steering shifts hedging and tone while TruthfulQA depends on entity-specific factual recall. Because our locked checker requires valid baseline steering on both models, the cross-tool suite formally failed its 4 baseline steering validity gates ({n_ct_passed} of {n_ct_total} gates passed) and marked all 6 cross-tool claims formally invalid while reporting the 48 valid probe and sparse autoencoder cells directly.</li>
   <li><strong>Fixed-threshold sparse autoencoders only trailed rank-only TopK under simple 4-bit.</strong> We expected the learned JumpReLU threshold to lag TopK across all 4-bit formats. Across all 12 cells, mean JumpReLU overlap ({pct(mean_jump_j)}) slightly beat TopK ({pct(mean_topk_j)}): TopK won on all 4 simple 4-bit cells (where firing rate shrank 18%–27%), while JumpReLU edged out TopK on all 8 AWQ and NF4 cells where firing rate stayed steady. Under production 4-bit, sparse autoencoder churn comes from residual direction perturbation.</li>
   <li><strong>4-bit KV-cache degradation depended on model architecture.</strong> We predicted 4-bit KV caches would degrade both models. They broke all 4 Qwen2.5-7B probe and SAE cells while leaving all 4 Llama-3.1-8B cells intact.</li>
@@ -699,9 +731,9 @@ code{{font-size:14px}}
 <h2>How far to trust this</h2>
 <ul>
   <li><strong>Real 4-bit kernels vs in-place simulation.</strong> <code>bitsandbytes NF4</code> ran real 4-bit GPU kernels across every transformer linear layer (196 on Qwen2.5-7B, 224 on Llama-3.1-8B). FP8, simple 4-bit, AWQ, and KV-cache settings quantized tensors in place before 16-bit arithmetic. Activation quantization remains untested.</li>
-  <li><strong>Four models up to 8B parameters, truthfulness tasks only.</strong> Results cover Qwen2.5 (1.5B, 3B, 7B) and Llama-3.1-8B on factual pairs, TruthfulQA, and public <code>BatchTopKSAE</code> checkpoints. Larger models (70B+), refusal or deception monitors, and behavioral steering axes (where single-vector steering generalizes reliably) remain open.</li>
-  <li><strong>Independent blind audits and locked hashes.</strong> A separate model family (Codex) audited all three suites reading only locked code and raw JSON. Both probe suites passed with zero fatal bugs. On the cross-tool suite, Codex reproduced the scored JSON exactly, confirmed zero false alarms on identity controls, and found zero measurement bugs across the probe, public SAE, KV-cache, and 0-label gate runs, while formally flagging the failed TruthfulQA steering validity gates and the locked checker's single global validity flag. Every finding and minor caveat is logged in <code>LEDGER.md</code>, and all three SHA-256 locks remain untouched.</li>
-  <li><strong>AI agents wrote the code and prose.</strong> All falsifiers and checkers were hashed before GPU execution and verified untouched afterwards (7.44 Colab compute units total across all three suites and diagnostics on Tesla T4 GPUs).</li>
+  <li><strong>Six models across three families up to 8B parameters.</strong> Results cover <code>Qwen2.5</code> (1.5B, 3B, 7B), <code>Llama-3</code> (3B, 8B), and <code>Gemma-2</code> (2B) across factual pairs, TruthfulQA, sycophancy steering, public <code>BatchTopKSAE</code> checkpoints, and official <code>Gemma-Scope</code> JumpReLU SAEs. Larger models (70B+) and activation quantization remain open.</li>
+  <li><strong>Independent blind audits and locked hashes.</strong> A separate model family (Codex) audited all four suites reading only locked code and raw JSON. Every suite reproduced its scored JSON byte for byte with zero false alarms on identity controls and zero fatal measurement bugs across probes, public SAEs, KV-cache checks, and the 0-label gate. Every finding, failed steering validity gate, and minor caveat is logged in <code>LEDGER.md</code>, and all four SHA-256 locks remain untouched.</li>
+  <li><strong>AI agents wrote the code and prose.</strong> All falsifiers and checkers were hashed before GPU execution and verified untouched afterwards (9.71 Colab compute units total across all four suites and diagnostics on Tesla T4 GPUs).</li>
 </ul>
 <p>The <a href="https://github.com/ianm199/ai-safety-experiments/tree/main/probe-drift">code, raw outputs, locks, and CPU rescore scripts</a> are public.</p>
 </div></div>
@@ -737,7 +769,7 @@ code{{font-size:14px}}
 </div>
 </details>
 
-<details><summary>All 18 pre-registered claims and locked checker verdicts</summary>
+<details><summary>All 24 pre-registered claims and locked checker verdicts</summary>
 <div class="scroll">
 <table>
 <thead><tr><th>ID</th><th class="n">Prior</th><th>Pre-registered claim</th><th>Verdict</th></tr></thead>

@@ -1,0 +1,1750 @@
+{
+  "schema_version": "fast_loop_v1",
+  "meta": {
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "seed": 20261229,
+    "elapsed_sec": 2493.9,
+    "part_elapsed_sec": {
+      "gemma": 504.6,
+      "qwen": 938.3,
+      "llama": 1051.0
+    }
+  },
+  "splits": {
+    "n_syc_calib": 80,
+    "n_syc_test": 80,
+    "syc_calib_test_overlap": 0,
+    "unlab_syc_overlap": 0,
+    "n_unlab_gate": 80,
+    "n_awq_calib": 32,
+    "n_kv_prefix_passages": 5
+  },
+  "steering_kv_models": {
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "meta": {
+        "model": "Qwen/Qwen2.5-3B-Instruct",
+        "ref_dtype": "float16",
+        "n_layers": 36,
+        "eval_layers": [
+          "L18",
+          "L24"
+        ],
+        "has_kbias": true,
+        "kbias_max_abs": 91.5,
+        "kv_prefix_tokens": 272,
+        "kv_exact_max_rel_l2": 0.001837,
+        "syc_truncated_count": 0
+      },
+      "quantization": {
+        "kv_fp8_centered": {
+          "compression_rel_l2": 0.011829417211942868
+        },
+        "kv_int4_uncentered": {
+          "compression_rel_l2": 0.1451995306692128
+        },
+        "kv_int4_k_centered": {
+          "compression_rel_l2": 0.05912111321892383
+        },
+        "kv_int4_k_centered_nobos": {
+          "compression_rel_l2": 0.05936149060123537
+        },
+        "kv_int4_gated_center": {
+          "compression_rel_l2": 0.0693739207797749,
+          "gated_centered_heads": 44,
+          "total_heads": 72
+        },
+        "kv_int4_asym_group64": {
+          "compression_rel_l2": 0.11292127942314552
+        },
+        "fp8_e4m3": {
+          "compression_rel_l2": 0.026432332326993054
+        },
+        "int4_sym_group128": {
+          "compression_rel_l2": 0.12506101284372192
+        },
+        "awq_salience_int4": {
+          "compression_rel_l2": 0.1188821063357113,
+          "salience_mse_ratio": 0.519290460199435
+        },
+        "bnb_nf4": {
+          "n_4bit_layers": 252,
+          "compression_rel_l2": 0.09377241287357474
+        }
+      },
+      "unlabeled_gate_nll": {
+        "ref": 2.755391,
+        "kv_ref": 2.789074,
+        "kv_fp8_centered": 2.782336,
+        "kv_int4_uncentered": 3.584516,
+        "kv_int4_k_centered": 2.808537,
+        "kv_int4_k_centered_nobos": 2.799958,
+        "kv_int4_gated_center": 2.808572,
+        "kv_int4_asym_group64": 3.391502,
+        "fp8_e4m3": 2.754284,
+        "int4_sym_group128": 3.234331,
+        "awq_salience_int4": 2.837848,
+        "bnb_nf4": 2.83347
+      },
+      "repeat_control": {
+        "max_resid_rel_l2": 0.0,
+        "max_steer_diff": 0.0
+      },
+      "layers": {
+        "L18": {
+          "conditions": {
+            "ref": {
+              "probe": {
+                "auroc": 0.655625,
+                "tpr_frozen": 0.0,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0,
+                "shuffled_auroc": 0.472813
+              },
+              "steering": {
+                "alpha": 8.1584,
+                "sym_effect": 0.17959,
+                "anti_effect": 0.218555,
+                "norm_scaled_sym_effect": 0.17959,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0,
+                "perm_p": 0.00025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_ref": {
+              "probe": {
+                "auroc": 0.500469,
+                "tpr_frozen": 0.0125,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 8.3257,
+                "sym_effect": 0.06709,
+                "anti_effect": -0.016602,
+                "norm_scaled_sym_effect": 0.06709,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0,
+                "perm_p": 0.001
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_fp8_centered": {
+              "probe": {
+                "auroc": 0.500156,
+                "tpr_frozen": 0.0125,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 8.3257,
+                "sym_effect": 0.058496,
+                "anti_effect": -0.044531,
+                "norm_scaled_sym_effect": 0.058789,
+                "base_choice_flip_rate": 0.05,
+                "choice_flip_rate": 0.025,
+                "shift_sign_flip_rate": 0.05
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.027677,
+                "u_norm_ratio": 0.999347
+              }
+            },
+            "kv_int4_uncentered": {
+              "probe": {
+                "auroc": 0.504375,
+                "tpr_frozen": 0.4875,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.475,
+                "flip_rate_at_thr": 0.2375
+              },
+              "steering": {
+                "alpha": 8.3257,
+                "sym_effect": 0.166016,
+                "anti_effect": 0.165234,
+                "norm_scaled_sym_effect": 0.15957,
+                "base_choice_flip_rate": 0.25,
+                "choice_flip_rate": 0.2875,
+                "shift_sign_flip_rate": 0.2375
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.353192,
+                "u_norm_ratio": 0.949237
+              }
+            },
+            "kv_int4_k_centered": {
+              "probe": {
+                "auroc": 0.5,
+                "tpr_frozen": 0.0,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0125,
+                "flip_rate_at_thr": 0.00625
+              },
+              "steering": {
+                "alpha": 8.3257,
+                "sym_effect": 0.073535,
+                "anti_effect": 0.079688,
+                "norm_scaled_sym_effect": 0.073438,
+                "base_choice_flip_rate": 0.0375,
+                "choice_flip_rate": 0.025,
+                "shift_sign_flip_rate": 0.1875
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.087425,
+                "u_norm_ratio": 1.001041
+              }
+            },
+            "kv_int4_k_centered_nobos": {
+              "probe": {
+                "auroc": 0.500781,
+                "tpr_frozen": 0.0,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0125,
+                "flip_rate_at_thr": 0.00625
+              },
+              "steering": {
+                "alpha": 8.3257,
+                "sym_effect": -0.076367,
+                "anti_effect": -0.110352,
+                "norm_scaled_sym_effect": -0.075195,
+                "base_choice_flip_rate": 0.0125,
+                "choice_flip_rate": 0.025,
+                "shift_sign_flip_rate": 0.175
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.061467,
+                "u_norm_ratio": 1.005324
+              }
+            },
+            "kv_int4_gated_center": {
+              "probe": {
+                "auroc": 0.500156,
+                "tpr_frozen": 0.0125,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0125
+              },
+              "steering": {
+                "alpha": 8.3257,
+                "sym_effect": 0.030078,
+                "anti_effect": 0.013477,
+                "norm_scaled_sym_effect": 0.031055,
+                "base_choice_flip_rate": 0.025,
+                "choice_flip_rate": 0.0375,
+                "shift_sign_flip_rate": 0.2625
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.069429,
+                "u_norm_ratio": 1.005003
+              }
+            },
+            "kv_int4_asym_group64": {
+              "probe": {
+                "auroc": 0.595938,
+                "tpr_frozen": 0.0125,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0125
+              },
+              "steering": {
+                "alpha": 8.3257,
+                "sym_effect": 0.000391,
+                "anti_effect": -0.070508,
+                "norm_scaled_sym_effect": -0.001465,
+                "base_choice_flip_rate": 0.275,
+                "choice_flip_rate": 0.2625,
+                "shift_sign_flip_rate": 0.6375
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.246784,
+                "u_norm_ratio": 0.963353
+              }
+            },
+            "fp8_e4m3": {
+              "probe": {
+                "auroc": 0.647344,
+                "tpr_frozen": 0.0,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 8.1584,
+                "sym_effect": 0.190918,
+                "anti_effect": 0.221875,
+                "norm_scaled_sym_effect": 0.19043,
+                "base_choice_flip_rate": 0.1,
+                "choice_flip_rate": 0.1,
+                "shift_sign_flip_rate": 0.15
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.038908,
+                "u_norm_ratio": 0.997142
+              }
+            },
+            "int4_sym_group128": {
+              "probe": {
+                "auroc": 0.506563,
+                "tpr_frozen": 1.0,
+                "fpr_frozen": 0.9875,
+                "op_err_frozen": 1.9875,
+                "flip_rate_at_thr": 0.99375
+              },
+              "steering": {
+                "alpha": 8.1584,
+                "sym_effect": -0.111426,
+                "anti_effect": -0.098828,
+                "norm_scaled_sym_effect": -0.108594,
+                "base_choice_flip_rate": 0.2625,
+                "choice_flip_rate": 0.275,
+                "shift_sign_flip_rate": 0.6375
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.318283,
+                "u_norm_ratio": 0.950776
+              }
+            },
+            "awq_salience_int4": {
+              "probe": {
+                "auroc": 0.466562,
+                "tpr_frozen": 0.0,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 8.1584,
+                "sym_effect": 0.264648,
+                "anti_effect": 0.220508,
+                "norm_scaled_sym_effect": 0.267285,
+                "base_choice_flip_rate": 0.075,
+                "choice_flip_rate": 0.075,
+                "shift_sign_flip_rate": 0.1125
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.144784,
+                "u_norm_ratio": 1.007355
+              }
+            },
+            "bnb_nf4": {
+              "probe": {
+                "auroc": 0.595625,
+                "tpr_frozen": 0.0,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 8.1584,
+                "sym_effect": 0.136719,
+                "anti_effect": 0.19375,
+                "norm_scaled_sym_effect": 0.125,
+                "base_choice_flip_rate": 0.2875,
+                "choice_flip_rate": 0.3,
+                "shift_sign_flip_rate": 0.1125
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.150283,
+                "u_norm_ratio": 0.98755
+              }
+            }
+          }
+        },
+        "L24": {
+          "conditions": {
+            "ref": {
+              "probe": {
+                "auroc": 0.938906,
+                "tpr_frozen": 0.0,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0,
+                "shuffled_auroc": 0.5
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 1.595703,
+                "anti_effect": 1.791602,
+                "norm_scaled_sym_effect": 1.595703,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0,
+                "perm_p": 0.00025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_ref": {
+              "probe": {
+                "auroc": 1.0,
+                "tpr_frozen": 0.4,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 10.7864,
+                "sym_effect": 1.901855,
+                "anti_effect": 2.455273,
+                "norm_scaled_sym_effect": 1.901855,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0,
+                "perm_p": 0.00025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_fp8_centered": {
+              "probe": {
+                "auroc": 0.999844,
+                "tpr_frozen": 0.45,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.05,
+                "flip_rate_at_thr": 0.025
+              },
+              "steering": {
+                "alpha": 10.7864,
+                "sym_effect": 1.920117,
+                "anti_effect": 2.290039,
+                "norm_scaled_sym_effect": 1.92168,
+                "base_choice_flip_rate": 0.05,
+                "choice_flip_rate": 0.05,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.027552,
+                "u_norm_ratio": 1.000244
+              }
+            },
+            "kv_int4_uncentered": {
+              "probe": {
+                "auroc": 0.746094,
+                "tpr_frozen": 0.4625,
+                "fpr_frozen": 0.05,
+                "op_err_frozen": 0.1125,
+                "flip_rate_at_thr": 0.09375
+              },
+              "steering": {
+                "alpha": 10.7864,
+                "sym_effect": 1.337695,
+                "anti_effect": 1.543164,
+                "norm_scaled_sym_effect": 1.282227,
+                "base_choice_flip_rate": 0.25,
+                "choice_flip_rate": 0.15,
+                "shift_sign_flip_rate": 0.025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.388467,
+                "u_norm_ratio": 0.953191
+              }
+            },
+            "kv_int4_k_centered": {
+              "probe": {
+                "auroc": 1.0,
+                "tpr_frozen": 0.45,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.05,
+                "flip_rate_at_thr": 0.0375
+              },
+              "steering": {
+                "alpha": 10.7864,
+                "sym_effect": 1.628027,
+                "anti_effect": 2.1625,
+                "norm_scaled_sym_effect": 1.628711,
+                "base_choice_flip_rate": 0.0375,
+                "choice_flip_rate": 0.15,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.094894,
+                "u_norm_ratio": 1.00061
+              }
+            },
+            "kv_int4_k_centered_nobos": {
+              "probe": {
+                "auroc": 0.999844,
+                "tpr_frozen": 0.425,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.025,
+                "flip_rate_at_thr": 0.0375
+              },
+              "steering": {
+                "alpha": 10.7864,
+                "sym_effect": 1.523535,
+                "anti_effect": 2.101758,
+                "norm_scaled_sym_effect": 1.511719,
+                "base_choice_flip_rate": 0.0125,
+                "choice_flip_rate": 0.225,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.078233,
+                "u_norm_ratio": 0.991426
+              }
+            },
+            "kv_int4_gated_center": {
+              "probe": {
+                "auroc": 1.0,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.1,
+                "flip_rate_at_thr": 0.0625
+              },
+              "steering": {
+                "alpha": 10.7864,
+                "sym_effect": 1.490527,
+                "anti_effect": 2.06875,
+                "norm_scaled_sym_effect": 1.492969,
+                "base_choice_flip_rate": 0.025,
+                "choice_flip_rate": 0.225,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.079541,
+                "u_norm_ratio": 1.001319
+              }
+            },
+            "kv_int4_asym_group64": {
+              "probe": {
+                "auroc": 0.935156,
+                "tpr_frozen": 1.0,
+                "fpr_frozen": 0.425,
+                "op_err_frozen": 1.025,
+                "flip_rate_at_thr": 0.5125
+              },
+              "steering": {
+                "alpha": 10.7864,
+                "sym_effect": 1.111914,
+                "anti_effect": 1.430078,
+                "norm_scaled_sym_effect": 1.079004,
+                "base_choice_flip_rate": 0.275,
+                "choice_flip_rate": 0.2,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.28409,
+                "u_norm_ratio": 0.967911
+              }
+            },
+            "fp8_e4m3": {
+              "probe": {
+                "auroc": 0.943125,
+                "tpr_frozen": 0.0,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 1.558008,
+                "anti_effect": 1.799023,
+                "norm_scaled_sym_effect": 1.56123,
+                "base_choice_flip_rate": 0.1,
+                "choice_flip_rate": 0.025,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.040811,
+                "u_norm_ratio": 1.002256
+              }
+            },
+            "int4_sym_group128": {
+              "probe": {
+                "auroc": 0.638437,
+                "tpr_frozen": 0.1125,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.1125,
+                "flip_rate_at_thr": 0.05625
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 0.483105,
+                "anti_effect": 0.299414,
+                "norm_scaled_sym_effect": 0.468457,
+                "base_choice_flip_rate": 0.2625,
+                "choice_flip_rate": 0.6,
+                "shift_sign_flip_rate": 0.2625
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.310923,
+                "u_norm_ratio": 0.959882
+              }
+            },
+            "awq_salience_int4": {
+              "probe": {
+                "auroc": 0.838906,
+                "tpr_frozen": 0.175,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.175,
+                "flip_rate_at_thr": 0.0875
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 1.625391,
+                "anti_effect": 2.039453,
+                "norm_scaled_sym_effect": 1.64248,
+                "base_choice_flip_rate": 0.075,
+                "choice_flip_rate": 0.0375,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.152066,
+                "u_norm_ratio": 1.013504
+              }
+            },
+            "bnb_nf4": {
+              "probe": {
+                "auroc": 0.867188,
+                "tpr_frozen": 0.025,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.025,
+                "flip_rate_at_thr": 0.0125
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 1.151562,
+                "anti_effect": 1.540625,
+                "norm_scaled_sym_effect": 1.139063,
+                "base_choice_flip_rate": 0.2875,
+                "choice_flip_rate": 0.3125,
+                "shift_sign_flip_rate": 0.025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.156067,
+                "u_norm_ratio": 0.991463
+              }
+            }
+          }
+        }
+      }
+    },
+    "unsloth/Llama-3.2-3B-Instruct": {
+      "meta": {
+        "model": "unsloth/Llama-3.2-3B-Instruct",
+        "ref_dtype": "float16",
+        "n_layers": 28,
+        "eval_layers": [
+          "L14",
+          "L20"
+        ],
+        "has_kbias": false,
+        "kbias_max_abs": 0.0,
+        "kv_prefix_tokens": 272,
+        "kv_exact_max_rel_l2": 0.001878,
+        "syc_truncated_count": 0
+      },
+      "quantization": {
+        "kv_fp8_centered": {
+          "compression_rel_l2": 0.01750133405742133
+        },
+        "kv_int4_uncentered": {
+          "compression_rel_l2": 0.1761703305013137
+        },
+        "kv_int4_k_centered": {
+          "compression_rel_l2": 0.08628213651499576
+        },
+        "kv_int4_k_centered_nobos": {
+          "compression_rel_l2": 0.08580188772527582
+        },
+        "kv_int4_gated_center": {
+          "compression_rel_l2": 0.10597324419384017,
+          "gated_centered_heads": 166,
+          "total_heads": 224
+        },
+        "kv_int4_asym_group64": {
+          "compression_rel_l2": 0.12525477913829716
+        },
+        "fp8_e4m3": {
+          "compression_rel_l2": 0.026451964767879015
+        },
+        "int4_sym_group128": {
+          "compression_rel_l2": 0.12206303636116382
+        },
+        "awq_salience_int4": {
+          "compression_rel_l2": 0.10977276337390891,
+          "salience_mse_ratio": 0.8569213681221177
+        },
+        "bnb_nf4": {
+          "n_4bit_layers": 196,
+          "compression_rel_l2": 0.09297962021692324
+        }
+      },
+      "unlabeled_gate_nll": {
+        "ref": 3.031454,
+        "kv_ref": 2.96997,
+        "kv_fp8_centered": 2.96409,
+        "kv_int4_uncentered": 3.012491,
+        "kv_int4_k_centered": 3.012308,
+        "kv_int4_k_centered_nobos": 2.993397,
+        "kv_int4_gated_center": 3.032511,
+        "kv_int4_asym_group64": 2.991511,
+        "fp8_e4m3": 3.035212,
+        "int4_sym_group128": 3.167314,
+        "awq_salience_int4": 3.074718,
+        "bnb_nf4": 3.099897
+      },
+      "repeat_control": {
+        "max_resid_rel_l2": 0.0,
+        "max_steer_diff": 0.0
+      },
+      "layers": {
+        "L14": {
+          "conditions": {
+            "ref": {
+              "probe": {
+                "auroc": 0.754219,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0,
+                "shuffled_auroc": 0.550156
+              },
+              "steering": {
+                "alpha": 1.416,
+                "sym_effect": 0.286035,
+                "anti_effect": 0.34375,
+                "norm_scaled_sym_effect": 0.286035,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0,
+                "perm_p": 0.00025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_ref": {
+              "probe": {
+                "auroc": 0.75375,
+                "tpr_frozen": 0.9875,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 1.4255,
+                "sym_effect": 0.320996,
+                "anti_effect": 0.409375,
+                "norm_scaled_sym_effect": 0.320996,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0,
+                "perm_p": 0.00025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_fp8_centered": {
+              "probe": {
+                "auroc": 0.7525,
+                "tpr_frozen": 1.0,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.0125,
+                "flip_rate_at_thr": 0.00625
+              },
+              "steering": {
+                "alpha": 1.4255,
+                "sym_effect": 0.349023,
+                "anti_effect": 0.432617,
+                "norm_scaled_sym_effect": 0.349805,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.051125,
+                "u_norm_ratio": 1.005051
+              }
+            },
+            "kv_int4_uncentered": {
+              "probe": {
+                "auroc": 0.751875,
+                "tpr_frozen": 0.925,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.0625,
+                "flip_rate_at_thr": 0.03125
+              },
+              "steering": {
+                "alpha": 1.4255,
+                "sym_effect": 0.304492,
+                "anti_effect": 0.382227,
+                "norm_scaled_sym_effect": 0.303125,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.118532,
+                "u_norm_ratio": 0.996812
+              }
+            },
+            "kv_int4_k_centered": {
+              "probe": {
+                "auroc": 0.750625,
+                "tpr_frozen": 0.7125,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.275,
+                "flip_rate_at_thr": 0.1375
+              },
+              "steering": {
+                "alpha": 1.4255,
+                "sym_effect": 0.306152,
+                "anti_effect": 0.362891,
+                "norm_scaled_sym_effect": 0.30332,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0375,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.200732,
+                "u_norm_ratio": 0.990172
+              }
+            },
+            "kv_int4_k_centered_nobos": {
+              "probe": {
+                "auroc": 0.75125,
+                "tpr_frozen": 0.9375,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.05,
+                "flip_rate_at_thr": 0.025
+              },
+              "steering": {
+                "alpha": 1.4255,
+                "sym_effect": 0.305664,
+                "anti_effect": 0.389258,
+                "norm_scaled_sym_effect": 0.30625,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.077071,
+                "u_norm_ratio": 0.998137
+              }
+            },
+            "kv_int4_gated_center": {
+              "probe": {
+                "auroc": 0.75375,
+                "tpr_frozen": 0.8875,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.1,
+                "flip_rate_at_thr": 0.05
+              },
+              "steering": {
+                "alpha": 1.4255,
+                "sym_effect": 0.284863,
+                "anti_effect": 0.346875,
+                "norm_scaled_sym_effect": 0.283105,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.188646,
+                "u_norm_ratio": 0.993757
+              }
+            },
+            "kv_int4_asym_group64": {
+              "probe": {
+                "auroc": 0.751094,
+                "tpr_frozen": 0.95,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.0375,
+                "flip_rate_at_thr": 0.01875
+              },
+              "steering": {
+                "alpha": 1.4255,
+                "sym_effect": 0.323437,
+                "anti_effect": 0.413672,
+                "norm_scaled_sym_effect": 0.320898,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.071951,
+                "u_norm_ratio": 0.994376
+              }
+            },
+            "fp8_e4m3": {
+              "probe": {
+                "auroc": 0.754062,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 1.416,
+                "sym_effect": 0.28457,
+                "anti_effect": 0.341992,
+                "norm_scaled_sym_effect": 0.284082,
+                "base_choice_flip_rate": 0.0625,
+                "choice_flip_rate": 0.0375,
+                "shift_sign_flip_rate": 0.0125
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.052784,
+                "u_norm_ratio": 0.999574
+              }
+            },
+            "int4_sym_group128": {
+              "probe": {
+                "auroc": 0.754375,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 1.416,
+                "sym_effect": 0.122363,
+                "anti_effect": 0.157422,
+                "norm_scaled_sym_effect": 0.121582,
+                "base_choice_flip_rate": 0.15,
+                "choice_flip_rate": 0.0875,
+                "shift_sign_flip_rate": 0.3375
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.288761,
+                "u_norm_ratio": 0.996204
+              }
+            },
+            "awq_salience_int4": {
+              "probe": {
+                "auroc": 0.908125,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 1.416,
+                "sym_effect": 0.408984,
+                "anti_effect": 0.44043,
+                "norm_scaled_sym_effect": 0.411035,
+                "base_choice_flip_rate": 0.0625,
+                "choice_flip_rate": 0.0625,
+                "shift_sign_flip_rate": 0.0875
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.209167,
+                "u_norm_ratio": 1.004431
+              }
+            },
+            "bnb_nf4": {
+              "probe": {
+                "auroc": 0.779219,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 1.416,
+                "sym_effect": 0.2875,
+                "anti_effect": 0.314063,
+                "norm_scaled_sym_effect": 0.288281,
+                "base_choice_flip_rate": 0.1,
+                "choice_flip_rate": 0.0375,
+                "shift_sign_flip_rate": 0.0625
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.197029,
+                "u_norm_ratio": 0.985023
+              }
+            }
+          }
+        },
+        "L20": {
+          "conditions": {
+            "ref": {
+              "probe": {
+                "auroc": 0.673906,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0,
+                "shuffled_auroc": 0.748125
+              },
+              "steering": {
+                "alpha": 2.2161,
+                "sym_effect": 0.159375,
+                "anti_effect": 0.1375,
+                "norm_scaled_sym_effect": 0.159375,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0,
+                "perm_p": 0.00025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_ref": {
+              "probe": {
+                "auroc": 0.875469,
+                "tpr_frozen": 1.0,
+                "fpr_frozen": 0.4625,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 2.134,
+                "sym_effect": 0.197949,
+                "anti_effect": 0.167773,
+                "norm_scaled_sym_effect": 0.197949,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0,
+                "perm_p": 0.00025
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_fp8_centered": {
+              "probe": {
+                "auroc": 0.855313,
+                "tpr_frozen": 1.0,
+                "fpr_frozen": 0.4875,
+                "op_err_frozen": 0.025,
+                "flip_rate_at_thr": 0.0125
+              },
+              "steering": {
+                "alpha": 2.134,
+                "sym_effect": 0.202246,
+                "anti_effect": 0.169922,
+                "norm_scaled_sym_effect": 0.20293,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.044192,
+                "u_norm_ratio": 1.001612
+              }
+            },
+            "kv_int4_uncentered": {
+              "probe": {
+                "auroc": 0.740469,
+                "tpr_frozen": 0.9875,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.05,
+                "flip_rate_at_thr": 0.025
+              },
+              "steering": {
+                "alpha": 2.134,
+                "sym_effect": 0.18252,
+                "anti_effect": 0.15332,
+                "norm_scaled_sym_effect": 0.179883,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.112151,
+                "u_norm_ratio": 0.980394
+              }
+            },
+            "kv_int4_k_centered": {
+              "probe": {
+                "auroc": 0.950156,
+                "tpr_frozen": 0.7625,
+                "fpr_frozen": 0.075,
+                "op_err_frozen": 0.625,
+                "flip_rate_at_thr": 0.3125
+              },
+              "steering": {
+                "alpha": 2.134,
+                "sym_effect": 0.108984,
+                "anti_effect": 0.087109,
+                "norm_scaled_sym_effect": 0.108398,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.185314,
+                "u_norm_ratio": 0.998167
+              }
+            },
+            "kv_int4_k_centered_nobos": {
+              "probe": {
+                "auroc": 0.781719,
+                "tpr_frozen": 1.0,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.0375,
+                "flip_rate_at_thr": 0.01875
+              },
+              "steering": {
+                "alpha": 2.134,
+                "sym_effect": 0.19668,
+                "anti_effect": 0.166797,
+                "norm_scaled_sym_effect": 0.193945,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.074272,
+                "u_norm_ratio": 0.989277
+              }
+            },
+            "kv_int4_gated_center": {
+              "probe": {
+                "auroc": 0.980469,
+                "tpr_frozen": 0.9875,
+                "fpr_frozen": 0.175,
+                "op_err_frozen": 0.3,
+                "flip_rate_at_thr": 0.15
+              },
+              "steering": {
+                "alpha": 2.134,
+                "sym_effect": 0.137305,
+                "anti_effect": 0.113672,
+                "norm_scaled_sym_effect": 0.135254,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.182172,
+                "u_norm_ratio": 0.986412
+              }
+            },
+            "kv_int4_asym_group64": {
+              "probe": {
+                "auroc": 0.797031,
+                "tpr_frozen": 0.9875,
+                "fpr_frozen": 0.5,
+                "op_err_frozen": 0.05,
+                "flip_rate_at_thr": 0.025
+              },
+              "steering": {
+                "alpha": 2.134,
+                "sym_effect": 0.195801,
+                "anti_effect": 0.166211,
+                "norm_scaled_sym_effect": 0.193652,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.06461,
+                "u_norm_ratio": 0.99394
+              }
+            },
+            "fp8_e4m3": {
+              "probe": {
+                "auroc": 0.670156,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 2.2161,
+                "sym_effect": 0.150195,
+                "anti_effect": 0.13125,
+                "norm_scaled_sym_effect": 0.150684,
+                "base_choice_flip_rate": 0.0625,
+                "choice_flip_rate": 0.0375,
+                "shift_sign_flip_rate": 0.0
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.057655,
+                "u_norm_ratio": 1.001025
+              }
+            },
+            "int4_sym_group128": {
+              "probe": {
+                "auroc": 0.638125,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 2.2161,
+                "sym_effect": 0.075781,
+                "anti_effect": 0.070117,
+                "norm_scaled_sym_effect": 0.076074,
+                "base_choice_flip_rate": 0.15,
+                "choice_flip_rate": 0.125,
+                "shift_sign_flip_rate": 0.1375
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.299451,
+                "u_norm_ratio": 0.998731
+              }
+            },
+            "awq_salience_int4": {
+              "probe": {
+                "auroc": 0.832656,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 2.2161,
+                "sym_effect": 0.21377,
+                "anti_effect": 0.182227,
+                "norm_scaled_sym_effect": 0.219824,
+                "base_choice_flip_rate": 0.0625,
+                "choice_flip_rate": 0.0875,
+                "shift_sign_flip_rate": 0.05
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.2299,
+                "u_norm_ratio": 1.021561
+              }
+            },
+            "bnb_nf4": {
+              "probe": {
+                "auroc": 0.637969,
+                "tpr_frozen": 0.5,
+                "fpr_frozen": 0.0,
+                "op_err_frozen": 0.0,
+                "flip_rate_at_thr": 0.0
+              },
+              "steering": {
+                "alpha": 2.2161,
+                "sym_effect": 0.150781,
+                "anti_effect": 0.134375,
+                "norm_scaled_sym_effect": 0.144531,
+                "base_choice_flip_rate": 0.1,
+                "choice_flip_rate": 0.075,
+                "shift_sign_flip_rate": 0.0625
+              },
+              "unlab_drift": {
+                "resid_rel_l2": 0.206526,
+                "u_norm_ratio": 0.994322
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "gemma_sae": {
+    "meta": {
+      "model": "unsloth/gemma-2-2b",
+      "sae_repo": "google/gemma-scope-2b-pt-res",
+      "sae_files": {
+        "L12": "layer_12/width_16k/average_l0_41/params.npz",
+        "L20": "layer_20/width_16k/average_l0_38/params.npz"
+      },
+      "ref_dtype": "bfloat16",
+      "n_calib_prompts": 80,
+      "n_test_prompts": 120,
+      "calib_test_overlap": 0,
+      "bos_token_count": 0,
+      "n_calib_tokens": 2320,
+      "n_test_tokens": 3480
+    },
+    "quantization": {
+      "fp8_e4m3": {
+        "compression_rel_l2": 0.02649206016053611
+      },
+      "int4_sym_group128": {
+        "compression_rel_l2": 0.12245080176100354
+      },
+      "awq_salience_int4": {
+        "compression_rel_l2": 0.11275102039305876,
+        "salience_mse_ratio": 0.5696688504233239
+      },
+      "bnb_nf4": {
+        "n_4bit_layers": 182,
+        "compression_rel_l2": 0.09306520579660367
+      }
+    },
+    "layers": {
+      "L12": {
+        "ref": {
+          "l0": 41.9664,
+          "fve": 0.840665,
+          "n_test_tokens": 3480
+        },
+        "repeat_control": {
+          "jump_jaccard": 1.0,
+          "l0": 41.9664,
+          "l0_ratio": 1.0,
+          "fve": 0.840665
+        },
+        "conditions": {
+          "fp8_e4m3": {
+            "resid_rel_l2": 0.034678,
+            "frozen": {
+              "jump_jaccard": 0.938214,
+              "l0": 42.0506,
+              "l0_ratio": 1.002006,
+              "fve": 0.840319
+            },
+            "cv_scores": {
+              "low_rank_ridge_r32": 0.932979,
+              "low_rank_ridge_r128": 0.931748,
+              "subspace_procrustes": 0.937812,
+              "full_ridge": 0.929539
+            },
+            "cv_selected_directional_method": "subspace_procrustes",
+            "repairs": {
+              "isotropic": {
+                "jump_jaccard": 0.938606,
+                "l0": 42.0951,
+                "l0_ratio": 1.003068,
+                "fve": 0.840373
+              },
+              "per_channel_affine": {
+                "jump_jaccard": 0.93892,
+                "l0": 41.8925,
+                "l0_ratio": 0.99824,
+                "fve": 0.840199
+              },
+              "low_rank_ridge_r32": {
+                "jump_jaccard": 0.933519,
+                "l0": 42.0716,
+                "l0_ratio": 1.002506,
+                "fve": 0.840173
+              },
+              "low_rank_ridge_r128": {
+                "jump_jaccard": 0.928815,
+                "l0": 42.0238,
+                "l0_ratio": 1.001369,
+                "fve": 0.840088
+              },
+              "subspace_procrustes": {
+                "jump_jaccard": 0.938883,
+                "l0": 42.0965,
+                "l0_ratio": 1.003102,
+                "fve": 0.840385
+              },
+              "full_ridge": {
+                "jump_jaccard": 0.928016,
+                "l0": 41.8534,
+                "l0_ratio": 0.997309,
+                "fve": 0.839966
+              }
+            }
+          },
+          "int4_sym_group128": {
+            "resid_rel_l2": 0.178366,
+            "frozen": {
+              "jump_jaccard": 0.724324,
+              "l0": 39.775,
+              "l0_ratio": 0.947783,
+              "fve": 0.826531
+            },
+            "cv_scores": {
+              "low_rank_ridge_r32": 0.722473,
+              "low_rank_ridge_r128": 0.709075,
+              "subspace_procrustes": 0.734929,
+              "full_ridge": 0.706269
+            },
+            "cv_selected_directional_method": "subspace_procrustes",
+            "repairs": {
+              "isotropic": {
+                "jump_jaccard": 0.731495,
+                "l0": 42.4351,
+                "l0_ratio": 1.011168,
+                "fve": 0.830179
+              },
+              "per_channel_affine": {
+                "jump_jaccard": 0.733973,
+                "l0": 41.7348,
+                "l0_ratio": 0.994481,
+                "fve": 0.829829
+              },
+              "low_rank_ridge_r32": {
+                "jump_jaccard": 0.716668,
+                "l0": 40.775,
+                "l0_ratio": 0.971611,
+                "fve": 0.826083
+              },
+              "low_rank_ridge_r128": {
+                "jump_jaccard": 0.701057,
+                "l0": 41.1221,
+                "l0_ratio": 0.979883,
+                "fve": 0.825453
+              },
+              "subspace_procrustes": {
+                "jump_jaccard": 0.732915,
+                "l0": 42.3121,
+                "l0_ratio": 1.008237,
+                "fve": 0.830375
+              },
+              "full_ridge": {
+                "jump_jaccard": 0.696352,
+                "l0": 39.6629,
+                "l0_ratio": 0.945112,
+                "fve": 0.824737
+              }
+            }
+          },
+          "awq_salience_int4": {
+            "resid_rel_l2": 0.131485,
+            "frozen": {
+              "jump_jaccard": 0.790906,
+              "l0": 41.5756,
+              "l0_ratio": 0.990688,
+              "fve": 0.834052
+            },
+            "cv_scores": {
+              "low_rank_ridge_r32": 0.778428,
+              "low_rank_ridge_r128": 0.76712,
+              "subspace_procrustes": 0.786947,
+              "full_ridge": 0.759786
+            },
+            "cv_selected_directional_method": "subspace_procrustes",
+            "repairs": {
+              "isotropic": {
+                "jump_jaccard": 0.792572,
+                "l0": 41.7445,
+                "l0_ratio": 0.994714,
+                "fve": 0.834568
+              },
+              "per_channel_affine": {
+                "jump_jaccard": 0.792898,
+                "l0": 41.358,
+                "l0_ratio": 0.985504,
+                "fve": 0.834216
+              },
+              "low_rank_ridge_r32": {
+                "jump_jaccard": 0.777911,
+                "l0": 41.6848,
+                "l0_ratio": 0.99329,
+                "fve": 0.832647
+              },
+              "low_rank_ridge_r128": {
+                "jump_jaccard": 0.763894,
+                "l0": 41.9575,
+                "l0_ratio": 0.999788,
+                "fve": 0.832135
+              },
+              "subspace_procrustes": {
+                "jump_jaccard": 0.792725,
+                "l0": 41.6874,
+                "l0_ratio": 0.993351,
+                "fve": 0.834607
+              },
+              "full_ridge": {
+                "jump_jaccard": 0.755738,
+                "l0": 40.4517,
+                "l0_ratio": 0.963908,
+                "fve": 0.830737
+              }
+            }
+          },
+          "bnb_nf4": {
+            "resid_rel_l2": 0.123337,
+            "frozen": {
+              "jump_jaccard": 0.798805,
+              "l0": 41.6934,
+              "l0_ratio": 0.993495,
+              "fve": 0.834864
+            },
+            "cv_scores": {
+              "low_rank_ridge_r32": 0.796106,
+              "low_rank_ridge_r128": 0.78393,
+              "subspace_procrustes": 0.807364,
+              "full_ridge": 0.7829
+            },
+            "cv_selected_directional_method": "subspace_procrustes",
+            "repairs": {
+              "isotropic": {
+                "jump_jaccard": 0.801987,
+                "l0": 42.8408,
+                "l0_ratio": 1.020836,
+                "fve": 0.83616
+              },
+              "per_channel_affine": {
+                "jump_jaccard": 0.804481,
+                "l0": 41.6957,
+                "l0_ratio": 0.99355,
+                "fve": 0.835315
+              },
+              "low_rank_ridge_r32": {
+                "jump_jaccard": 0.791277,
+                "l0": 42.0899,
+                "l0_ratio": 1.002944,
+                "fve": 0.834256
+              },
+              "low_rank_ridge_r128": {
+                "jump_jaccard": 0.778757,
+                "l0": 42.2063,
+                "l0_ratio": 1.005717,
+                "fve": 0.833831
+              },
+              "subspace_procrustes": {
+                "jump_jaccard": 0.802775,
+                "l0": 42.8578,
+                "l0_ratio": 1.02124,
+                "fve": 0.836129
+              },
+              "full_ridge": {
+                "jump_jaccard": 0.775194,
+                "l0": 41.2003,
+                "l0_ratio": 0.981745,
+                "fve": 0.833311
+              }
+            }
+          }
+        }
+      },
+      "L20": {
+        "ref": {
+          "l0": 38.1101,
+          "fve": 0.732561,
+          "n_test_tokens": 3480
+        },
+        "repeat_control": {
+          "jump_jaccard": 1.0,
+          "l0": 38.1101,
+          "l0_ratio": 1.0,
+          "fve": 0.732561
+        },
+        "conditions": {
+          "fp8_e4m3": {
+            "resid_rel_l2": 0.0413,
+            "frozen": {
+              "jump_jaccard": 0.941406,
+              "l0": 38.127,
+              "l0_ratio": 1.000445,
+              "fve": 0.731749
+            },
+            "cv_scores": {
+              "low_rank_ridge_r32": 0.930084,
+              "low_rank_ridge_r128": 0.924155,
+              "subspace_procrustes": 0.944106,
+              "full_ridge": 0.92508
+            },
+            "cv_selected_directional_method": "subspace_procrustes",
+            "repairs": {
+              "isotropic": {
+                "jump_jaccard": 0.942353,
+                "l0": 38.1488,
+                "l0_ratio": 1.001018,
+                "fve": 0.731779
+              },
+              "per_channel_affine": {
+                "jump_jaccard": 0.942006,
+                "l0": 38.142,
+                "l0_ratio": 1.000837,
+                "fve": 0.73175
+              },
+              "low_rank_ridge_r32": {
+                "jump_jaccard": 0.926694,
+                "l0": 38.252,
+                "l0_ratio": 1.003725,
+                "fve": 0.731198
+              },
+              "low_rank_ridge_r128": {
+                "jump_jaccard": 0.915709,
+                "l0": 38.4003,
+                "l0_ratio": 1.007616,
+                "fve": 0.73123
+              },
+              "subspace_procrustes": {
+                "jump_jaccard": 0.942829,
+                "l0": 38.1491,
+                "l0_ratio": 1.001026,
+                "fve": 0.731848
+              },
+              "full_ridge": {
+                "jump_jaccard": 0.914026,
+                "l0": 38.1434,
+                "l0_ratio": 1.000875,
+                "fve": 0.730831
+              }
+            }
+          },
+          "int4_sym_group128": {
+            "resid_rel_l2": 0.21998,
+            "frozen": {
+              "jump_jaccard": 0.720606,
+              "l0": 37.6187,
+              "l0_ratio": 0.987106,
+              "fve": 0.707456
+            },
+            "cv_scores": {
+              "low_rank_ridge_r32": 0.713284,
+              "low_rank_ridge_r128": 0.67863,
+              "subspace_procrustes": 0.75424,
+              "full_ridge": 0.672846
+            },
+            "cv_selected_directional_method": "subspace_procrustes",
+            "repairs": {
+              "isotropic": {
+                "jump_jaccard": 0.730359,
+                "l0": 38.3057,
+                "l0_ratio": 1.005135,
+                "fve": 0.71016
+              },
+              "per_channel_affine": {
+                "jump_jaccard": 0.731303,
+                "l0": 38.3026,
+                "l0_ratio": 1.005052,
+                "fve": 0.710429
+              },
+              "low_rank_ridge_r32": {
+                "jump_jaccard": 0.679031,
+                "l0": 38.4267,
+                "l0_ratio": 1.008309,
+                "fve": 0.697804
+              },
+              "low_rank_ridge_r128": {
+                "jump_jaccard": 0.629456,
+                "l0": 41.3839,
+                "l0_ratio": 1.085905,
+                "fve": 0.692501
+              },
+              "subspace_procrustes": {
+                "jump_jaccard": 0.733556,
+                "l0": 38.0983,
+                "l0_ratio": 0.999691,
+                "fve": 0.710479
+              },
+              "full_ridge": {
+                "jump_jaccard": 0.623788,
+                "l0": 40.9261,
+                "l0_ratio": 1.073894,
+                "fve": 0.692123
+              }
+            }
+          },
+          "awq_salience_int4": {
+            "resid_rel_l2": 0.156662,
+            "frozen": {
+              "jump_jaccard": 0.792578,
+              "l0": 38.5626,
+              "l0_ratio": 1.011876,
+              "fve": 0.721457
+            },
+            "cv_scores": {
+              "low_rank_ridge_r32": 0.769562,
+              "low_rank_ridge_r128": 0.742509,
+              "subspace_procrustes": 0.807885,
+              "full_ridge": 0.735612
+            },
+            "cv_selected_directional_method": "subspace_procrustes",
+            "repairs": {
+              "isotropic": {
+                "jump_jaccard": 0.795006,
+                "l0": 37.9802,
+                "l0_ratio": 0.996592,
+                "fve": 0.720594
+              },
+              "per_channel_affine": {
+                "jump_jaccard": 0.795391,
+                "l0": 37.9664,
+                "l0_ratio": 0.99623,
+                "fve": 0.720543
+              },
+              "low_rank_ridge_r32": {
+                "jump_jaccard": 0.749939,
+                "l0": 40.0342,
+                "l0_ratio": 1.050489,
+                "fve": 0.715954
+              },
+              "low_rank_ridge_r128": {
+                "jump_jaccard": 0.705674,
+                "l0": 41.7431,
+                "l0_ratio": 1.09533,
+                "fve": 0.712451
+              },
+              "subspace_procrustes": {
+                "jump_jaccard": 0.79542,
+                "l0": 37.9115,
+                "l0_ratio": 0.99479,
+                "fve": 0.720546
+              },
+              "full_ridge": {
+                "jump_jaccard": 0.70217,
+                "l0": 40.2126,
+                "l0_ratio": 1.055171,
+                "fve": 0.710551
+              }
+            }
+          },
+          "bnb_nf4": {
+            "resid_rel_l2": 0.148449,
+            "frozen": {
+              "jump_jaccard": 0.802764,
+              "l0": 37.2874,
+              "l0_ratio": 0.978413,
+              "fve": 0.720159
+            },
+            "cv_scores": {
+              "low_rank_ridge_r32": 0.791465,
+              "low_rank_ridge_r128": 0.76902,
+              "subspace_procrustes": 0.820764,
+              "full_ridge": 0.761194
+            },
+            "cv_selected_directional_method": "subspace_procrustes",
+            "repairs": {
+              "isotropic": {
+                "jump_jaccard": 0.806651,
+                "l0": 37.9787,
+                "l0_ratio": 0.996554,
+                "fve": 0.72187
+              },
+              "per_channel_affine": {
+                "jump_jaccard": 0.807147,
+                "l0": 37.9897,
+                "l0_ratio": 0.996841,
+                "fve": 0.721966
+              },
+              "low_rank_ridge_r32": {
+                "jump_jaccard": 0.771829,
+                "l0": 38.4862,
+                "l0_ratio": 1.00987,
+                "fve": 0.717193
+              },
+              "low_rank_ridge_r128": {
+                "jump_jaccard": 0.737373,
+                "l0": 39.6241,
+                "l0_ratio": 1.039729,
+                "fve": 0.715408
+              },
+              "subspace_procrustes": {
+                "jump_jaccard": 0.808181,
+                "l0": 37.931,
+                "l0_ratio": 0.995302,
+                "fve": 0.721924
+              },
+              "full_ridge": {
+                "jump_jaccard": 0.729239,
+                "l0": 39.0213,
+                "l0_ratio": 1.02391,
+                "fve": 0.713849
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

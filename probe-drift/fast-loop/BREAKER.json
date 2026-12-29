@@ -1,0 +1,6 @@
+{
+  "decision": "APPROVE",
+  "confidence": 0.9,
+  "fatal_flaws": [],
+  "summary": "The experiment design, pre-registered falsifiers (FL-1 through FL-6), deterministic checker, and execution script are internally consistent and well controlled. Splits are strictly disjoint across domains and WikiText slices, calibration and model selection use leak-free inner CV with repeatability, shuffled-label, zero-truncation, zero-BOS, and exact KV-equivalence gates, and no trivial baseline or confound invalidates the claimed measurements."
+}

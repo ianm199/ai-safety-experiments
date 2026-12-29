@@ -1,0 +1,10 @@
+{"ts":"2026-12-29T13:36:20.130Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-29T13:39:08.608Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","ok":true,"decision":"REVISE","wallMs":168473,"error":null}
+{"ts":"2026-12-29T13:40:01.953Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-29T13:43:34.370Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","ok":true,"decision":"REVISE","wallMs":212415,"error":null}
+{"ts":"2026-12-29T13:44:07.748Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-29T13:48:31.118Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","ok":true,"decision":"REVISE","wallMs":263369,"error":null}
+{"ts":"2026-12-29T13:49:17.575Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-29T13:52:59.050Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","ok":true,"decision":"REVISE","wallMs":221468,"error":null}
+{"ts":"2026-12-29T13:53:49.090Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-29T13:56:36.994Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop","ok":true,"decision":"APPROVE","wallMs":167902,"error":null}

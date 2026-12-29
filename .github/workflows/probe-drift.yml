@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib
-          for lock_path in ["probe-drift/LOCK.json", "probe-drift/wave2/LOCK.json", "probe-drift/cross-tool/LOCK.json"]:
+          for lock_path in ["probe-drift/LOCK.json", "probe-drift/wave2/LOCK.json", "probe-drift/cross-tool/LOCK.json", "probe-drift/fast-loop/LOCK.json"]:
               p = pathlib.Path(lock_path)
               lock = json.loads(p.read_text())
               for rel, expected in lock["files"].items():
@@ -45,19 +45,26 @@ jobs:
           python3 wave2/checker.py wave2/results/raw_run.json /tmp/probe_drift_w2_result.json
           python3 - <<'PY'
           import json, pathlib, subprocess
-          proc = subprocess.run(
-              ["python3", "cross-tool/checker.py", "cross-tool/results/raw_run.json", "/tmp/probe_drift_ct_result.json"],
-              capture_output=True,
-              text=True,
-          )
-          assert proc.returncode == 1, f"expected exit 1 from steering validity gate, got {proc.returncode}: {proc.stderr}"
-          reproduced = json.loads(pathlib.Path("/tmp/probe_drift_ct_result.json").read_text())
-          committed = json.loads(pathlib.Path("cross-tool/results/result.json").read_text())
-          assert reproduced == committed, "reproduced cross-tool result.json differs from committed file"
-          assert reproduced["valid"] is False
-          assert len(reproduced["failed_gates"]) == 4
-          assert all("at_least_one_valid_steering_layer" in g for g in reproduced["failed_gates"])
-          print("CROSS-TOOL RESCORE OK (48/52 gates passed, exact deterministic match)")
+          for sub, exp_failed in [
+              ("cross-tool", 4),
+              ("fast-loop", None),
+          ]:
+              proc = subprocess.run(
+                  ["python3", f"{sub}/checker.py", f"{sub}/results/raw_run.json", f"/tmp/probe_drift_{sub}_result.json"],
+                  capture_output=True,
+                  text=True,
+              )
+              assert proc.returncode == 1, f"{sub}: expected exit 1 from steering validity gate, got {proc.returncode}: {proc.stderr}"
+              reproduced = json.loads(pathlib.Path(f"/tmp/probe_drift_{sub}_result.json").read_text())
+              committed = json.loads(pathlib.Path(f"{sub}/results/result.json").read_text())
+              assert reproduced == committed, f"{sub}: reproduced result.json differs from committed file"
+              assert reproduced["valid"] is False
+              if exp_failed is not None:
+                  assert len(reproduced["failed_gates"]) == exp_failed
+              else:
+                  assert reproduced["family_validity"]["kv"]["valid"] is True
+                  assert reproduced["family_validity"]["sae"]["valid"] is True
+              print(f"{sub.upper()} RESCORE OK (exact deterministic match)")
           PY
           python3 -I writeup/build.py
       - name: Build site

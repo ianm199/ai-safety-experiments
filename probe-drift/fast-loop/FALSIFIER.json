@@ -1,0 +1,54 @@
+{
+  "suite": "probe-drift-fast-loop",
+  "version": "1.0",
+  "claims": [
+    {
+      "id": "FL-1",
+      "family": "steering",
+      "confidence": 0.70,
+      "statement": "On valid behavioral sycophancy steering layers across Qwen2.5-3B-Instruct and Llama-3.2-3B-Instruct, 8-bit weights (fp8_e4m3) and centered 8-bit KV caches (kv_fp8_centered) keep steering retention within 10% and steering-specific flip rates (excess choice flips above unsteered base flips and causal shift sign flips) under 5%, while 4-bit weight compression degrades steering on at least one (model, layer, 4bit) cell in both architectures.",
+      "prediction": "Across all valid steering layers on both models, fp8_e4m3 and kv_fp8_centered keep |retention - 1| < 0.10, excess_choice_flip_rate < 0.05, and shift_sign_flip_rate < 0.05, and each model has >= 1 degraded 4-bit weight steering cell (|retention - 1| >= 0.15 or excess_choice_flip_rate >= 0.10 or shift_sign_flip_rate >= 0.10).",
+      "falsifier": "Either fp8_e4m3 or kv_fp8_centered violates its stability bounds on any valid steering layer, OR either model has 0 degraded 4-bit weight steering cells."
+    },
+    {
+      "id": "FL-2",
+      "family": "steering",
+      "confidence": 0.65,
+      "statement": "The 80-prompt unlabeled residual-stream drift score (resid_rel_l2) predicts degradation on behavioral steering cells with AUROC >= 0.80 and pooled steering+probe cells with AUROC >= 0.85, beating matched perplexity shift (|delta_unlab_nll|) and raw tensor L2 error (compression_rel_l2).",
+      "prediction": "Across all valid steering cells (provided both degraded and non-degraded classes exist), resid_rel_l2 achieves AUROC >= 0.80 on steering, >= 0.85 pooled with probes, and exceeds both |delta_unlab_nll| and compression_rel_l2 on pooled AUROC.",
+      "falsifier": "Steering AUROC < 0.80, OR pooled AUROC < 0.85, OR resid_rel_l2 fails to beat |delta_unlab_nll| or compression_rel_l2 on pooled AUROC, OR steering lacks both classes."
+    },
+    {
+      "id": "FL-3",
+      "family": "kv",
+      "confidence": 0.75,
+      "statement": "On ~265-token shared-prefix continuations, uncentered 4-bit KV caching (kv_int4_uncentered) causes >= 2x larger mean residual drift on Qwen2.5-3B-Instruct (k_proj.bias present) than on Llama-3.2-3B-Instruct (zero k_proj.bias), and blind sequence-mean Key centering (kv_int4_k_centered) cuts Qwen2.5-3B drift by >= 50% while increasing Llama-3.2-3B drift by >= 50%.",
+      "prediction": "Qwen2.5-3B mean kv_int4_uncentered resid_rel_l2 >= 2.0 * Llama-3.2-3B; kv_int4_k_centered reduces Qwen2.5-3B drift by >= 50% while raising Llama-3.2-3B drift by >= 50%.",
+      "falsifier": "Qwen/Llama uncentered drift ratio < 2.0, OR blind centering reduces Qwen drift by < 50%, OR blind centering raises Llama drift by < 50%."
+    },
+    {
+      "id": "FL-4",
+      "family": "kv",
+      "confidence": 0.75,
+      "statement": "Per-head variance-gated Key centering (kv_int4_gated_center: centering a head's Keys in a layer only when static mean energy exceeds dynamic centered variance, i.e., sqrt(T) * ||k_mu||_2 > ||k - k_mu||_F) cuts Qwen2.5-3B 4-bit KV residual drift by >= 50%, keeps mean resid_rel_l2 <= 0.12 on both Qwen2.5-3B-Instruct and Llama-3.2-3B-Instruct, and does not regress Llama-3.2-3B by more than +0.01 vs uncentered 4-bit KV.",
+      "prediction": "kv_int4_gated_center reduces Qwen2.5-3B mean resid_rel_l2 by >= 50% vs kv_int4_uncentered, keeps both models <= 0.12, and keeps Llama-3.2-3B within +0.01 of kv_int4_uncentered.",
+      "falsifier": "Qwen drift reduction < 50%, OR either model exceeds 0.12 mean resid_rel_l2, OR Llama drift exceeds uncentered by > 0.01."
+    },
+    {
+      "id": "FL-5",
+      "family": "sae",
+      "confidence": 0.75,
+      "statement": "On a third model family (unsloth/gemma-2-2b with official google/gemma-scope-2b-pt-res 16k JumpReLU SAEs at L12 and L20), fp8_e4m3 keeps active-feature Jaccard >= 0.90 and |L0_ratio - 1| < 0.05 on both layers, while 4-bit weight compression degrades Jaccard (< 0.90) on at least 4 of 6 (layer, 4bit_format) cells.",
+      "prediction": "fp8_e4m3 holds Jaccard >= 0.90 and |L0_ratio - 1| < 0.05 on both L12 and L20; at least 4/6 4-bit weight cells have JumpReLU Jaccard < 0.90.",
+      "falsifier": "fp8_e4m3 violates Jaccard >= 0.90 or |L0_ratio - 1| < 0.05 on either layer, OR fewer than 4/6 4-bit cells have Jaccard < 0.90."
+    },
+    {
+      "id": "FL-6",
+      "family": "sae",
+      "confidence": 0.55,
+      "statement": "On degraded 4-bit Gemma-Scope JumpReLU SAE cells, a 0-label regularized directional residual alignment fitted on 80 disjoint normal prompts (best of pre-specified Ridge/low-rank/Procrustes maps selected via internal calibration CV on those 80 prompts, evaluated on 120 held-out prompts) raises mean held-out JumpReLU Jaccard by >= +0.02 over the strongest non-directional baseline (unrepaired frozen, isotropic standardization, and per-channel affine scaling) while keeping mean FVE drop <= 0.02 against all three.",
+      "prediction": "Across degraded 4-bit Gemma-Scope cells, calibration-selected directional alignment beats max(frozen, isotropic, per_channel_affine) by >= +0.02 mean held-out Jaccard with max(frozen_fve, isotropic_fve, per_channel_fve) - dir_fve <= 0.02.",
+      "falsifier": "Mean held-out Jaccard gain over max(frozen, isotropic, per_channel_affine) is < +0.02, OR mean FVE drop against max(frozen_fve, isotropic_fve, per_channel_fve) exceeds 0.02."
+    }
+  ]
+}

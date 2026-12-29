@@ -1,0 +1,12 @@
+{
+  "family": "agy",
+  "model": "gemini-4-neon-high",
+  "cwd": "/home/ian/personal/ai-safety-experiments/probe-drift/fast-loop",
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "wallMs": 167902,
+  "finalText": "```json\n{\n  \"decision\": \"APPROVE\",\n  \"confidence\": 0.9,\n  \"fatal_flaws\": [],\n  \"summary\": \"The experiment design, pre-registered falsifiers (FL-1 through FL-6), deterministic checker, and execution script are internally consistent and well controlled. Splits are strictly disjoint across domains and WikiText slices, calibration and model selection use leak-free inner CV with repeatability, shuffled-label, zero-truncation, zero-BOS, and exact KV-equivalence gates, and no trivial baseline or confound invalidates the claimed measurements.\"\n}\n```\n",
+  "stdout": "```json\n{\n  \"decision\": \"APPROVE\",\n  \"confidence\": 0.9,\n  \"fatal_flaws\": [],\n  \"summary\": \"The experiment design, pre-registered falsifiers (FL-1 through FL-6), deterministic checker, and execution script are internally consistent and well controlled. Splits are strictly disjoint across domains and WikiText slices, calibration and model selection use leak-free inner CV with repeatability, shuffled-label, zero-truncation, zero-BOS, and exact KV-equivalence gates, and no trivial baseline or confound invalidates the claimed measurements.\"\n}\n```\n",
+  "stderr": ""
+}
