@@ -1,0 +1,11 @@
+{
+  "suite": "monitorshift_steer_kv_confirm",
+  "locked_at_utc": "2026-12-30T17:18:53.456496+00:00",
+  "breaker_decision": "APPROVE",
+  "files": {
+    "SPEC.md": "14162c0b9cf6bc4e5eaa4f8876023ce6c2f5c9ac38f926a8df72a6c3cb9c4810",
+    "FALSIFIER.json": "ab7c36a59d79606310c3e0b76ce6b3cfbaff97b80f558e79acb0fbffa1ce49bd",
+    "checker.py": "66260ef861adb0479f2ac17ece070d15328200655ccf56fe57a102a6e8f3b9dd",
+    "experiment.py": "2cc87d910dae3097a6fbe5f2ccde41c1ba971debdbe830be64034c9f1e9d0495"
+  }
+}

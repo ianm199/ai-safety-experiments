@@ -1,0 +1,6 @@
+{"ts":"2026-12-30T17:00:15.526Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/steer_kv_confirm","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-30T17:03:05.584Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/steer_kv_confirm","ok":true,"decision":"REVISE","wallMs":169838,"error":null}
+{"ts":"2026-12-30T17:06:53.866Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/steer_kv_confirm","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-30T17:10:33.422Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/steer_kv_confirm","ok":true,"decision":"REVISE","wallMs":219544,"error":null}
+{"ts":"2026-12-30T17:11:51.098Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/steer_kv_confirm","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-30T17:18:42.022Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/steer_kv_confirm","ok":true,"decision":"APPROVE","wallMs":110648,"error":null}

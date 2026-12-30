@@ -1,0 +1,11 @@
+{
+  "suite": "monitorshift_sae_distill",
+  "locked_at_utc": "2026-12-30T17:29:56.750485+00:00",
+  "breaker_decision": "APPROVE",
+  "files": {
+    "SPEC.md": "9911d00e765865aa4098c5419a63f941f415288b2a0b0d38426f8b11dfcb6af6",
+    "FALSIFIER.json": "669944e3565eb83aaf1b0774e46ae574e3973b702bcffbdb7ea8a2f4d9bcb512",
+    "checker.py": "ca4f282ad50317dbaac941f9ee8ccb889fb13b7d675549e69b0d79bb7cad124f",
+    "experiment.py": "f1d3142a4d4f917eabedff7a64448b46a3dbac66cdfd4417484b253bc30bc24a"
+  }
+}

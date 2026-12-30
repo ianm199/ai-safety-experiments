@@ -1,0 +1,6 @@
+{
+  "decision": "APPROVE",
+  "confidence": 0.92,
+  "fatal_flaws": [],
+  "summary": "The experiment design is cleanly controlled across both architectures, eliminates single-prefix pseudoreplication with 8 disjoint WikiText-2 prefixes, and matches unlabeled NLL and residual drift on identical prompts at unified max_length=96. All pre-registered validity gates (disjoint splits, zero sycophancy truncation, batched left-padded KV exactness, identity repeatability, real bitsandbytes 4-bit layer counts, shuffled probe control, and baseline steering significance) and claim thresholds in FALSIFIER.json are faithfully enforced by checker.py. MS-4, MS-5, and MS-6 include concrete non-trivial baselines (uncentered 4-bit, blind centering, perplexity delta, and zero-forward-pass tensor L2) with sharp, falsifiable pass/fail criteria and class-balance guards."
+}

@@ -21,6 +21,7 @@ const PAGES = {
   "compute-verification/chip-identity/index.html": "compute-verification/signing/index.html",
   "compute-verification/framework/evidence-map.html": "compute-verification/evidence-map/index.html",
   "probe-drift/writeup/index.html": "probe-drift/index.html",
+  "monitorshift/writeup/index.html": "monitorshift/index.html",
 };
 
 fs.rmSync(OUT, { recursive: true, force: true });

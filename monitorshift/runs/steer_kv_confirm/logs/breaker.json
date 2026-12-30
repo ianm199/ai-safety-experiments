@@ -1,0 +1,12 @@
+{
+  "family": "agy",
+  "model": "gemini-4-neon-high",
+  "cwd": "/home/ian/personal/ai-safety-experiments/monitorshift/runs/steer_kv_confirm",
+  "code": 1,
+  "signal": null,
+  "timedOut": true,
+  "wallMs": 300274,
+  "finalText": "",
+  "stdout": "",
+  "stderr": "error: interrupted\n"
+}

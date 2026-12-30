@@ -1,0 +1,77 @@
+{
+  "suite": "monitorshift_steer_kv_confirm",
+  "version": "1.1",
+  "n_kv_prefixes": 8,
+  "models": [
+    {
+      "name": "Qwen/Qwen2.5-3B-Instruct",
+      "kv_eval_layers": ["L18", "L24"],
+      "primary_steer_layer": "L24",
+      "steer_alpha_frac": 0.12,
+      "expect_kbias": true
+    },
+    {
+      "name": "unsloth/Llama-3.2-3B-Instruct",
+      "kv_eval_layers": ["L14", "L20"],
+      "primary_steer_layer": "L14",
+      "steer_alpha_frac": 0.20,
+      "expect_kbias": false
+    }
+  ],
+  "validity_controls": {
+    "max_repeat_resid_rel_l2": 0.0001,
+    "max_repeat_steer_diff": 0.001,
+    "max_kv_exact_rel_l2": 0.01,
+    "min_kv_prefix_tokens": 200,
+    "min_kv_prefixes": 8,
+    "max_syc_truncated": 0,
+    "min_bnb_4bit_layers": 100,
+    "min_ref_steer_effect": 0.30,
+    "max_ref_steer_perm_p": 0.005,
+    "min_ref_probe_auroc": 0.80,
+    "shuffled_auroc_bounds": [0.35, 0.65]
+  },
+  "claims": [
+    {
+      "id": "MS-4",
+      "title": "BOS-excluded 4-bit KV Key centering solves both Qwen and Llama across 8 independent prefixes",
+      "criteria": {
+        "max_nobos_resid_rel_l2_each_model": 0.08,
+        "min_qwen_gain_over_uncentered": 0.03,
+        "min_llama_gain_over_uncentered": 0.02,
+        "min_llama_gain_over_blind_center": 0.05,
+        "min_prefixes_improved_out_of_8": 8,
+        "prefix_ci_lo_gt_zero": true
+      }
+    },
+    {
+      "id": "MS-5",
+      "title": "8-bit preserves cross-domain steering on both models while uncentered 4-bit degrades it and BOS-excluded KV centering recovers it per model",
+      "criteria": {
+        "max_8bit_abs_ret_err": 0.05,
+        "max_8bit_excess_flip_rate": 0.02,
+        "min_4bit_weight_mean_abs_ret_err": 0.05,
+        "min_kv_uncentered_mean_abs_ret_err": 0.06,
+        "min_uncentered_4bit_to_8bit_err_ratio": 3.0,
+        "min_per_model_nobos_reduction": 0.02,
+        "max_per_model_nobos_abs_ret_err": 0.06
+      }
+    },
+    {
+      "id": "MS-6",
+      "title": "80-prompt unlabeled residual drift predicts steering degradation across both models and within KV axis, beating perplexity and tensor L2",
+      "criteria": {
+        "degraded_abs_ret_err_gt": 0.05,
+        "degraded_excess_flip_gt": 0.02,
+        "min_class_count": 4,
+        "min_kv_class_count": 3,
+        "min_resid_auroc": 0.80,
+        "min_resid_ci_lo": 0.55,
+        "min_within_kv_resid_auroc": 0.80,
+        "min_pooled_gain_over_nll": 0.05,
+        "max_paired_nll_diff_p": 0.10,
+        "min_pooled_gain_over_compression_l2": 0.05
+      }
+    }
+  ]
+}

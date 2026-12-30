@@ -1,0 +1,12 @@
+{
+  "family": "agy",
+  "model": "gemini-4-neon-high",
+  "cwd": "/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill",
+  "code": 0,
+  "signal": null,
+  "timedOut": false,
+  "wallMs": 165298,
+  "finalText": "{\n  \"decision\": \"APPROVE\",\n  \"confidence\": 0.92,\n  \"fatal_flaws\": [],\n  \"summary\": \"The experiment is well-controlled across all four checks: splits for calibration (240/60 inner train/val), held-out test, and AWQ scales are strictly disjoint with zero BOS tokens, host bfloat16 dtype and real quantized kernel layer counts are gated, and all CIs use prompt-level paired bootstraps. The repair ladder includes exact closed-form scale-invariant high-N Ridge, a scale-preserving full-width GELU residual MLP, and standardized boundary-weighted encoder distillation with explicit train/val/test improvement gates so an under-optimized repair cannot trivially trigger the noise-floor claim. Cross-format transfer is evaluated symmetrically across all 12 ordered 4-bit pairs on identical target activations, and amplitude cosine is compared against equal-support binary cosine to avoid the Jaccard-versus-cosine algebraic artifact.\"\n}\n",
+  "stdout": "{\n  \"decision\": \"APPROVE\",\n  \"confidence\": 0.92,\n  \"fatal_flaws\": [],\n  \"summary\": \"The experiment is well-controlled across all four checks: splits for calibration (240/60 inner train/val), held-out test, and AWQ scales are strictly disjoint with zero BOS tokens, host bfloat16 dtype and real quantized kernel layer counts are gated, and all CIs use prompt-level paired bootstraps. The repair ladder includes exact closed-form scale-invariant high-N Ridge, a scale-preserving full-width GELU residual MLP, and standardized boundary-weighted encoder distillation with explicit train/val/test improvement gates so an under-optimized repair cannot trivially trigger the noise-floor claim. Cross-format transfer is evaluated symmetrically across all 12 ordered 4-bit pairs on identical target activations, and amplitude cosine is compared against equal-support binary cosine to avoid the Jaccard-versus-cosine algebraic artifact.\"\n}\n",
+  "stderr": ""
+}

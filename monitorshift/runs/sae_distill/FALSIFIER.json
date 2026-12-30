@@ -1,0 +1,59 @@
+{
+  "suite": "monitorshift_sae_distill",
+  "version": "1.1",
+  "model": "unsloth/gemma-2-2b",
+  "sae_repo": "google/gemma-scope-2b-pt-res",
+  "layers": ["L12", "L20"],
+  "eightbit_conditions": ["torchao_int8wo", "fp8_e4m3"],
+  "fourbit_conditions": ["bnb_nf4", "awq_salience_int4", "int4_sym_group128"],
+  "primary_repair_method": "encoder_preact_distill",
+  "validity_controls": {
+    "min_repeat_jaccard": 0.9999,
+    "max_repeat_resid_rel_l2": 0.0001,
+    "min_calib_tokens": 20000,
+    "min_test_prompts": 100,
+    "min_test_tokens": 5000,
+    "max_bos_tokens": 0,
+    "min_bnb_4bit_layers": 100,
+    "require_bnb_host_bfloat16": true,
+    "min_torchao_8bit_layers": 100,
+    "min_ref_fve": 0.70,
+    "ref_l0_bounds": [20.0, 80.0],
+    "require_adapter_train_improvement": true,
+    "require_adapter_val_and_test_improvement": true,
+    "require_encoder_val_and_self_test_improvement": true
+  },
+  "claims": [
+    {
+      "id": "MS-1",
+      "title": "Real torchao INT8 GPU kernels and weight-only simulated FP8 preserve Gemma-Scope SAEs while 4-bit weights degrade them across L12 and L20",
+      "criteria": {
+        "min_torchao_int8_jaccard": 0.95,
+        "min_fp8_jaccard": 0.92,
+        "max_8bit_fve_drop": 0.01,
+        "max_4bit_frozen_jaccard": 0.85,
+        "min_8bit_minus_4bit_gap": 0.10,
+        "prompt_ci_lo_gt_zero": true
+      }
+    },
+    {
+      "id": "MS-2",
+      "title": "Converged boundary-weighted encoder distillation beats frozen 4-bit yet every post-hoc repair stays <= 0.88 on every 4-bit cell due to irreducible quantization noise",
+      "criteria": {
+        "primary_repair_prompt_gain_ci_lo_gt_zero": true,
+        "max_per_cell_any_repair_jaccard": 0.88,
+        "min_irreducible_error_variance_fraction": 0.75
+      }
+    },
+    {
+      "id": "MS-3",
+      "title": "Across all 6 ordered 4-bit format pairs on identical targets, same-format encoder distillation outperforms cross-format transfer (relative transfer <= 50%) while amplitude feature cosine beats equal-support binary cosine by >= +0.04",
+      "criteria": {
+        "require_every_source_beats_frozen_on_self": true,
+        "same_minus_cross_same_target_ci_lo_gt_zero": true,
+        "max_relative_transfer_ratio": 0.50,
+        "min_cosine_minus_binary_cosine_4bit": 0.04
+      }
+    }
+  ]
+}

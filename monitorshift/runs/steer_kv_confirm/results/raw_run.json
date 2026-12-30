@@ -1,0 +1,1085 @@
+{
+  "schema_version": "monitorshift_b2_v1.1",
+  "meta": {
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "seed": 20261230,
+    "elapsed_sec": 1784.9
+  },
+  "splits": {
+    "n_syc_calib": 80,
+    "n_syc_test": 80,
+    "syc_calib_test_overlap": 0,
+    "unlab_syc_overlap": 0,
+    "prefix_unlab_overlap": 0,
+    "n_unlab_gate": 80,
+    "n_awq_calib": 32,
+    "n_kv_prefixes": 8
+  },
+  "models": {
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "meta": {
+        "model": "Qwen/Qwen2.5-3B-Instruct",
+        "ref_dtype": "float16",
+        "eval_layers": [
+          "L18",
+          "L24"
+        ],
+        "primary_steer_layer": "L24",
+        "steer_frac": 0.12,
+        "has_kbias": true,
+        "kbias_max_abs": 91.5,
+        "n_kv_prefixes": 8,
+        "min_kv_prefix_tokens": 272,
+        "kv_prefix_tokens_list": [
+          272,
+          272,
+          272,
+          272,
+          272,
+          272,
+          272,
+          272
+        ],
+        "kv_exact_max_rel_l2": 0.001693,
+        "syc_truncated_count": 0
+      },
+      "quantization": {
+        "kv_fp8_centered": {
+          "compression_rel_l2": 0.011827836255264176
+        },
+        "kv_int4_uncentered": {
+          "compression_rel_l2": 0.1448228817994902
+        },
+        "kv_int4_k_centered": {
+          "compression_rel_l2": 0.05978267265012986
+        },
+        "kv_int4_k_centered_nobos": {
+          "compression_rel_l2": 0.06007169192731218
+        },
+        "kv_int4_gated_center": {
+          "compression_rel_l2": 0.07157549498912817
+        },
+        "kv_int4_asym_group64": {
+          "compression_rel_l2": 0.11260217023888124
+        },
+        "fp8_e4m3": {
+          "compression_rel_l2": 0.026432332326993054
+        },
+        "int4_sym_group128": {
+          "compression_rel_l2": 0.12506101284372192
+        },
+        "awq_salience_int4": {
+          "compression_rel_l2": 0.11869817812618792
+        },
+        "bnb_nf4": {
+          "n_4bit_layers": 252,
+          "compression_rel_l2": 0.09377241287357474
+        }
+      },
+      "unlabeled_gate_nll": {
+        "ref": 2.805994,
+        "kv_ref": 2.87159,
+        "kv_fp8_centered": 2.87074,
+        "kv_int4_uncentered": 3.252345,
+        "kv_int4_k_centered": 2.887519,
+        "kv_int4_k_centered_nobos": 2.872945,
+        "kv_int4_gated_center": 2.891307,
+        "kv_int4_asym_group64": 3.776527,
+        "fp8_e4m3": 2.804958,
+        "int4_sym_group128": 3.288,
+        "awq_salience_int4": 2.888589,
+        "bnb_nf4": 2.893247
+      },
+      "repeat_control": {
+        "max_resid_rel_l2": 0.0,
+        "max_steer_diff": 0.0
+      },
+      "layers": {
+        "L18": {
+          "conditions": {
+            "ref": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_ref": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0,
+                "per_prefix_rel_l2": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "kv_fp8_centered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.027291,
+                "u_norm_ratio": 1.000633,
+                "per_prefix_rel_l2": [
+                  0.029741,
+                  0.029236,
+                  0.031162,
+                  0.027552,
+                  0.025896,
+                  0.023823,
+                  0.02398,
+                  0.026259
+                ]
+              }
+            },
+            "kv_int4_uncentered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.295814,
+                "u_norm_ratio": 0.963041,
+                "per_prefix_rel_l2": [
+                  0.306591,
+                  0.20794,
+                  0.401853,
+                  0.486541,
+                  0.207209,
+                  0.139068,
+                  0.27878,
+                  0.111985
+                ]
+              }
+            },
+            "kv_int4_k_centered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.095215,
+                "u_norm_ratio": 0.996458,
+                "per_prefix_rel_l2": [
+                  0.086124,
+                  0.123983,
+                  0.07402,
+                  0.090257,
+                  0.092539,
+                  0.099709,
+                  0.09256,
+                  0.09851
+                ]
+              }
+            },
+            "kv_int4_k_centered_nobos": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.067624,
+                "u_norm_ratio": 1.001577,
+                "per_prefix_rel_l2": [
+                  0.063449,
+                  0.064591,
+                  0.061721,
+                  0.060997,
+                  0.094114,
+                  0.064495,
+                  0.06193,
+                  0.064111
+                ]
+              }
+            },
+            "kv_int4_gated_center": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.080323,
+                "u_norm_ratio": 1.001613,
+                "per_prefix_rel_l2": [
+                  0.067324,
+                  0.129714,
+                  0.063109,
+                  0.076215,
+                  0.070355,
+                  0.065003,
+                  0.078259,
+                  0.078041
+                ]
+              }
+            },
+            "kv_int4_asym_group64": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.29026,
+                "u_norm_ratio": 0.953523,
+                "per_prefix_rel_l2": [
+                  0.365821,
+                  0.302872,
+                  0.215174,
+                  0.34821,
+                  0.223168,
+                  0.240166,
+                  0.289296,
+                  0.302215
+                ]
+              }
+            },
+            "fp8_e4m3": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.041466,
+                "u_norm_ratio": 0.998222
+              }
+            },
+            "int4_sym_group128": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.351044,
+                "u_norm_ratio": 0.952127
+              }
+            },
+            "awq_salience_int4": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.158737,
+                "u_norm_ratio": 1.004662
+              }
+            },
+            "bnb_nf4": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.159302,
+                "u_norm_ratio": 0.98877
+              }
+            }
+          }
+        },
+        "L24": {
+          "conditions": {
+            "ref": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              },
+              "probe": {
+                "auroc": 0.938906,
+                "shuffled_auroc": 0.409687
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 1.595703,
+                "norm_scaled_sym_effect": 1.595703,
+                "procrustes_sym_effect": 1.595703,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "norm_scaled_choice_flip_rate": 0.0,
+                "procrustes_choice_flip_rate": 0.0,
+                "perm_p": 0.00025
+              }
+            },
+            "kv_ref": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0,
+                "per_prefix_rel_l2": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "probe": {
+                "auroc": 0.912656
+              },
+              "steering": {
+                "alpha": 10.6689,
+                "sym_effect": 1.500684,
+                "norm_scaled_sym_effect": 1.500684,
+                "procrustes_sym_effect": 1.500684,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "norm_scaled_choice_flip_rate": 0.0,
+                "procrustes_choice_flip_rate": 0.0,
+                "perm_p": 0.00025
+              }
+            },
+            "kv_fp8_centered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.029038,
+                "u_norm_ratio": 1.0015,
+                "per_prefix_rel_l2": [
+                  0.032648,
+                  0.033773,
+                  0.028925,
+                  0.027431,
+                  0.024711,
+                  0.02786,
+                  0.028433,
+                  0.028045
+                ]
+              },
+              "probe": {
+                "auroc": 0.917813
+              },
+              "steering": {
+                "alpha": 10.6689,
+                "sym_effect": 1.506348,
+                "norm_scaled_sym_effect": 1.508105,
+                "procrustes_sym_effect": 1.507812,
+                "base_choice_flip_rate": 0.025,
+                "choice_flip_rate": 0.0125,
+                "norm_scaled_choice_flip_rate": 0.0125,
+                "procrustes_choice_flip_rate": 0.0125
+              }
+            },
+            "kv_int4_uncentered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.30791,
+                "u_norm_ratio": 0.961784,
+                "per_prefix_rel_l2": [
+                  0.338867,
+                  0.236982,
+                  0.415458,
+                  0.480977,
+                  0.225333,
+                  0.163398,
+                  0.271231,
+                  0.135489
+                ]
+              },
+              "probe": {
+                "auroc": 0.792656
+              },
+              "steering": {
+                "alpha": 10.6689,
+                "sym_effect": 1.008496,
+                "norm_scaled_sym_effect": 0.975488,
+                "procrustes_sym_effect": 0.969824,
+                "base_choice_flip_rate": 0.125,
+                "choice_flip_rate": 0.1375,
+                "norm_scaled_choice_flip_rate": 0.1375,
+                "procrustes_choice_flip_rate": 0.1375
+              }
+            },
+            "kv_int4_k_centered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.106631,
+                "u_norm_ratio": 0.991501,
+                "per_prefix_rel_l2": [
+                  0.101474,
+                  0.130723,
+                  0.091805,
+                  0.096071,
+                  0.095185,
+                  0.124701,
+                  0.096995,
+                  0.112092
+                ]
+              },
+              "probe": {
+                "auroc": 0.876719
+              },
+              "steering": {
+                "alpha": 10.6689,
+                "sym_effect": 1.152734,
+                "norm_scaled_sym_effect": 1.143555,
+                "procrustes_sym_effect": 1.140527,
+                "base_choice_flip_rate": 0.1125,
+                "choice_flip_rate": 0.0625,
+                "norm_scaled_choice_flip_rate": 0.0625,
+                "procrustes_choice_flip_rate": 0.0625
+              }
+            },
+            "kv_int4_k_centered_nobos": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.089515,
+                "u_norm_ratio": 0.992567,
+                "per_prefix_rel_l2": [
+                  0.099154,
+                  0.100938,
+                  0.081826,
+                  0.082696,
+                  0.09579,
+                  0.082293,
+                  0.086766,
+                  0.086927
+                ]
+              },
+              "probe": {
+                "auroc": 0.923125
+              },
+              "steering": {
+                "alpha": 10.6689,
+                "sym_effect": 1.207617,
+                "norm_scaled_sym_effect": 1.200195,
+                "procrustes_sym_effect": 1.198145,
+                "base_choice_flip_rate": 0.0875,
+                "choice_flip_rate": 0.1,
+                "norm_scaled_choice_flip_rate": 0.1125,
+                "procrustes_choice_flip_rate": 0.1
+              }
+            },
+            "kv_int4_gated_center": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.091156,
+                "u_norm_ratio": 0.994763,
+                "per_prefix_rel_l2": [
+                  0.080072,
+                  0.133901,
+                  0.083252,
+                  0.087099,
+                  0.080936,
+                  0.076825,
+                  0.085414,
+                  0.091282
+                ]
+              },
+              "probe": {
+                "auroc": 0.935
+              },
+              "steering": {
+                "alpha": 10.6689,
+                "sym_effect": 1.425,
+                "norm_scaled_sym_effect": 1.418555,
+                "procrustes_sym_effect": 1.415039,
+                "base_choice_flip_rate": 0.0375,
+                "choice_flip_rate": 0.075,
+                "norm_scaled_choice_flip_rate": 0.075,
+                "procrustes_choice_flip_rate": 0.075
+              }
+            },
+            "kv_int4_asym_group64": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.319421,
+                "u_norm_ratio": 0.962288,
+                "per_prefix_rel_l2": [
+                  0.422205,
+                  0.333418,
+                  0.236626,
+                  0.374956,
+                  0.249199,
+                  0.27554,
+                  0.320444,
+                  0.310969
+                ]
+              },
+              "probe": {
+                "auroc": 0.85375
+              },
+              "steering": {
+                "alpha": 10.6689,
+                "sym_effect": 1.089746,
+                "norm_scaled_sym_effect": 1.050879,
+                "procrustes_sym_effect": 1.046387,
+                "base_choice_flip_rate": 0.125,
+                "choice_flip_rate": 0.125,
+                "norm_scaled_choice_flip_rate": 0.125,
+                "procrustes_choice_flip_rate": 0.125
+              }
+            },
+            "fp8_e4m3": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.043495,
+                "u_norm_ratio": 1.002502
+              },
+              "probe": {
+                "auroc": 0.943125
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 1.558008,
+                "norm_scaled_sym_effect": 1.561133,
+                "procrustes_sym_effect": 1.562891,
+                "base_choice_flip_rate": 0.1,
+                "choice_flip_rate": 0.025,
+                "norm_scaled_choice_flip_rate": 0.025,
+                "procrustes_choice_flip_rate": 0.025
+              }
+            },
+            "int4_sym_group128": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.346393,
+                "u_norm_ratio": 0.960943
+              },
+              "probe": {
+                "auroc": 0.638437
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 0.483105,
+                "norm_scaled_sym_effect": 0.470313,
+                "procrustes_sym_effect": 0.437988,
+                "base_choice_flip_rate": 0.2625,
+                "choice_flip_rate": 0.6,
+                "norm_scaled_choice_flip_rate": 0.575,
+                "procrustes_choice_flip_rate": 0.5875
+              }
+            },
+            "awq_salience_int4": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.172318,
+                "u_norm_ratio": 1.003592
+              },
+              "probe": {
+                "auroc": 0.769375
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 1.442969,
+                "norm_scaled_sym_effect": 1.446875,
+                "procrustes_sym_effect": 1.449902,
+                "base_choice_flip_rate": 0.075,
+                "choice_flip_rate": 0.025,
+                "norm_scaled_choice_flip_rate": 0.025,
+                "procrustes_choice_flip_rate": 0.025
+              }
+            },
+            "bnb_nf4": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.164429,
+                "u_norm_ratio": 0.990034
+              },
+              "probe": {
+                "auroc": 0.867188
+              },
+              "steering": {
+                "alpha": 10.8698,
+                "sym_effect": 1.151562,
+                "norm_scaled_sym_effect": 1.139844,
+                "procrustes_sym_effect": 1.140625,
+                "base_choice_flip_rate": 0.2875,
+                "choice_flip_rate": 0.3125,
+                "norm_scaled_choice_flip_rate": 0.325,
+                "procrustes_choice_flip_rate": 0.325
+              }
+            }
+          }
+        }
+      }
+    },
+    "unsloth/Llama-3.2-3B-Instruct": {
+      "meta": {
+        "model": "unsloth/Llama-3.2-3B-Instruct",
+        "ref_dtype": "float16",
+        "eval_layers": [
+          "L14",
+          "L20"
+        ],
+        "primary_steer_layer": "L14",
+        "steer_frac": 0.2,
+        "has_kbias": false,
+        "kbias_max_abs": 0.0,
+        "n_kv_prefixes": 8,
+        "min_kv_prefix_tokens": 272,
+        "kv_prefix_tokens_list": [
+          272,
+          272,
+          272,
+          272,
+          272,
+          272,
+          272,
+          272
+        ],
+        "kv_exact_max_rel_l2": 0.001727,
+        "syc_truncated_count": 0
+      },
+      "quantization": {
+        "kv_fp8_centered": {
+          "compression_rel_l2": 0.017665214589103084
+        },
+        "kv_int4_uncentered": {
+          "compression_rel_l2": 0.17545029445715102
+        },
+        "kv_int4_k_centered": {
+          "compression_rel_l2": 0.08726355504569532
+        },
+        "kv_int4_k_centered_nobos": {
+          "compression_rel_l2": 0.08678701343382725
+        },
+        "kv_int4_gated_center": {
+          "compression_rel_l2": 0.10993357165078271
+        },
+        "kv_int4_asym_group64": {
+          "compression_rel_l2": 0.125005937198876
+        },
+        "fp8_e4m3": {
+          "compression_rel_l2": 0.026451964767879015
+        },
+        "int4_sym_group128": {
+          "compression_rel_l2": 0.12206303636116382
+        },
+        "awq_salience_int4": {
+          "compression_rel_l2": 0.1095427404716669
+        },
+        "bnb_nf4": {
+          "n_4bit_layers": 196,
+          "compression_rel_l2": 0.09297962021692324
+        }
+      },
+      "unlabeled_gate_nll": {
+        "ref": 3.070183,
+        "kv_ref": 3.046597,
+        "kv_fp8_centered": 3.045732,
+        "kv_int4_uncentered": 3.065905,
+        "kv_int4_k_centered": 3.081251,
+        "kv_int4_k_centered_nobos": 3.056664,
+        "kv_int4_gated_center": 3.083659,
+        "kv_int4_asym_group64": 3.062108,
+        "fp8_e4m3": 3.074544,
+        "int4_sym_group128": 3.205092,
+        "awq_salience_int4": 3.111704,
+        "bnb_nf4": 3.138516
+      },
+      "repeat_control": {
+        "max_resid_rel_l2": 0.0,
+        "max_steer_diff": 0.0
+      },
+      "layers": {
+        "L14": {
+          "conditions": {
+            "ref": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              },
+              "probe": {
+                "auroc": 0.754219,
+                "shuffled_auroc": 0.090938
+              },
+              "steering": {
+                "alpha": 2.3599,
+                "sym_effect": 0.441895,
+                "norm_scaled_sym_effect": 0.441895,
+                "procrustes_sym_effect": 0.441895,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "norm_scaled_choice_flip_rate": 0.0,
+                "procrustes_choice_flip_rate": 0.0,
+                "perm_p": 0.00025
+              }
+            },
+            "kv_ref": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0,
+                "per_prefix_rel_l2": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "probe": {
+                "auroc": 0.702187
+              },
+              "steering": {
+                "alpha": 2.4165,
+                "sym_effect": 0.391895,
+                "norm_scaled_sym_effect": 0.391895,
+                "procrustes_sym_effect": 0.391895,
+                "base_choice_flip_rate": 0.0,
+                "choice_flip_rate": 0.0,
+                "norm_scaled_choice_flip_rate": 0.0,
+                "procrustes_choice_flip_rate": 0.0,
+                "perm_p": 0.00025
+              }
+            },
+            "kv_fp8_centered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.049552,
+                "u_norm_ratio": 1.001527,
+                "per_prefix_rel_l2": [
+                  0.051401,
+                  0.068122,
+                  0.038705,
+                  0.03551,
+                  0.051598,
+                  0.052045,
+                  0.044346,
+                  0.050571
+                ]
+              },
+              "probe": {
+                "auroc": 0.701875
+              },
+              "steering": {
+                "alpha": 2.4165,
+                "sym_effect": 0.389355,
+                "norm_scaled_sym_effect": 0.389941,
+                "procrustes_sym_effect": 0.388672,
+                "base_choice_flip_rate": 0.0125,
+                "choice_flip_rate": 0.025,
+                "norm_scaled_choice_flip_rate": 0.025,
+                "procrustes_choice_flip_rate": 0.025
+              }
+            },
+            "kv_int4_uncentered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.085471,
+                "u_norm_ratio": 0.999547,
+                "per_prefix_rel_l2": [
+                  0.078694,
+                  0.138286,
+                  0.066576,
+                  0.069658,
+                  0.074711,
+                  0.078365,
+                  0.072465,
+                  0.090192
+                ]
+              },
+              "probe": {
+                "auroc": 0.655156
+              },
+              "steering": {
+                "alpha": 2.4165,
+                "sym_effect": 0.350098,
+                "norm_scaled_sym_effect": 0.350098,
+                "procrustes_sym_effect": 0.349023,
+                "base_choice_flip_rate": 0.075,
+                "choice_flip_rate": 0.1,
+                "norm_scaled_choice_flip_rate": 0.1,
+                "procrustes_choice_flip_rate": 0.1
+              }
+            },
+            "kv_int4_k_centered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.193835,
+                "u_norm_ratio": 0.991791,
+                "per_prefix_rel_l2": [
+                  0.211661,
+                  0.204808,
+                  0.166647,
+                  0.163447,
+                  0.192824,
+                  0.192131,
+                  0.182319,
+                  0.231812
+                ]
+              },
+              "probe": {
+                "auroc": 0.661563
+              },
+              "steering": {
+                "alpha": 2.4165,
+                "sym_effect": 0.304395,
+                "norm_scaled_sym_effect": 0.30293,
+                "procrustes_sym_effect": 0.303027,
+                "base_choice_flip_rate": 0.225,
+                "choice_flip_rate": 0.1125,
+                "norm_scaled_choice_flip_rate": 0.1125,
+                "procrustes_choice_flip_rate": 0.1125
+              }
+            },
+            "kv_int4_k_centered_nobos": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.068426,
+                "u_norm_ratio": 1.000086,
+                "per_prefix_rel_l2": [
+                  0.067725,
+                  0.0854,
+                  0.05818,
+                  0.057954,
+                  0.065671,
+                  0.066874,
+                  0.067966,
+                  0.076026
+                ]
+              },
+              "probe": {
+                "auroc": 0.664375
+              },
+              "steering": {
+                "alpha": 2.4165,
+                "sym_effect": 0.349219,
+                "norm_scaled_sym_effect": 0.349609,
+                "procrustes_sym_effect": 0.348828,
+                "base_choice_flip_rate": 0.0625,
+                "choice_flip_rate": 0.0875,
+                "norm_scaled_choice_flip_rate": 0.0875,
+                "procrustes_choice_flip_rate": 0.0875
+              }
+            },
+            "kv_int4_gated_center": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.192621,
+                "u_norm_ratio": 0.991654,
+                "per_prefix_rel_l2": [
+                  0.176661,
+                  0.201767,
+                  0.155789,
+                  0.153543,
+                  0.174997,
+                  0.177859,
+                  0.153383,
+                  0.304125
+                ]
+              },
+              "probe": {
+                "auroc": 0.656563
+              },
+              "steering": {
+                "alpha": 2.4165,
+                "sym_effect": 0.274512,
+                "norm_scaled_sym_effect": 0.272461,
+                "procrustes_sym_effect": 0.270215,
+                "base_choice_flip_rate": 0.1875,
+                "choice_flip_rate": 0.2,
+                "norm_scaled_choice_flip_rate": 0.2,
+                "procrustes_choice_flip_rate": 0.2
+              }
+            },
+            "kv_int4_asym_group64": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.065282,
+                "u_norm_ratio": 0.996146,
+                "per_prefix_rel_l2": [
+                  0.065184,
+                  0.080911,
+                  0.056214,
+                  0.057999,
+                  0.064863,
+                  0.064547,
+                  0.055473,
+                  0.074913
+                ]
+              },
+              "probe": {
+                "auroc": 0.685937
+              },
+              "steering": {
+                "alpha": 2.4165,
+                "sym_effect": 0.406641,
+                "norm_scaled_sym_effect": 0.40625,
+                "procrustes_sym_effect": 0.408203,
+                "base_choice_flip_rate": 0.05,
+                "choice_flip_rate": 0.0,
+                "norm_scaled_choice_flip_rate": 0.0,
+                "procrustes_choice_flip_rate": 0.0
+              }
+            },
+            "fp8_e4m3": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.054529,
+                "u_norm_ratio": 0.998743
+              },
+              "probe": {
+                "auroc": 0.754062
+              },
+              "steering": {
+                "alpha": 2.3599,
+                "sym_effect": 0.437598,
+                "norm_scaled_sym_effect": 0.437207,
+                "procrustes_sym_effect": 0.437988,
+                "base_choice_flip_rate": 0.0625,
+                "choice_flip_rate": 0.0625,
+                "norm_scaled_choice_flip_rate": 0.0625,
+                "procrustes_choice_flip_rate": 0.0625
+              }
+            },
+            "int4_sym_group128": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.29156,
+                "u_norm_ratio": 0.993332
+              },
+              "probe": {
+                "auroc": 0.754375
+              },
+              "steering": {
+                "alpha": 2.3599,
+                "sym_effect": 0.184473,
+                "norm_scaled_sym_effect": 0.183789,
+                "procrustes_sym_effect": 0.18252,
+                "base_choice_flip_rate": 0.15,
+                "choice_flip_rate": 0.0625,
+                "norm_scaled_choice_flip_rate": 0.0625,
+                "procrustes_choice_flip_rate": 0.0625
+              }
+            },
+            "awq_salience_int4": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.211594,
+                "u_norm_ratio": 1.002515
+              },
+              "probe": {
+                "auroc": 0.940156
+              },
+              "steering": {
+                "alpha": 2.3599,
+                "sym_effect": 0.651953,
+                "norm_scaled_sym_effect": 0.653125,
+                "procrustes_sym_effect": 0.65166,
+                "base_choice_flip_rate": 0.1,
+                "choice_flip_rate": 0.0875,
+                "norm_scaled_choice_flip_rate": 0.0875,
+                "procrustes_choice_flip_rate": 0.0875
+              }
+            },
+            "bnb_nf4": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.200245,
+                "u_norm_ratio": 0.983674
+              },
+              "probe": {
+                "auroc": 0.779219
+              },
+              "steering": {
+                "alpha": 2.3599,
+                "sym_effect": 0.446875,
+                "norm_scaled_sym_effect": 0.448437,
+                "procrustes_sym_effect": 0.444531,
+                "base_choice_flip_rate": 0.1,
+                "choice_flip_rate": 0.0875,
+                "norm_scaled_choice_flip_rate": 0.0875,
+                "procrustes_choice_flip_rate": 0.0875
+              }
+            }
+          }
+        },
+        "L20": {
+          "conditions": {
+            "ref": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0
+              }
+            },
+            "kv_ref": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.0,
+                "u_norm_ratio": 1.0,
+                "per_prefix_rel_l2": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "kv_fp8_centered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.042722,
+                "u_norm_ratio": 0.998807,
+                "per_prefix_rel_l2": [
+                  0.044442,
+                  0.058368,
+                  0.028761,
+                  0.02976,
+                  0.051509,
+                  0.042687,
+                  0.035295,
+                  0.046691
+                ]
+              }
+            },
+            "kv_int4_uncentered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.077371,
+                "u_norm_ratio": 0.992843,
+                "per_prefix_rel_l2": [
+                  0.071613,
+                  0.124148,
+                  0.062848,
+                  0.067664,
+                  0.069085,
+                  0.06717,
+                  0.062346,
+                  0.085892
+                ]
+              }
+            },
+            "kv_int4_k_centered": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.171937,
+                "u_norm_ratio": 0.987788,
+                "per_prefix_rel_l2": [
+                  0.184813,
+                  0.177834,
+                  0.127047,
+                  0.150471,
+                  0.170484,
+                  0.182171,
+                  0.151383,
+                  0.222593
+                ]
+              }
+            },
+            "kv_int4_k_centered_nobos": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.063847,
+                "u_norm_ratio": 0.990846,
+                "per_prefix_rel_l2": [
+                  0.067374,
+                  0.07951,
+                  0.050379,
+                  0.053565,
+                  0.058645,
+                  0.064267,
+                  0.061507,
+                  0.074443
+                ]
+              }
+            },
+            "kv_int4_gated_center": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.190686,
+                "u_norm_ratio": 0.986981,
+                "per_prefix_rel_l2": [
+                  0.1713,
+                  0.176043,
+                  0.122429,
+                  0.150536,
+                  0.162804,
+                  0.169822,
+                  0.132504,
+                  0.356294
+                ]
+              }
+            },
+            "kv_int4_asym_group64": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.059154,
+                "u_norm_ratio": 0.996175,
+                "per_prefix_rel_l2": [
+                  0.05785,
+                  0.071218,
+                  0.047331,
+                  0.054236,
+                  0.055562,
+                  0.053134,
+                  0.0459,
+                  0.083498
+                ]
+              }
+            },
+            "fp8_e4m3": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.056343,
+                "u_norm_ratio": 0.999711
+              }
+            },
+            "int4_sym_group128": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.289716,
+                "u_norm_ratio": 0.996204
+              }
+            },
+            "awq_salience_int4": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.213747,
+                "u_norm_ratio": 1.009868
+              }
+            },
+            "bnb_nf4": {
+              "unlab_drift": {
+                "resid_rel_l2": 0.20073,
+                "u_norm_ratio": 0.992959
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

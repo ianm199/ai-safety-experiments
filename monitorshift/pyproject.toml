@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monitorshift"
+version = "0.1.0"
+description = "Deployment-shift benchmark for white-box LLM safety monitors (probes, SAEs, steering, and 0-label gates under weight and KV-cache compression)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+gpu = ["torch>=2.3", "transformers>=4.46", "bitsandbytes>=0.44", "numpy>=1.26", "huggingface_hub>=0.24"]
+
+[project.scripts]
+monitorshift = "monitorshift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["monitorshift*"]

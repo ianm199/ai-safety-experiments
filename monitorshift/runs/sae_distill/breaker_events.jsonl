@@ -1,0 +1,10 @@
+{"ts":"2026-12-30T17:06:48.553Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-30T17:09:34.480Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","ok":true,"decision":"REVISE","wallMs":165897,"error":null}
+{"ts":"2026-12-30T17:11:46.093Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-30T17:16:38.479Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","ok":true,"decision":"REVISE","wallMs":292386,"error":null}
+{"ts":"2026-12-30T17:17:11.273Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-30T17:21:26.292Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","ok":true,"decision":"REVISE","wallMs":255017,"error":null}
+{"ts":"2026-12-30T17:22:42.024Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-30T17:26:27.651Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","ok":true,"decision":"REVISE","wallMs":225626,"error":null}
+{"ts":"2026-12-30T17:27:04.281Z","stage":"BREAKER_START","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","family":"agy","model":"gemini-4-neon-high"}
+{"ts":"2026-12-30T17:29:49.581Z","stage":"BREAKER_DONE","spikeDir":"/home/ian/personal/ai-safety-experiments/monitorshift/runs/sae_distill","ok":true,"decision":"APPROVE","wallMs":165298,"error":null}

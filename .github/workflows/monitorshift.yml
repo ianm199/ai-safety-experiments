@@ -1,0 +1,76 @@
+name: MonitorShift
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - monitorshift/**
+      - probe-drift/**
+      - site/**
+      - tools/**
+      - .github/workflows/monitorshift.yml
+  pull_request:
+    paths:
+      - monitorshift/**
+      - probe-drift/**
+      - site/**
+      - tools/**
+      - .github/workflows/monitorshift.yml
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run MonitorShift stdlib unit tests
+        env:
+          PYTHONPATH: monitorshift
+        run: python3 -m unittest discover -s monitorshift/tests -v
+      - name: Verify all SHA-256 pre-registration locks
+        env:
+          PYTHONPATH: monitorshift
+        run: python3 -m monitorshift.cli verify --repo .
+      - name: Deterministically rescore B1 and B2 on CPU
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          for sub, exp_rc, exp_valid in [
+              ("monitorshift/runs/sae_distill", 0, True),
+              ("monitorshift/runs/steer_kv_confirm", 1, False),
+          ]:
+              p = pathlib.Path(sub)
+              tmp_out = pathlib.Path(f"/tmp/{p.name}_result.json")
+              proc = subprocess.run(
+                  ["python3", str(p / "checker.py"), str(p / "results/raw_run.json"), str(tmp_out)],
+                  capture_output=True,
+                  text=True,
+              )
+              assert proc.returncode == exp_rc, f"{sub} expected rc={exp_rc}, got {proc.returncode}: {proc.stdout}\n{proc.stderr}"
+              reproduced = json.loads(tmp_out.read_text())
+              committed = json.loads((p / "results/result.json").read_text())
+              assert reproduced == committed, f"{sub}: reproduced result.json differs from committed file"
+              assert reproduced["valid"] is exp_valid
+              print(f"{p.name.upper()} RESCORE OK (valid={exp_valid}, exact match)")
+          PY
+      - name: Rebuild canonical leaderboard and verify match
+        env:
+          PYTHONPATH: monitorshift
+        run: |
+          python3 -m monitorshift.cli leaderboard --repo . --json-out /tmp/ms_leaderboard.json
+          python3 - <<'PY'
+          import json, pathlib
+          a = json.loads(pathlib.Path("/tmp/ms_leaderboard.json").read_text())
+          b = json.loads(pathlib.Path("monitorshift/results/leaderboard.json").read_text())
+          assert a == b, "Rebuilt leaderboard.json differs from committed monitorshift/results/leaderboard.json"
+          print("LEADERBOARD MATCH OK")
+          PY
+      - name: Rebuild MonitorShift public page and full site
+        run: |
+          python3 -I monitorshift/writeup/build.py
+          node tools/build_site.mjs
